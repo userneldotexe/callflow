@@ -41,6 +41,7 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
 #cfLiveCaption{font:16px/1.55 Segoe UI,Arial,sans-serif;color:#172437;min-height:150px;white-space:pre-wrap}
 .cf-live-badge{display:none!important}
 .autofilled{background:#effaf3!important;border-color:#8fd0a8!important}.brand img{display:block}.field textarea[readonly]{background:#fafbfc}.checkline{margin:6px 0 0}
+.cf-live-replyhead .btn{padding:3px 9px;font-size:12px}
 </style></head><body><header><div class="brand"><img id="logoImg" alt="" width="30" height="30"><h1>CallFlow</h1></div><div class="headerclock"><strong id="liveClock">--:--:--</strong><span id="liveDate">Device local time</span></div></header>
 <div class="shell"><section class="panel cf-live" aria-labelledby="cfLiveHeading">
   <div class="cf-live-header">
@@ -59,7 +60,7 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
   </div>
   <p id="cfLiveStatus" class="small" role="status">Checking local caption support…</p>
   <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not tested</span><div class="cf-live-meter" aria-label="Audio level"><span id="cfLiveMeter"></span></div></div>
-  <label for="cfLiveCaption" class="cf-live-label">Live captions / caller's words</label>
+  <div class="cf-live-replyhead"><label for="cfLiveCaption" class="cf-live-label">Live captions / caller's words</label><span><button class="btn" id="cfLiveSmaller" type="button" aria-label="Smaller caption text">A−</button> <button class="btn" id="cfLiveLarger" type="button" aria-label="Larger caption text">A+</button></span></div>
   <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Captions appear here when supported. You can also type the caller's words to get a suggestion."></textarea>
   <div class="cf-live-replyhead">
     <span class="cf-live-label">Suggested response</span>
@@ -115,14 +116,11 @@ function prettyReceived(v){if(!v)return 'Not recorded';const d=new Date(v);retur
 function summary(){const lines=[`Ticket: ${ticket()||'Not provided'}`,`Call received: ${prettyReceived(data.received)}`,`Caller: ${clean(data.name)||'Not provided'}`,`Company: ${clean(data.company)||'Not provided'}`,`Callback: ${clean(data.phone)||'Not provided'}`,`Email: ${clean(data.email)||'Not provided'}`,`Incident date/time: ${clean(data.observed)||'Not provided'}`];if(clean(data.site))lines.push('Site: '+clean(data.site));if(type)lines.push('Concern type: '+type);return lines.join('\n')+'\n\nDescription:\n'+(clean(data.issue)||'Not documented')}
 let rewriteVersion=0;
 const fieldHints={name:groups[0][1][0],company:groups[3][1][0],phone:groups[3][1][2],email:groups[3][1][3],received:'Record the call received time from your phone system.',observed:groups[3][1][4],site:groups[3][1][6],ticket:groups[3][1][5],issue:groups[4][1][0]+'  '+groups[4][1][2]};
-function initFields(){const root=$('fields');root.replaceChildren();fields.forEach(([k,label,t])=>{const l=make('div','field'+(t==='textarea'?' wide':'')),head=make('div','fieldname'),labelEl=make('label','',label),hint=make('button','hint','?'),tip=make('span','hinttext',fieldHints[k]);labelEl.htmlFor='field-'+k;hint.type='button';hint.setAttribute('aria-label','Suggested spiel for '+label);tip.id='hint-'+k;hint.setAttribute('aria-describedby',tip.id);head.append(labelEl,hint,tip);const e=make(t==='textarea'?'textarea':'input');if(t!=='textarea')e.type=t;if(t==='datetime-local')e.step='1';e.id='field-'+k;e.value=data[k]||'';e.autocomplete='off';if(k==='issue')e.placeholder='Enter the reported concern, impact, actions taken and next steps…';e.addEventListener('input',()=>{e.dataset.touched=e.value?'1':'';e.dataset.auto='';e.classList.remove('autofilled');data[k]=e.value;update();if(k==='issue')scheduleAnalysis()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey&&t!=='textarea'){ev.preventDefault();const inputs=Array.from(root.querySelectorAll('input, textarea'));inputs[inputs.indexOf(e)+1]?.focus()}});l.append(head,e);if(k==='issue'){const bar=make('div','rewritebar'),b=make('button','btn primary','REWRITE'),status=make('span','small','');b.type='button';b.id='rewrite';status.id='rewriteStatus';status.setAttribute('role','status');b.onclick=()=>rewriteDescription();b.title='Send description to Gemini. Use fictional or nonconfidential text only.';bar.append(b,status);l.append(bar)}root.append(l)});
-const ab=make('div','field wide'),ah=make('div','fieldname'),al=make('label','','Problem analysis (AI)');al.htmlFor='field-analysis';ah.append(al);
-const ao=make('textarea');ao.id='field-analysis';ao.readOnly=true;ao.placeholder='AI analysis of the description appears here: likely problem, scope, what is still unknown, next step.';
-const abar=make('div','rewritebar'),abtn=make('button','btn','ANALYZE'),ast=make('span','small',''),acp=make('button','btn','Copy');
-abtn.type='button';acp.type='button';abtn.id='analyzeBtn';ast.id='analysisStatus';ast.setAttribute('role','status');
-abtn.onclick=()=>analyzeDescription(true);acp.onclick=()=>copy($('field-analysis').value);
-const aa=make('label','checkline'),ac=make('input');ac.type='checkbox';ac.id='autoAnalyze';ac.checked=true;aa.append(ac,document.createTextNode('Auto-analyze while typing (sends the description to Gemini)'));
-abar.append(abtn,acp,ast);ab.append(ah,ao,aa,abar);root.append(ab);
+function initFields(){const root=$('fields');root.replaceChildren();fields.forEach(([k,label,t])=>{const l=make('div','field'+(t==='textarea'?' wide':'')),head=make('div','fieldname'),labelEl=make('label','',label),hint=make('button','hint','?'),tip=make('span','hinttext',fieldHints[k]);labelEl.htmlFor='field-'+k;hint.type='button';hint.setAttribute('aria-label','Suggested spiel for '+label);tip.id='hint-'+k;hint.setAttribute('aria-describedby',tip.id);head.append(labelEl,hint,tip);const e=make(t==='textarea'?'textarea':'input');if(t!=='textarea')e.type=t;if(t==='datetime-local')e.step='1';e.id='field-'+k;e.value=data[k]||'';e.autocomplete='off';if(k==='issue')e.placeholder='Enter the reported concern, impact, actions taken and next steps…';e.addEventListener('input',()=>{e.dataset.touched=e.value?'1':'';e.dataset.auto='';e.classList.remove('autofilled');data[k]=e.value;update();if(k==='issue'&&window.cfAnalyze)window.cfAnalyze()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey&&t!=='textarea'){ev.preventDefault();const inputs=Array.from(root.querySelectorAll('input, textarea'));inputs[inputs.indexOf(e)+1]?.focus()}});l.append(head,e);if(k==='issue'){const bar=make('div','rewritebar'),b=make('button','btn primary','REWRITE'),status=make('span','small','');b.type='button';b.id='rewrite';status.id='rewriteStatus';status.setAttribute('role','status');b.onclick=()=>rewriteDescription();bar.append(b,status);l.append(bar)}root.append(l)});
+const ab=make('div','field wide'),ah=make('div','fieldname'),al=make('label','','Problem analysis');al.htmlFor='field-analysis';ah.append(al);
+const ao=make('textarea');ao.id='field-analysis';ao.readOnly=true;ao.placeholder='Updates automatically from the call: likely problem, scope, what is still unknown, next step.';
+const abar=make('div','rewritebar'),acp=make('button','btn','Copy');acp.type='button';acp.onclick=()=>copy($('field-analysis').value);
+abar.append(acp);ab.append(ah,ao,abar);root.append(ab);
 $('checks').replaceChildren();checkNames.forEach(s=>{const l=make('label','checkline'),c=make('input');c.type='checkbox';l.append(c,document.createTextNode(s));$('checks').append(l)})}
 function rewriteDescription(){const e=$('field-issue'),b=$('rewrite'),status=$('rewriteStatus'),raw=e.value.trim();const say=(msg,cls='')=>{status.textContent=msg;status.className='small '+cls};
 if(!raw){say('Enter a description first.','error');e.focus();return}
@@ -135,19 +133,8 @@ fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'}
   if(id!==rewriteVersion)return;done();
   if(!res.ok){say(res.error||'Rewrite failed.','error');return}
   if(e.value.trim()!==raw){say('Description changed; original AI result was not applied. Rewrite again.','error');return}
-  e.value=String(res.text);data.issue=e.value;update();say('Rewritten. Review before copying.','ok');if($('autoAnalyze')&&$('autoAnalyze').checked)analyzeDescription(false)})
+  e.value=String(res.text);data.issue=e.value;update();say('Rewritten. Review before copying.','ok');if(window.cfAnalyze)window.cfAnalyze()})
 .catch(()=>{if(id!==rewriteVersion)return;done();say('Network error. Check API_URL and deployment access.','error')})}
-let analysisVersion=0,analysisTimer=0,lastAnalyzed='';
-function scheduleAnalysis(){clearTimeout(analysisTimer);const e=$('field-issue'),c=$('autoAnalyze');if(!e||!c||!c.checked||e.value.trim().length<25)return;analysisTimer=setTimeout(()=>analyzeDescription(false),3500)}
-function analyzeDescription(manual){const e=$('field-issue'),out=$('field-analysis'),st=$('analysisStatus'),btn=$('analyzeBtn');if(!e||!out)return;const raw=e.value.trim();const say=(m,c='')=>{st.textContent=m;st.className='small '+c};
-if(!raw){if(manual)say('Enter a description first.','error');return}
-if(raw.length>5000){say('Limit: 5,000 characters.','error');return}
-if(!manual&&raw===lastAnalyzed)return;
-if(!API_URL||API_URL.indexOf('PASTE_')===0){say('Set API_URL in index.html first.','error');return}
-const id=++analysisVersion;btn.disabled=true;say('Analyzing…');
-fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({notes:raw,task:'analyze'})})
-.then(r=>r.json()).then(res=>{if(id!==analysisVersion)return;btn.disabled=false;if(!res.ok){say(res.error||'Analysis failed.','error');return}lastAnalyzed=raw;out.value=String(res.text);say('Analysis ready. Verify before using.','ok')})
-.catch(()=>{if(id!==analysisVersion)return;btn.disabled=false;say('Network error. Check API_URL and deployment access.','error')})}
 const all=g=>groups[g][1].map((_,i)=>[g,i]);
 const stages={
 opening:{title:'Opening & recording',note:'Activate call recording in the phone system. Obtain the full name, then ask how you can help in your own words.',p:all(0),a:[['Caller has explained concern','identify']]},
@@ -184,7 +171,7 @@ function stopTimer(){clearInterval(timerId);timerId=null;end=0;$('timer').textCo
 function startTimer(n){stopTimer();end=Date.now()+n*1000;$('timerLabel').textContent=`${n/60}-minute reminder running`;function tick(){const left=Math.max(0,Math.ceil((end-Date.now())/1000));$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timerId);timerId=null;$('timerLabel').textContent='Time elapsed — check in / escalate as appropriate.';toast('Timer elapsed')}}tick();timerId=setInterval(tick,250)}
 function reset(){start(false);toast('Form cleared');$('field-name').focus()}
 function newCaller(){start(true);toast('New caller started');$('field-name').focus()}
-function start(capture=false){rewriteVersion++;analysisVersion++;clearTimeout(analysisTimer);lastAnalyzed='';data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;stopTimer();initFields();render();update()}
+function start(capture=false){rewriteVersion++;data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;stopTimer();initFields();render();update()}
 $('reset').onclick=reset;$('newCaller').onclick=newCaller;$('guided').onclick=()=>{mode='guided';render()};$('library').onclick=()=>{mode='library';render()};$('copySummary').onclick=()=>copy(summary());$('stop').onclick=stopTimer;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.time)));start();
 function updateClock(){const now=new Date();$('liveClock').textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});$('liveDate').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · Local time'}updateClock();setInterval(updateClock,1000);
 (() => {
@@ -193,6 +180,12 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const lang = 'en-US';
   const cap = el('Caption');
+  let capSize = 16;
+  try { const v = Number(localStorage.getItem('cfCapSize')); if (v >= 12 && v <= 40) capSize = v; } catch (_) {}
+  const applySize = d => { capSize = Math.max(12, Math.min(40, capSize + d)); cap.style.fontSize = capSize + 'px'; try { localStorage.setItem('cfCapSize', String(capSize)); } catch (_) {} };
+  applySize(0);
+  el('Smaller').onclick = () => applySize(-2);
+  el('Larger').onclick = () => applySize(2);
   const SOURCES={
     system:{surface:'monitor',c:{systemAudio:'include',windowAudio:'system'}},
     tab:{surface:'browser',c:{}},
@@ -465,11 +458,12 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     const n = String((typeof data !== 'undefined' && data.name) || '').trim().split(/\s+/)[0];
     return n ? n[0].toUpperCase() + n.slice(1) : '';
   }
-  function chooseResponse(utterance) {
+  function chooseResponse(utterance, skip) {
     const t = String(utterance || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
     if (!t) return null;
     let best = null;
     for (const e of KB) {
+      if (skip && skip.has(e.id)) continue;
       if (e.when && !e.when(t)) continue;
       const hit = e.kw ? e.kw.some(k => new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(t)) : e.all.every(r => r.test(t));
       if (!hit) continue;
@@ -500,7 +494,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     if (f.value === v) return;
     if (k === 'phone' && f.dataset.auto === '1' && v.replace(/\D/g, '').length < f.value.replace(/\D/g, '').length) return; // keep the fuller number
     f.value = v; f.dataset.auto = '1'; f.classList.add('autofilled');
-    data[k] = v; update(); toast('Auto-filled ' + FIELD_LABEL[k] + ': ' + v);
+    data[k] = v; update(); analysisSoon(); toast('Auto-filled ' + FIELD_LABEL[k] + ': ' + v);
   }
   function findName(t) {
     const pats = [
@@ -563,6 +557,65 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     setField('phone', findPhone(sent));
     setField('email', findEmail(t));
   }
+  // ===== Automatic problem analysis (runs locally on the captions; nothing is sent anywhere) =====
+  const CATS = [
+    ['Login / access problem', /\b(?:password|log[ -]?in|sign[ -]?in|locked out|account|access|credentials)\b/],
+    ['Network / connectivity problem', /\b(?:network|internet|connection|offline|wifi|wi-fi|vpn|latency|dropp\w+|disconnect\w*|dial tone|packet)\b/],
+    ['Phone / audio problem', /\b(?:audio|no sound|can't hear|cannot hear|one[- ]way|echo|headset|softphone|phone|call quality|static|choppy)\b/],
+    ['Software / system error', /\b(?:error|software|application|crash\w*|freez\w*|frozen|slow|update|install\w*|server|cad|system)\b/],
+    ['Hardware problem', /\b(?:hardware|monitor|keyboard|mouse|computer|workstation|power|battery|cable|router|printer|radio)\b/],
+    ['Ticket follow-up', /\b(?:ticket|case number|reference number|follow[ -]?up|status update|tac[- ]?\d+)\b/]
+  ];
+  const MULTI = /\b(?:everyone|everybody|all (?:of )?(?:our|the) (?:users|agents|staff|positions)|whole (?:center|office|site)|multiple (?:users|agents|positions|sites)|several (?:users|agents|positions)|other users)\b/;
+  const SINGLE = /\b(?:just me|only me|only one (?:user|person|position)|my (?:computer|workstation|headset|login|account))\b/;
+  const TIME_RE = /\b(?:since (?:this morning|yesterday|last night|last week|today|this afternoon|\d{1,2}(?::\d\d)? ?(?:am|pm)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|for (?:the last |about |almost )?\d+ (?:minutes?|hours?|days?)|started (?:at|around) \d{1,2}(?::\d\d)? ?(?:am|pm)?|this morning|yesterday|last night)/;
+  const TRIED_RE = /\b(?:tried|restart\w*|reboot\w*|reset|unplug\w*|power cycl\w*)\b/;
+  const SITE_RE = /\b(?:site|location|center|office|psap|county|city|station)\b/;
+  const SKIP_IDS = new Set(['phone','email','name','company','thanks','bye','hello','ticket-num','eta']);
+  let anTimer = 0;
+  function analysisSoon() { clearTimeout(anTimer); anTimer = setTimeout(analyzeLocal, 250); }
+  window.cfAnalyze = analysisSoon;
+  function analyzeLocal() {
+    const out = document.getElementById('field-analysis');
+    if (!out) return;
+    const lines = (cap.value + '\n' + (data.issue || '')).split('\n').map(x => x.trim()).filter(Boolean);
+    const t = lines.join('. ').toLowerCase().replace(/[’‘]/g, "'");
+    if (t.length < 12) { if (out.value) out.value = ''; return; }
+    const emg = EMG.test(t), impact = IMPACT.test(t);
+    const hits = CATS.filter(c => c[1].test(t));
+    const probs = [];
+    if (emg && impact) probs.push('911 / emergency-call service may be disrupted');
+    else if (emg) probs.push('Emergency-call related (impact not confirmed)');
+    hits.slice(0, 2).forEach(c => probs.push(c[0]));
+    let problem = probs.length ? probs.join('; ') : 'Not clear yet. Keep asking questions.';
+    const topRe = hits[0] ? hits[0][1] : (emg ? EMG : null);
+    const quote = topRe ? (lines.find(l => topRe.test(l.toLowerCase())) || '') : '';
+    if (quote) problem += '\nCaller said: "' + (quote.length > 140 ? quote.slice(0, 140) + '…' : quote) + '"';
+    const scope = [];
+    if (emg && impact) scope.push('Emergency-call handling may be affected. Verify now.');
+    else if (emg) scope.push('Emergency calls mentioned; impact not confirmed.');
+    if (MULTI.test(t)) scope.push('More than one user or position appears affected.');
+    else if (SINGLE.test(t)) scope.push('Appears limited to one user.');
+    const when = t.match(TIME_RE);
+    if (when) scope.push('Started: ' + when[0] + '.');
+    if (data.site) scope.push('Site: ' + data.site + '.');
+    const unknown = [];
+    if (!data.name) unknown.push('caller name');
+    if (!data.company) unknown.push('company');
+    if (!data.phone) unknown.push('callback number');
+    if (!data.site && !SITE_RE.test(t)) unknown.push('affected site');
+    if (!when && !data.observed) unknown.push('when it started');
+    if (!emg) unknown.push('whether emergency calls are affected');
+    if (!TRIED_RE.test(t)) unknown.push('what was already tried');
+    const next = chooseResponse(t, SKIP_IDS);
+    const text = [
+      'Likely problem: ' + problem,
+      'Scope / impact: ' + (scope.join(' ') || 'Not stated yet.'),
+      'Still unknown: ' + (unknown.slice(0, 5).join(', ') || 'Nothing critical missing.'),
+      'Suggested next step: ' + (next ? next.next : 'Keep gathering details.')
+    ].join('\n');
+    if (out.value !== text) out.value = text;
+  }
   function suggest(text) {
     const result = chooseResponse(text);
     suggested = result ? result.reply : '';
@@ -572,7 +625,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     el('Copy').disabled = !suggested;
   }
   function clearText() {
-    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest('');
+    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest(''); analysisSoon();
   }
   function stop(message='Captions stopped. Type a short phrase for a suggestion.', warn=false) {
     ++run; clearTimeout(restart); restart = 0; pending = active = false; attempts = 0; restarts = [];
@@ -625,6 +678,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
       cap.scrollTop = cap.scrollHeight;
       if (fresh) { lastUtterance = fresh; clearTimeout(dt); suggest(fresh); autofillFrom(fresh); }
       else if (live) sched(live);
+      analysisSoon();
     };
     rec.onerror = event => {
       if (id !== run || recognizer !== rec) return;
@@ -687,7 +741,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
         : 'Audio capture failed. Use manual input or check approved browser support.',true);
     }
   }
-  cap.addEventListener('input', () => { if (!active && !pending) sched(cap.value.trim().split('\n').pop()); });
+  cap.addEventListener('input', () => { analysisSoon(); if (!active && !pending) sched(cap.value.trim().split('\n').pop()); });
   el('Start').onclick = startCaptions;
   el('Install').onclick = installPack;
   el('Report').onclick=()=>copy(report());

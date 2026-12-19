@@ -38,6 +38,8 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
 @media(max-width:900px){.shell{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);padding:10px;gap:10px}.panel{padding:12px}.cataloggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.shell{display:flex;flex-direction:column}.shell>.cf-live{order:0;width:100%}.shell>.left{order:1;width:100%}.shell>.main{order:2;width:100%}.fieldgrid{grid-template-columns:1fr 1fr}.headerclock strong{font-size:19px}.hinttext{max-width:75vw}}
 @media(max-width:560px){.fieldgrid{grid-template-columns:1fr}.panel{padding:10px}}
+#cfLiveCaption{font:16px/1.55 Segoe UI,Arial,sans-serif;color:#172437;min-height:150px;white-space:pre-wrap}
+.cf-live-badge{display:none!important}
 </style></head><body><header><div class="brand"><h1>CallFlow</h1></div><div class="headerclock"><strong id="liveClock">--:--:--</strong><span id="liveDate">Device local time</span></div></header>
 <div class="shell"><section class="panel cf-live" aria-labelledby="cfLiveHeading">
   <div class="cf-live-header">
@@ -70,13 +72,11 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
   </details>
   <p class="small cf-live-privacy">Local captions and approved spiels only. No audio recording, uploads or saved captions. Authorized mock calls only until approved for use.</p>
 </section>
-<main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><label class="record"><input type="checkbox" id="recording"><span><strong>Recording activated</strong> · Phone system only (not live captions)</span></label><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
+<main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
 <aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><div class="toast" role="status" id="toast"></div>
 <script>
 // ====== CONFIG: paste your Apps Script Web App /exec URL here ======
 const API_URL='https://script.google.com/macros/s/AKfycbzHIIapA_fDbHaxzj7I_snqVj7bJgILzkmt22WW9LI7tN3mmfn5V6xr-tPOEvSgXSpEqg/exec';
-function passcode(){let p='';try{p=sessionStorage.getItem('cfpw')||''}catch(_){}
-  if(!p){p=prompt('Passcode')||'';if(p)try{sessionStorage.setItem('cfpw',p)}catch(_){}}return p}
 
 const groups=[
 ['Opening', ["Thank you for calling VIIZ Service Desk. My name is Arnel. May I have your first and last name, please?"]],
@@ -118,13 +118,12 @@ function rewriteDescription(){const e=$('field-issue'),b=$('rewrite'),status=$('
 if(!raw){say('Enter a description first.','error');e.focus();return}
 if(raw.length>5000){say('Limit: 5,000 characters.','error');return}
 if(!API_URL||API_URL.indexOf('PASTE_')===0){say('Set API_URL in index.html first.','error');return}
-const pw=passcode();if(!pw){say('Passcode required.','error');return}
 const id=++rewriteVersion;b.disabled=true;b.textContent='Rewriting…';say('');
 const done=()=>{b.disabled=false;b.textContent='REWRITE'};
-fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({passcode:pw,notes:raw,task:'rewrite'})})
+fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({notes:raw,task:'rewrite'})})
 .then(r=>r.json()).then(res=>{
   if(id!==rewriteVersion)return;done();
-  if(!res.ok){if(/passcode/i.test(res.error||''))try{sessionStorage.removeItem('cfpw')}catch(_){}say(res.error||'Rewrite failed.','error');return}
+  if(!res.ok){say(res.error||'Rewrite failed.','error');return}
   if(e.value.trim()!==raw){say('Description changed; original AI result was not applied. Rewrite again.','error');return}
   e.value=String(res.text);data.issue=e.value;update();say('Rewritten. Review before copying.','ok')})
 .catch(()=>{if(id!==rewriteVersion)return;done();say('Network error. Check API_URL and deployment access.','error')})}
@@ -164,7 +163,7 @@ function stopTimer(){clearInterval(timerId);timerId=null;end=0;$('timer').textCo
 function startTimer(n){stopTimer();end=Date.now()+n*1000;$('timerLabel').textContent=`${n/60}-minute reminder running`;function tick(){const left=Math.max(0,Math.ceil((end-Date.now())/1000));$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timerId);timerId=null;$('timerLabel').textContent='Time elapsed — check in / escalate as appropriate.';toast('Timer elapsed')}}tick();timerId=setInterval(tick,250)}
 function reset(){start(false);toast('Form cleared');$('field-name').focus()}
 function newCaller(){start(true);toast('New caller started');$('field-name').focus()}
-function start(capture=false){rewriteVersion++;data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;$('recording').checked=false;stopTimer();initFields();render();update()}
+function start(capture=false){rewriteVersion++;data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;stopTimer();initFields();render();update()}
 $('reset').onclick=reset;$('newCaller').onclick=newCaller;$('guided').onclick=()=>{mode='guided';render()};$('library').onclick=()=>{mode='library';render()};$('copySummary').onclick=()=>copy(summary());$('stop').onclick=stopTimer;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.time)));start();
 function updateClock(){const now=new Date();$('liveClock').textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});$('liveDate').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · Local time'}updateClock();setInterval(updateClock,1000);
 (() => {
@@ -304,37 +303,169 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
       installing=false;await checkSupport();
     }catch(err){installing=false;failure=err.name==='NotAllowedError'?'Pack download denied or restricted.':(err.message||'Pack install failed.');badge('Manual mode','warn');status(failure+' Ask IT about approved setup.');buttons();}
   }
-  function chooseResponse(utterance) {
-    const t = String(utterance || '').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
-    if (!t) return null;
-    const has = pattern => pattern.test(t);
-    const p = (g,i) => groups[g][1][i];
-    // Rules return approved phrases only, never invented facts or completed actions.
-    const emergency = has(/\b(?:9\s*-?\s*1\s*-?\s*1|nine one one|nine eleven|emergency calls?|emergency center|psap|dispatch|public safety)\b/);
-    const impact = has(/\b(?:outage|down|not working|not receiving|not able|unable|cannot|can't|failed|failure|disrupt(?:ed|ion)?|urgent|all calls|no calls|won't|lost)\b/);
-    if (emergency && impact) return {reply:p(1,2),next:'Verify emergency-call impact. If active disruption is confirmed, follow the critical escalation procedure immediately.',urgent:true};
-    if (emergency) return {reply:p(4,2),next:'Confirm the reported impact; follow the required emergency escalation if applicable.',urgent:true};
-    if (has(/\b(?:frustrat(?:ed|ing|ion)|upset|ridiculous|unacceptable|angry|still waiting|long time|no response)\b/))
-      return {reply:p(14,0)+' '+p(14,4),next:'Acknowledge the concern and verify the actual status before making commitments.'};
-    if (has(/\b(?:ticket|reference|case number|tac[- ]?\d+|follow[ -]?up|status update)\b/))
-      return {reply:p(1,1)+' '+p(3,5),next:'Verify the ticket before providing updates.'};
-    if (has(/\b(?:not fixed|not resolved|still not working|still happening|same issue|still having|doesn't work|didn't work|not working|not back)\b/))
-      return {reply:p(1,0)+' '+p(4,0),next:'Verify what was already attempted and what is affected.'};
-    if (has(/\b(?:working now|fixed now|resolved now|back up now|it works now|all good now)\b/))
-      return {reply:p(15,0),next:'Confirm resolution and obtain closure permission, if applicable.'};
-    if (has(/\b(?:password|login|log[ -]?in|sign[ -]?in|error|network|internet|software|hardware|phone|softphone|connection|offline|system|device|audio|restart|reboot|access|disconnect|dropping|dropped)\b/))
-      return {reply:p(1,0)+' '+p(4,0),next:'Gather scope, location, incident time and emergency-call impact; troubleshoot per procedure.'};
-    if (has(/\b(?:thank you|thanks|that's all|nothing else|no other issue)\b/))
-      return {reply:p(2,0)+' '+p(16,0),next:'Confirm the issue and disposition before ending the call.'};
-    if (has(/\b(?:hello|good morning|good afternoon|good evening)\b/) && t.length < 40)
-      return {reply:p(0,0),next:'Gather caller details.'};
-    return {reply:p(1,1)+' '+p(5,2),next:'Ask relevant probing questions and verify the caller’s concern.'};
+  // ===== Spoken numbers -> digits ("nine one one" -> 911, "five five five one two three four" -> 5551234) =====
+  const NUM = {zero:0,oh:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  const base = x => x.toLowerCase().replace(/[.,!?;:]+$/, '');
+  const isNum = x => { const b = base(x); return b in NUM || b === 'hundred' || b === 'thousand' || b === 'double' || b === 'triple'; };
+  function convertRun(run) {
+    const t = [];
+    for (let i = 0; i < run.length; i++) {
+      const b = base(run[i]);
+      if (b === 'double' || b === 'triple') {
+        const n = base(run[i + 1] || '');
+        if (n in NUM && NUM[n] < 10) { for (let k = 0; k < (b === 'double' ? 2 : 3); k++) t.push(n); i++; continue; }
+        return null;
+      }
+      t.push(b);
+    }
+    if (t.every(x => x in NUM && NUM[x] < 10)) {
+      if (t.length < 2 || t[0] === 'oh' || t.every(x => x === 'oh')) return null;
+      return t.map(x => NUM[x]).join('');
+    }
+    if (t.some(x => x === 'hundred' || x === 'thousand')) {
+      let total = 0, cur = 0;
+      for (const x of t) {
+        if (x in NUM) cur += NUM[x];
+        else if (x === 'hundred') cur = (cur || 1) * 100;
+        else { total += (cur || 1) * 1000; cur = 0; }
+      }
+      return String(total + cur);
+    }
+    if (t.length === 1 && NUM[t[0]] >= 10) return String(NUM[t[0]]);
+    if (t.length === 2 && NUM[t[0]] >= 20 && NUM[t[0]] % 10 === 0 && NUM[t[1]] >= 1 && NUM[t[1]] < 10) return String(NUM[t[0]] + NUM[t[1]]);
+    return null;
   }
+  function numberize(text) {
+    const w = String(text).trim().split(/\s+/), out = [];
+    for (let i = 0; i < w.length;) {
+      if (!isNum(w[i])) { out.push(w[i++]); continue; }
+      let j = i;
+      while (j < w.length && isNum(w[j])) { j++; if (/[.,!?;:]$/.test(w[j - 1])) break; }
+      const conv = convertRun(w.slice(i, j));
+      if (conv === null) out.push(...w.slice(i, j));
+      else out.push(conv + ((w[j - 1].match(/[.,!?;:]+$/) || [''])[0]));
+      i = j;
+    }
+    return out.join(' ');
+  }
+  function sentence(text) {
+    let s = numberize(text).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    s = s[0].toUpperCase() + s.slice(1);
+    s = s.replace(/\bi\b/g, 'I');
+    if (!/[.?!]$/.test(s)) s += /^(?:who|what|when|where|why|how|is|are|do|does|did|can|could|would|will|may|have|has)\b/i.test(s) ? '?' : '.';
+    return s;
+  }
+
+  // ===== KNOWLEDGE BASE =====
+  // Add or edit entries here. The highest "pri" among matching entries wins.
+  //   all:  every regex must match the caller's sentence (lowercase)
+  //   say:  what you say, in natural L1 wording. {n} = ", FirstName" (blank if unknown), {c} = captured name
+  //   tip:  your next step (shown under the suggestion)   urgent: highlights in red
+  //   cap:  optional regex whose captured words fill {c}  when: optional extra test
+  // Only approved wording and questions. Never promise outcomes, ETAs or completed actions.
+  const EMG = /\b(?:9\s*-?\s*1\s*-?\s*1|nine one one|nine eleven|emergency calls?|emergency center|psap|dispatch|public safety)\b/;
+  const IMPACT = /\b(?:outage|down|not working|not receiving|not able|unable|cannot|can't|failed|failure|disrupt(?:ed|ion)?|urgent|all calls|no calls|won't|lost)\b/;
+  const NAME_RE = /\bmy name is ([a-z]+)(?: (?!and\b|from\b|calling\b|with\b|i\b|at\b|i'm\b)([a-z]+))?/;
+  const KB = [
+    {id:'emg-impact', title:'911 / emergency impact', pri:100, urgent:true, all:[EMG, IMPACT],
+      say:"I'm sorry to hear that{n}. I understand how urgent this is, so let me get someone from our Emergency Center to assist us. Is this affecting your ability to receive or handle emergency calls right now?",
+      tip:'If emergency calls are affected, go to Urgent escalation immediately. Ticket and documentation come after.'},
+    {id:'emg', title:'911 / emergency mention', pri:90, urgent:true, all:[EMG],
+      say:"I understand{n}. Just so I have this right, is this affecting your ability to receive or handle emergency calls?",
+      tip:'Confirm the impact. If emergency calls are affected, escalate to the Emergency Center right away.'},
+    {id:'manager', title:'Manager request', pri:80, all:[/\b(?:manager|supervisor|someone else|higher up)\b/],
+      say:"Of course{n}. Let me see if I can get our manager on the line to assist us. May I place you on a brief hold while I contact them?",
+      tip:'Ask hold permission first, then use Manager / transfer in Call flow.'},
+    {id:'frustrated', title:'Frustrated caller', pri:75, all:[/\b(?:frustrat\w*|upset|ridiculous|unacceptable|angry|still waiting|long time|no response)\b/],
+      say:"I understand where you're coming from{n}, and I'm sorry this has taken longer than expected. Let me see what else I can do to help.",
+      tip:'Acknowledge first. Check the real ticket status before promising anything.'},
+    {id:'ticket-num', title:'Ticket number given', pri:73, all:[/\btac[- ]?\d+|\bticket (?:number )?(?:is )?\d+/],
+      say:"Thank you for confirming. Let me pull up your ticket and check for any updates.",
+      tip:'Open the ticket and read the real status before answering. Type the number in TAC ticket number.'},
+    {id:'ticket', title:'Ticket follow-up', pri:72, all:[/\b(?:ticket|case number|reference number|follow[ -]?up|status update)\b/],
+      say:"I see. Let me pull up your ticket and check for any updates. Do you happen to have the ticket number handy?",
+      tip:'Verify the caller, then retrieve the ticket. Use Ticket follow-up in Call flow.'},
+    {id:'not-fixed', title:'Still not working', pri:69, all:[/\b(?:not fixed|not resolved|still not working|still happening|same issue|still having|doesn't work|didn't work|not back)\b/],
+      say:"I'm sorry it's still happening{n}. Just so I have the full picture, what have you tried so far?",
+      tip:'Record what was already attempted. Escalate if troubleshooting is exhausted.'},
+    {id:'resolved', title:'Caller says it works', pri:68, all:[/\b(?:working now|fixed now|resolved now|back up|it works now|all good now|working again|works now)\b/],
+      say:"Glad to hear it's working now{n}. Just to confirm, everything is working fine on your end?",
+      tip:'Confirm the actual result, then ask permission before closing the ticket.'},
+    {id:'eta', title:'Asking for timeframe', pri:66, all:[/\b(?:how long|when (?:will|can)|eta|timeframe|time frame|any update)\b/],
+      say:"I understand you'd like to get this resolved as soon as possible. We don't have a confirmed timeframe just yet, but I'll keep you updated and make sure your ticket stays open until it's resolved.",
+      tip:'Only give a time if the ticket confirms one. Otherwise say there is none yet.'},
+    {id:'phone', title:'Callback number given', pri:65, all:[/\d(?:[\s().-]?\d){6,}/],
+      say:"Okay, I've got that. May I also have your email address?",
+      tip:'Read the number back to confirm, then type it in Callback number.'},
+    {id:'email', title:'Email given', pri:64, all:[/@|\bat\b.{1,30}\bdot (?:com|org|net|gov|edu|us)\b|\bdot (?:com|org|net|gov|edu|us)\b/],
+      say:"Thank you for confirming. When did you first notice the issue?",
+      tip:'Spell the email back to confirm, then type it in Email address.'},
+    {id:'name', title:'Name given', pri:62, all:[NAME_RE], cap:NAME_RE,
+      say:"Thank you, {c}. May I ask which company you're calling from?",
+      tip:'Type the name in Full name.'},
+    {id:'company', title:'Company given', pri:61, all:[/\b(?:calling from|i'm from|we're from)\b/],
+      say:"Thank you. And what's the best callback number for you?",
+      tip:'Type the company in Company.'},
+    {id:'multi', title:'Multiple users affected', pri:55, all:[/\b(?:everyone|everybody|all (?:of )?(?:our|the) (?:users|agents|staff|positions)|whole (?:center|office|site)|multiple (?:users|agents|positions|sites)|several (?:users|agents|positions))\b/],
+      say:"I understand{n}. That sounds like it's affecting more than one person. Let me gather a few more details first. When did you first notice the issue?",
+      tip:'Wider impact. Ask about emergency-call impact and consider escalation.'},
+    {id:'login', title:'Login / access issue', pri:50, all:[/\b(?:password|log[ -]?in|sign[ -]?in|locked out|account|access)\b/],
+      say:"I'm sorry to hear that{n}. Let me look into that for you. Is this happening to just you, or are other users affected too?",
+      tip:'Get scope, the exact error message and the start time. Troubleshoot per authorized procedure.'},
+    {id:'network', title:'Network / connectivity', pri:48, all:[/\b(?:network|internet|connection|offline|wifi|wi-fi|vpn|latency|dropping|dropped|disconnect\w*|dial tone)\b/],
+      say:"I see{n}. Let me look into that for you. Which site or location is affected?",
+      tip:'Capture the site, start time and whether emergency calls are affected.'},
+    {id:'audio', title:'Phone / audio issue', pri:46, all:[/\b(?:audio|no sound|can't hear|cannot hear|one[- ]way|echo|headset|softphone|phone|call quality|static|choppy)\b/],
+      say:"I'm sorry to hear that{n}. Let me see how I can help. Is it happening on every call, or only on some of them?",
+      tip:'Narrow it down: all calls or some, one position or many.'},
+    {id:'software', title:'Software / system error', pri:44, all:[/\b(?:error|software|application|app|crash\w*|freez\w*|frozen|slow|update|install\w*|system|server|cad)\b/],
+      say:"I see. Let me check what we can do about that. Could you tell me exactly what the error says, or what you see on the screen?",
+      tip:'Record the exact message and which users or positions are affected.'},
+    {id:'thanks', title:'Caller thanks you', pri:35, all:[/\b(?:thank you|thanks|that's all|nothing else|no other)\b/],
+      say:"You're welcome{n}. Is there anything else I can assist you with today?",
+      tip:'Confirm the ticket number and disposition before ending the call.'},
+    {id:'bye', title:'Caller saying goodbye', pri:30, all:[/\b(?:bye|goodbye|have a good|take care)\b/],
+      say:"Thank you for calling VIIZ Service Desk. Have a great day!",
+      tip:'Finish documentation and tick the completion checklist.'},
+    {id:'hello', title:'Greeting', pri:25, all:[/\b(?:hello|hi|good morning|good afternoon|good evening)\b/], when:t => t.length < 40,
+      say:"Thank you for calling VIIZ Service Desk. My name is Arnel. May I have your first and last name, please?",
+      tip:'Start recording in the phone system, then get the caller details.'},
+    {id:'problem', title:'General problem', pri:20, all:[/\b(?:problem|issue|help|trouble|concern)\b/],
+      say:"I'm sorry to hear that. Let me see how I can help. Can you tell me a little more about what's happening?",
+      tip:'Probe, then pick the call type in Call flow.'}
+  ];
+  const KB_DEFAULT = {id:'default', title:'No exact match', pri:0, say:"I see. Let me look into that for you. Could you tell me a little more about what's happening?",
+    tip:'Ask a probing question, then identify the call type in Call flow.'};
+  function firstName() {
+    const n = String((typeof data !== 'undefined' && data.name) || '').trim().split(/\s+/)[0];
+    return n ? n[0].toUpperCase() + n.slice(1) : '';
+  }
+  function chooseResponse(utterance) {
+    const t = String(utterance || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    let best = null;
+    for (const e of KB) {
+      if (e.when && !e.when(t)) continue;
+      if (!e.all.every(r => r.test(t))) continue;
+      if (!best || e.pri > best.pri) best = e;
+    }
+    best = best || KB_DEFAULT;
+    let c = '';
+    if (best.cap) {
+      const m = t.match(best.cap);
+      if (m) c = m.slice(1).filter(Boolean).join(' ').replace(/\b[a-z]/g, x => x.toUpperCase());
+    }
+    const nm = firstName();
+    const reply = best.say.replace(/\{n\}/g, nm ? ', ' + nm : '').replace(/\{c\}/g, c || 'there');
+    return {reply: reply, next: best.tip, urgent: Boolean(best.urgent), title: best.title};
+  }
+
   function suggest(text) {
     const result = chooseResponse(text);
-    suggested = result ? personalize(result.reply) : '';
+    suggested = result ? result.reply : '';
     el('Reply').textContent = suggested || 'Waiting for caller’s words…';
-    el('Next').textContent = result ? result.next : '';
+    el('Next').textContent = result ? 'Guide · ' + result.title + ': ' + result.next : '';
     el('Next').classList.toggle('urgent', Boolean(result && result.urgent));
     el('Copy').disabled = !suggested;
   }
@@ -374,20 +505,21 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     rec.onresult = event => {
       if (id !== run || recognizer !== rec) return;
       if(!speechSeen){speechSeen=true;recognitionState='Receiving text';status('Captions active.');}
-      let interim = '';
+      let interim = '', fresh = '';
       for (let i = 0; i < event.results.length; i++) {
         const result = event.results[i];
         const text = result[0] && result[0].transcript ? result[0].transcript.trim() : '';
-        if (result.isFinal && i >= processed) {
-          finalText = (finalText + ' ' + text).trim().slice(-900);
-          lastUtterance = text; processed = i+1;
-        } else if (!result.isFinal) interim += ' ' + text;
+        if (result.isFinal) {
+          if (i >= processed) {
+            processed = i + 1;
+            if (text) { fresh = sentence(text); finalText = (finalText ? finalText + '\n' : '') + fresh; }
+          }
+        } else interim += ' ' + text;
       }
-      cap.value = (finalText + interim).trim().slice(-1200);
+      finalText = finalText.split('\n').slice(-30).join('\n');
+      cap.value = finalText + (interim.trim() ? (finalText ? '\n' : '') + '…' : '');
       cap.scrollTop = cap.scrollHeight;
-      // Respond to current speech, not the whole transcript from an earlier issue.
-      if (interim.trim().length >= 6) sched(interim);
-      else if (lastUtterance) sched(lastUtterance);
+      if (fresh) { lastUtterance = fresh; clearTimeout(dt); suggest(fresh); }
     };
     rec.onerror = event => {
       if (id !== run || recognizer !== rec) return;
@@ -450,17 +582,14 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
         : 'Audio capture failed. Use manual input or check approved browser support.',true);
     }
   }
-  cap.addEventListener('input', () => { if (!active && !pending) sched(cap.value.slice(-1200)); });
+  cap.addEventListener('input', () => { if (!active && !pending) sched(cap.value.trim().split('\n').pop()); });
   el('Start').onclick = startCaptions;
   el('Install').onclick = installPack;
   el('Report').onclick=()=>copy(report());
   el('Stop').onclick = () => stop(pending?'Caption request canceled. Dismiss any open sharing dialog.':undefined);
   el('Copy').onclick = () => { if (suggested) copy(suggested); };
-  ['reset','newCaller'].forEach(id => document.getElementById(id).addEventListener('click', () => {
-    stop(ready?'Ready for a new mock call.':(blockedReason || 'Type a short phrase for a suggestion.'));
-    captureState='Not requested';surfaceState='—';trackState='—';recognitionState='Not started';failure=blockedReason||'—';signal('Not tested');
-    badge(ready?'Ready':'Manual mode',ready?'':'warn');
-  },true));
+  // New caller / Clear form only clear the caption text. Captions stop ONLY via the Stop button.
+  ['reset','newCaller'].forEach(id => document.getElementById(id).addEventListener('click', clearText, true));
   window.addEventListener('pagehide', () => stop());
   checkSupport();
 })();

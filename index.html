@@ -134,7 +134,7 @@ fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'}
   if(!res.ok){say(res.error||'Rewrite failed.','error');return}
   if(e.value.trim()!==raw){say('Description changed; original AI result was not applied. Rewrite again.','error');return}
   e.value=String(res.text);data.issue=e.value;update();say('Rewritten. Review before copying.','ok');if(window.cfAnalyze)window.cfAnalyze()})
-.catch(()=>{if(id!==rewriteVersion)return;done();say('Network error. Check API_URL and deployment access.','error')})}
+.catch(()=>{if(id!==rewriteVersion)return;done();say('Cannot reach the rewrite service. In Apps Script, set Who has access to Anyone and redeploy.','error')})}
 const all=g=>groups[g][1].map((_,i)=>[g,i]);
 const stages={
 opening:{title:'Opening & recording',note:'Activate call recording in the phone system. Obtain the full name, then ask how you can help in your own words.',p:all(0),a:[['Caller has explained concern','identify']]},
@@ -600,18 +600,18 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     if (when) scope.push('Started: ' + when[0] + '.');
     if (data.site) scope.push('Site: ' + data.site + '.');
     const unknown = [];
+    if (!emg) unknown.push('whether emergency calls are affected');
     if (!data.name) unknown.push('caller name');
     if (!data.company) unknown.push('company');
     if (!data.phone) unknown.push('callback number');
     if (!data.site && !SITE_RE.test(t)) unknown.push('affected site');
     if (!when && !data.observed) unknown.push('when it started');
-    if (!emg) unknown.push('whether emergency calls are affected');
     if (!TRIED_RE.test(t)) unknown.push('what was already tried');
     const next = chooseResponse(t, SKIP_IDS);
     const text = [
       'Likely problem: ' + problem,
       'Scope / impact: ' + (scope.join(' ') || 'Not stated yet.'),
-      'Still unknown: ' + (unknown.slice(0, 5).join(', ') || 'Nothing critical missing.'),
+      'Still unknown: ' + (unknown.slice(0, 6).join(', ') || 'Nothing critical missing.'),
       'Suggested next step: ' + (next ? next.next : 'Keep gathering details.')
     ].join('\n');
     if (out.value !== text) out.value = text;
@@ -663,7 +663,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
       let interim = '', fresh = '';
       for (let i = 0; i < event.results.length; i++) {
         const result = event.results[i];
-        const text = result[0] && result[0].transcript ? result[0].transcript.trim() : '';
+        const text = result[0] && result[0].transcript ? result[0].transcript.replace(/<\/?s>/gi, ' ').replace(/\s+/g, ' ').trim() : '';
         if (result.isFinal) {
           if (i >= processed) {
             processed = i + 1;

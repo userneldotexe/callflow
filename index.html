@@ -1,0 +1,467 @@
+<!doctype html><html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CallFlow</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#172437;background:#fff;--navy:#173654;--blue:#1765b0;--muted:#617184;--line:#dce5ed}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}header{background:var(--navy);color:white;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.logo{background:#ffffff17;border:1px solid #ffffff35;border-radius:10px;padding:10px;font-weight:800;letter-spacing:1px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;margin:4px 0 0;color:#d5e3f0}.btn{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 13px;border-radius:8px;font-weight:600;font-size:13px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.headerbtn{background:transparent;color:white;border-color:#ffffff55}.shell{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:270px minmax(0,1fr) 310px;gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #20354d06;padding:16px;min-width:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 9px}p{line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.5}.record{display:flex;gap:8px;align-items:flex-start;padding:11px;background:#fef6e9;border:1px solid #f0d6a7;border-radius:8px;font-size:12px;margin-bottom:14px}.record input{accent-color:var(--blue);margin-top:2px}.field{display:block;font-size:12px;font-weight:650;margin-top:10px;color:#3b4e62}.field input,.field textarea,.field select,.search{display:block;width:100%;border:1px solid #cfdbe5;border-radius:7px;padding:9px;margin-top:5px;background:#fff;color:#172437;font-size:13px;min-width:0}.field textarea{resize:vertical;min-height:66px}.tabs{display:flex;gap:6px;background:#e8eef4;padding:5px;border-radius:10px;margin-bottom:14px}.tab{flex:1;border:0;background:transparent;color:#526579;padding:10px;border-radius:7px;font-weight:650;font-size:13px}.tab.active{background:white;color:var(--navy);box-shadow:0 1px 5px #253d5420}.stage-title{font-size:23px;margin:7px 0 8px}.stage-note{font-size:13px;color:var(--muted);margin:0 0 16px}.phrase{border:1px solid var(--line);border-left:3px solid #8db4d9;border-radius:8px;padding:12px 13px;margin:9px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.phrase p{font-size:15px;line-height:1.55;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.phrase button{flex:none;padding:5px 8px;font-size:11px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.action{flex:1;min-width:140px;text-align:left;padding:11px;border-radius:8px;border:1px solid #c5d9ea;background:#f2f8fe;color:#134d80;font-size:13px;font-weight:650}.action:hover,.btn:hover{filter:brightness(.96)}.danger{background:#fff4f3;color:#a52c25;border-color:#f1c4c1}.notice{background:#fff6e7;border:1px solid #f0d5a0;border-radius:8px;padding:12px;font-size:12px;line-height:1.5;margin:10px 0}.toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}.timer{font-size:35px;letter-spacing:2px;font-weight:750;font-variant-numeric:tabular-nums;margin:7px 0;color:var(--navy)}.row{display:flex;gap:7px;flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:16px 0}.summary{font-size:12px;white-space:pre-wrap;background:#f5f8fb;border-radius:8px;padding:10px;overflow-wrap:anywhere;line-height:1.6}.cataloggrid button{white-space:normal}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173654;color:white;padding:10px 16px;border-radius:8px;z-index:5;font-size:13px;display:none}.checkline{display:flex;gap:8px;font-size:13px;align-items:flex-start;margin:9px 0}.checkline input{accent-color:var(--blue)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #70b5fb;outline-offset:2px}
+
+header{background:#fff;color:var(--navy);border-bottom:1px solid var(--line)}.panel{border-radius:5px;box-shadow:none}.tabs{flex-wrap:wrap;background:#f5f7fa;border-radius:5px}.tab{min-width:100px}.flow{display:grid;gap:7px;margin:12px 0}.flowrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.flowbtn{width:100%;min-height:42px;white-space:normal;border-radius:5px}.arrow{text-align:center;color:#70849a;font-size:14px}.summary{background:#fafbfc}.field input,.field textarea,.field select,.search{border-radius:4px}
+
+/* Layout: navigator left, caller form right */
+body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330px,.8fr) minmax(0,1.2fr);gap:16px;padding:18px;align-items:start}.panel{padding:17px;background:#fff;border-color:#dce1e7;border-radius:6px}.headerclock{text-align:right;font-variant-numeric:tabular-nums}.headerclock strong{display:block;font-size:23px;color:#173654;letter-spacing:.5px}.headerclock span{font-size:12px;color:#617184}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}.sectionhead h2{margin:0;font-size:18px}.record{padding:6px 9px;margin-bottom:10px;align-items:center}.record span{line-height:1.4}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.fieldgrid .field{margin:0;font-size:13px}.fieldgrid .field input{font-size:14px;min-height:34px;padding:7px 9px}.fieldgrid .field textarea{font-size:14px;min-height:115px;padding:9px;line-height:1.5;font-weight:400}.fieldgrid .wide{grid-column:1/-1}.summaryActions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:5px}.summary{border:1px solid var(--line);background:#fafbfc;font:13px/1.55 Segoe UI,Arial,sans-serif;padding:12px;min-height:0}.miniTimer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);margin-top:14px}.miniTimer .timer{font-size:22px;margin:0;letter-spacing:0}.miniTimer .btn{padding:6px 10px}.miniTimer .small{flex-basis:100%;margin:0}.tabs{margin-bottom:8px;flex-wrap:nowrap}.tab{min-width:0;padding:10px 6px}.flow{gap:2px;margin:6px 0}.flowrow{gap:4px}.flowbtn{font-size:11px;min-height:27px;padding:4px 3px;line-height:1.25}.flowbtn.sel{background:var(--navy);color:white;outline:none}.flowbtn.emergency:not(.sel){background:#fff1ef;color:#9d352c}.flowbtn.tech:not(.sel){background:#eaf3ff;color:#205b9d}.flowbtn.follow:not(.sel){background:#f2eef9;color:#6d4d95}.arrow{font-size:10px;line-height:12px}.stage-title{font-size:19px}.phrase{padding:12px;margin:7px 0}.phrase p{font-size:14px}.cataloggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.cataloggrid button{min-height:44px;text-align:left;padding:8px;font-size:12px}.cataloggrid button.sel{background:var(--navy);color:white}.quickbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.quickbar .btn{font-size:12px;padding:7px 9px}.completion summary{cursor:pointer;font-size:13px;font-weight:650}.flowhead{font-size:12px;font-weight:700;color:var(--navy)}.fieldgrid h3{grid-column:1/-1}.fieldname{display:flex;align-items:center;gap:6px;position:relative}.hint{position:relative;border:1px solid #c9d6e3;color:#1765b0;background:#f1f6fb;border-radius:4px;font-size:11px;font-weight:700;line-height:16px;width:22px;height:19px;padding:0;cursor:help}.hinttext{display:none;position:absolute;z-index:10;top:calc(100% + 5px);left:0;max-width:min(320px,80vw);width:max-content;padding:9px 12px;background:#173654;color:white;border-radius:5px;font-size:12px;font-weight:400;line-height:1.5;box-shadow:0 4px 12px #0002;white-space:normal}.hint:hover+.hinttext,.hint:focus+.hinttext{display:block}.rewritebar{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.rewritebar .btn{padding:7px 14px}.rewritebar .small{flex:1 1 100%;min-width:0;margin:0}.small.error{color:#a52c25}.small.ok{color:#216a47}.caller-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.caller-actions .btn{padding:7px 12px;border-radius:5px}
+
+/* Live assist */
+.cf-live{border:1px solid var(--line);border-radius:6px;padding:13px;margin:0;background:white;min-width:0}
+.cf-live-header,.cf-live-replyhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cf-live-header h3{margin:0;color:var(--navy);font-size:15px}
+.cf-live-badge{background:#edf2f7;color:#526579;border-radius:4px;font-size:11px;font-weight:650;padding:4px 7px}
+.cf-live-badge.active{background:#e8f5ed;color:#216a47}.cf-live-badge.warn{background:#fff4e6;color:#87510e}
+.cf-live-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0 5px}
+.cf-live-controls select{flex:1;min-width:125px;border:1px solid var(--line);border-radius:5px;background:#fff;padding:7px;color:var(--navy);font-size:12px}
+.cf-live .btn{padding:6px 9px;font-size:12px;border-radius:5px}
+.cf-live .small{margin:6px 0;font-size:11px;overflow-wrap:anywhere}
+.cf-live-label{display:block;font-size:12px;font-weight:700;color:#344a5c;margin:7px 0 4px}
+#cfLiveCaption{width:100%;display:block;border:1px solid #cfdbe5;border-radius:5px;font:12px/1.5 Segoe UI,Arial,sans-serif;color:#526579;padding:8px;min-height:74px;resize:vertical}
+#cfLiveCaption:read-only{background:#f8fafc}
+.cf-live-replyhead{margin-top:7px}
+.cf-live-reply{font-size:18px;line-height:1.5;padding:12px;margin-top:4px;border:1px solid #d8e6f3;border-left:3px solid #1765b0;background:#f3f8fd;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:45px}
+.cf-live-next{color:#365875}.cf-live-next.urgent{color:#a52c25;font-weight:650}.cf-live-privacy{color:#637385}
+.shell{grid-template-rows:min-content 1fr}
+.shell>.cf-live{grid-column:1;grid-row:1}
+.shell>.main{grid-column:1;grid-row:2}
+.shell>.left{grid-column:2;grid-row:1/3}
+.cf-live-controls [hidden]{display:none!important}
+.cf-live-signal{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:11px;color:#526579}
+.cf-live-signal>span{flex:1}
+.cf-live-meter{height:8px;width:38%;min-width:60px;background:#e4ebf1;border-radius:4px;overflow:hidden}
+.cf-live-meter span{display:block;width:0;height:100%;background:#269467;transition:width .1s}
+.cf-live-diagnostics{border-top:1px solid var(--line);margin-top:9px;padding-top:8px;font-size:12px;color:var(--muted)}
+.cf-live-diagnostics summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.cf-live-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 monospace;background:#f6f8fb;padding:8px;border-radius:4px}
+
+@media(max-width:900px){.shell{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);padding:10px;gap:10px}.panel{padding:12px}.cataloggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{display:flex;flex-direction:column}.shell>.cf-live{order:0;width:100%}.shell>.left{order:1;width:100%}.shell>.main{order:2;width:100%}.fieldgrid{grid-template-columns:1fr 1fr}.headerclock strong{font-size:19px}.hinttext{max-width:75vw}}
+@media(max-width:560px){.fieldgrid{grid-template-columns:1fr}.panel{padding:10px}}
+</style></head><body><header><div class="brand"><h1>CallFlow</h1></div><div class="headerclock"><strong id="liveClock">--:--:--</strong><span id="liveDate">Device local time</span></div></header>
+<div class="shell"><section class="panel cf-live" aria-labelledby="cfLiveHeading">
+  <div class="cf-live-header">
+    <h3 id="cfLiveHeading">Live assist</h3>
+    <span id="cfLiveBadge" class="cf-live-badge">Checking</span>
+  </div>
+  <div class="cf-live-controls">
+    <select id="cfLiveSource" aria-label="Caller audio source">
+      <option value="system">Entire screen + system audio (any app)</option>
+      <option value="tab">Browser tab (web softphone)</option>
+      <option value="window">Single window</option>
+    </select>
+    <button class="btn primary" id="cfLiveStart" type="button" disabled>Start captions</button>
+    <button class="btn" id="cfLiveStop" type="button" disabled>Stop</button>
+    <button class="btn" id="cfLiveInstall" type="button" hidden>Install local English pack</button>
+  </div>
+  <p id="cfLiveStatus" class="small" role="status">Checking local caption support…</p>
+  <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not tested</span><div class="cf-live-meter" aria-label="Audio level"><span id="cfLiveMeter"></span></div></div>
+  <label for="cfLiveCaption" class="cf-live-label">Live captions / caller's words</label>
+  <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Captions appear here when supported. You can also type the caller's words to get a suggestion."></textarea>
+  <div class="cf-live-replyhead">
+    <span class="cf-live-label">Suggested response</span>
+    <button class="btn" id="cfLiveCopy" type="button" disabled>Copy</button>
+  </div>
+  <div id="cfLiveReply" class="cf-live-reply" aria-live="polite">Waiting for caller's words…</div>
+  <div id="cfLiveNext" class="small cf-live-next"></div>
+  <details class="cf-live-diagnostics"><summary>Caption diagnostics</summary>
+    <pre id="cfLiveDiagnostic">Checking…</pre>
+    <button class="btn" id="cfLiveReport" type="button">Copy diagnostics</button>
+  </details>
+  <p class="small cf-live-privacy">Local captions and approved spiels only. No audio recording, uploads or saved captions. Authorized mock calls only until approved for use.</p>
+</section>
+<main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><label class="record"><input type="checkbox" id="recording"><span><strong>Recording activated</strong> · Phone system only (not live captions)</span></label><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
+<aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><div class="toast" role="status" id="toast"></div>
+<script>
+// ====== CONFIG: paste your Apps Script Web App /exec URL here ======
+const API_URL='https://script.google.com/macros/s/AKfycbzHIIapA_fDbHaxzj7I_snqVj7bJgILzkmt22WW9LI7tN3mmfn5V6xr-tPOEvSgXSpEqg/exec';
+function passcode(){let p='';try{p=sessionStorage.getItem('cfpw')||''}catch(_){}
+  if(!p){p=prompt('Passcode')||'';if(p)try{sessionStorage.setItem('cfpw',p)}catch(_){}}return p}
+
+const groups=[
+['Opening', ["Thank you for calling VIIZ Service Desk. My name is Arnel. May I have your first and last name, please?"]],
+['Empathy and acknowledgment',["I'm sorry to hear that. Let me see how I can help.","I understand. Let me look into that for you.","I understand how urgent this is. Let me get someone to assist us.","I see. Let me check what we can do about that."]],
+['After the caller provides information',["Alright, thank you.","I appreciate that.","Okay, I've got that.","Thank you for confirming.","Thank you for clarifying."]],
+['Requesting caller information',["May I ask which company you're calling from?","What's the best callback number for you?","In case we get disconnected, what's the best number to reach you?","May I also have your email address?","When did you first notice the issue?","Do you happen to have a ticket number for this?","Which site or location is affected?"]],
+['Probing and clarification',["Have you tried anything so far to resolve it?","Just to make sure I understood correctly, you're saying that [Issue], right?","Is this affecting your ability to receive or handle emergency calls?","I'm sorry, could you repeat that for me?","Could you spell that out for me, please?"]],
+['Reassurance and transitions',["Let me check on that real quick.","I'll look into this further.","Let me gather a few more details first.","Let me get someone from our team to assist us."]],
+['Creating and updating tickets',["Let me create a ticket for this so we have it documented.","I'll go ahead and create a ticket for your concern.","May I have about three minutes to get this documented?","I've created ticket TAC-[Number] for your reference.","Let me pull up your ticket and check for any updates.","I'll add that information to your existing ticket."]],
+['Placing the caller on hold',["May I place you on a brief hold while I check on this?","Would it be alright if I placed you on hold for about three minutes?","You're welcome to stay on the line while I check."]],
+['Returning from hold',["Thank you for waiting.","Thank you for your patience."]],
+['Troubleshooting',["Let's try a few things and see if that helps.","Could you try this for me?"]],
+['911 / Emergency Center concerns',["I'm sorry to hear that. Let me get someone from our Emergency Center to assist us.","I understand the urgency. I'll reach out to our Emergency Center right away.","I'll also create a ticket so we have your concern documented.","I'm sending a message to our Emergency Center now.","I've reached out to the team. May I have about five minutes while we wait for a response?","I'll keep you updated while we wait for their response."]],
+['No response and manager escalation',["We haven't heard back from the team yet. Let me reach out to their manager directly.","Let me see if I can get their manager on the line to assist us.","May I place you on a brief hold while I contact the manager?","I'm still trying to get someone on the line for you. Thank you for your patience."]],
+['Warm transfer',["Hi, Joseph. This is Arnel from the Service Desk. I have [Name] from [Company] on the line regarding [Issue]. Their callback number is [Phone], their email is [Email], and the ticket number is [Ticket]. Would you be able to assist them?","Hi, [Name]. Thank you for waiting. I have our manager, Joseph Nelson, on the line to assist you further.","I've already provided him with the details of your concern, so I'll go ahead and connect you.","Joseph, I have [Name] on the line with us now.","I'll leave you both to continue. Thank you."]],
+['Unresolved issues and setting expectations',["This will need further investigation from our technical team.","We don't have a confirmed timeframe just yet.","We're still waiting for an update from the team.","I'll make sure your concern is documented and escalated.","We'll keep your ticket open until the issue is resolved.","I'll add your request for a follow-up to the ticket."]],
+['Handling frustrated callers',["I understand where you're coming from.","I'm sorry this has taken longer than expected.","I understand your frustration, especially since this has happened before.","I understand you'd like to get this resolved as soon as possible.","Let me see what else I can do to help."]],
+['Resolution and ticket closure',["Just to confirm, everything is working fine on your end now?","Are you still experiencing any issues?","Glad to hear it's working now.","Would it be alright if I closed the ticket?","I'll go ahead and close the ticket with your confirmation.","Once again, your reference number is TAC-[Number]."]],
+['Closing',["Is there anything else I can assist you with today?","Is there anything else I can help you with?","Anything else I can do for you today?","Thank you for calling VIIZ Service Desk. Have a great day!","Thank you for your time. Have a wonderful day!","Thank you for calling. Take care!"]]
+];
+const $=id=>document.getElementById(id); const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const fields=[['name','Full name','text'],['company','Company','text'],['phone','Callback number','tel'],['email','Email address','email'],['received','Call received (local time)','datetime-local'],['observed','Incident date and time / time zone','text'],['site','Site / location','text'],['ticket','TAC ticket number','text'],['issue','Description','textarea']];
+const checkNames=['Caller details documented','Ticket created or retrieved','Reference number provided','Resolution / escalation documented','Closure permission or handoff confirmed, if applicable','Additional assistance offered, if applicable'];
+let data={},step='opening',history=[],type='',mode='guided',query='',end=0,timerId=null,toastId=null;
+function localNow(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,19)}
+function ticket(){let v=(data.ticket||'').trim();return v?(/^TAC[- ]?/i.test(v)?v:'TAC-'+v):''}
+function personalize(p){const m={'[Name]':data.name,'[Company]':data.company,'[Phone]':data.phone,'[Email]':data.email,'[Issue]':data.issue,'[Ticket]':ticket(),'TAC-[Number]':ticket()};return p.replace(/TAC-\[Number\]|\[(Name|Company|Phone|Email|Issue|Ticket)\]/g,k=>m[k]||k)}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').style.display='none',2200)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copied')}catch{const t=make('textarea');t.value=s;document.body.append(t);t.select();try{if(!document.execCommand('copy'))throw Error();toast('Copied')}catch{toast('Copy unavailable; select text manually')}t.remove()}}
+function phrase(g,i){const raw=groups[g][1][i],box=make('div','phrase'),p=make('p','livephrase',personalize(raw)),b=make('button','btn','Copy');p.dataset.raw=raw;b.onclick=()=>copy(personalize(raw));box.append(p,b);return box}
+function update(){document.querySelectorAll('.livephrase').forEach(p=>p.textContent=personalize(p.dataset.raw));$('summary').textContent=summary()}
+function clean(v){return String(v||'').trim()}
+function prettyReceived(v){if(!v)return 'Not recorded';const d=new Date(v);return isNaN(d)?v:d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'})+' (device local time)'}
+function summary(){const lines=[`Ticket: ${ticket()||'Not provided'}`,`Call received: ${prettyReceived(data.received)}`,`Caller: ${clean(data.name)||'Not provided'}`,`Company: ${clean(data.company)||'Not provided'}`,`Callback: ${clean(data.phone)||'Not provided'}`,`Email: ${clean(data.email)||'Not provided'}`,`Incident date/time: ${clean(data.observed)||'Not provided'}`];if(clean(data.site))lines.push('Site: '+clean(data.site));if(type)lines.push('Concern type: '+type);return lines.join('\n')+'\n\nDescription:\n'+(clean(data.issue)||'Not documented')}
+let rewriteVersion=0;
+const fieldHints={name:groups[0][1][0],company:groups[3][1][0],phone:groups[3][1][2],email:groups[3][1][3],received:'Record the call received time from your phone system.',observed:groups[3][1][4],site:groups[3][1][6],ticket:groups[3][1][5],issue:groups[4][1][0]+'  '+groups[4][1][2]};
+function initFields(){const root=$('fields');root.replaceChildren();fields.forEach(([k,label,t])=>{const l=make('div','field'+(t==='textarea'?' wide':'')),head=make('div','fieldname'),labelEl=make('label','',label),hint=make('button','hint','?'),tip=make('span','hinttext',fieldHints[k]);labelEl.htmlFor='field-'+k;hint.type='button';hint.setAttribute('aria-label','Suggested spiel for '+label);tip.id='hint-'+k;hint.setAttribute('aria-describedby',tip.id);head.append(labelEl,hint,tip);const e=make(t==='textarea'?'textarea':'input');if(t!=='textarea')e.type=t;if(t==='datetime-local')e.step='1';e.id='field-'+k;e.value=data[k]||'';e.autocomplete='off';if(k==='issue')e.placeholder='Enter the reported concern, impact, actions taken and next steps…';e.addEventListener('input',()=>{data[k]=e.value;update()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey&&t!=='textarea'){ev.preventDefault();const inputs=Array.from(root.querySelectorAll('input, textarea'));inputs[inputs.indexOf(e)+1]?.focus()}});l.append(head,e);if(k==='issue'){const bar=make('div','rewritebar'),b=make('button','btn primary','REWRITE'),status=make('span','small','');b.type='button';b.id='rewrite';status.id='rewriteStatus';status.setAttribute('role','status');b.onclick=()=>rewriteDescription();b.title='Send description to Gemini. Use fictional or nonconfidential text only.';bar.append(b,status);l.append(bar)}root.append(l)});$('checks').replaceChildren();checkNames.forEach(s=>{const l=make('label','checkline'),c=make('input');c.type='checkbox';l.append(c,document.createTextNode(s));$('checks').append(l)})}
+function rewriteDescription(){const e=$('field-issue'),b=$('rewrite'),status=$('rewriteStatus'),raw=e.value.trim();const say=(msg,cls='')=>{status.textContent=msg;status.className='small '+cls};
+if(!raw){say('Enter a description first.','error');e.focus();return}
+if(raw.length>5000){say('Limit: 5,000 characters.','error');return}
+if(!API_URL||API_URL.indexOf('PASTE_')===0){say('Set API_URL in index.html first.','error');return}
+const pw=passcode();if(!pw){say('Passcode required.','error');return}
+const id=++rewriteVersion;b.disabled=true;b.textContent='Rewriting…';say('');
+const done=()=>{b.disabled=false;b.textContent='REWRITE'};
+fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({passcode:pw,notes:raw,task:'rewrite'})})
+.then(r=>r.json()).then(res=>{
+  if(id!==rewriteVersion)return;done();
+  if(!res.ok){if(/passcode/i.test(res.error||''))try{sessionStorage.removeItem('cfpw')}catch(_){}say(res.error||'Rewrite failed.','error');return}
+  if(e.value.trim()!==raw){say('Description changed; original AI result was not applied. Rewrite again.','error');return}
+  e.value=String(res.text);data.issue=e.value;update();say('Rewritten. Review before copying.','ok')})
+.catch(()=>{if(id!==rewriteVersion)return;done();say('Network error. Check API_URL and deployment access.','error')})}
+const all=g=>groups[g][1].map((_,i)=>[g,i]);
+const stages={
+opening:{title:'Opening & recording',note:'Activate call recording in the phone system. Obtain the full name, then ask how you can help in your own words.',p:all(0),a:[['Caller has explained concern','identify']]},
+identify:{title:'Identify the concern',note:'Select the call type based on what the caller reports. If emergency call handling is impaired or there is immediate danger, follow your critical-incident process without delay.',p:all(1),a:[['911 / Emergency Center concern','gather911','911 / Emergency Center'],['Technical issue','gatherTech','Technical support'],['Existing TAC follow-up','gatherFollow','Ticket follow-up'],['General inquiry','gatherOther','General inquiry'],['Active 911 disruption / urgent escalation','urgent','Critical 911 disruption']]},
+urgent:{title:'Urgent 911 escalation',note:'Contact the designated emergency escalation channel immediately per authorized procedures. Do not make ticket creation, a hold timer, or routine questioning a prerequisite. If this is a caller reporting an actual emergency, follow your authorized emergency-call handling protocol.',p:[[10,1],[10,3],[10,2]],a:[['Emergency Center contacted','emergencyResponse'],['Manager / designated escalation needed','manager'],['Gather remaining details when safe','gather911']]},
+gather911:{title:'Gather caller & emergency details',note:'Record date/time observed, contact details, site and impact. Ask whether emergency calls can be handled; escalate immediately if active disruption is identified.',p:[...all(3),[4,2],[4,1],...all(2)],a:[['Active 911 disruption identified','urgent','Critical 911 disruption'],['No existing ticket','newTicket'],['Existing ticket','existingTicket']]},
+gatherTech:{title:'Gather caller & technical details',note:'Record required contact details, incident date/time, affected site, issue, impact and previous troubleshooting. Ask for error details or affected users in your own words as needed.',p:[...all(3),...all(4),...all(2)],a:[['Active 911 disruption identified','urgent','Critical 911 disruption'],['No existing ticket','newTicket'],['Existing ticket','existingTicket']]},
+gatherFollow:{title:'Gather details for ticket follow-up',note:'Verify caller details and ticket reference. Record incident date/time and new details as applicable.',p:[[3,5],...all(3).filter(x=>x[1]!==5),...all(2)],a:[['Existing ticket found','existingTicket'],['No existing ticket found','newTicket']]},
+gatherOther:{title:'Gather details for general inquiry',note:'Document required caller information and the inquiry. Determine whether a ticket is applicable.',p:[...all(3),...all(2)],a:[['Ticket needed','newTicket'],['Existing ticket','existingTicket'],['No ticket needed / inquiry answered','closing']]},
+newTicket:{title:'Create a ticket',note:'Create the TAC ticket in the authorized ticketing system. Obtain hold permission if needed; the 3-minute timer is optional. Enter the assigned reference in the caller panel.',p:[[6,0],[6,1],[6,2],...all(7)],a:[['Ticket created','ticketReady'],['Urgent escalation now','urgent','Critical 911 disruption']]},
+existingTicket:{title:'Review existing ticket',note:'Check the actual ticket status and document the new information in your authorized system.',p:[[6,4],[6,5]],a:[['Ticket reviewed / updated','ticketReady'],['Active 911 disruption identified','urgent','Critical 911 disruption']]},
+ticketReady:{title:'Provide ticket reference',note:'Use the returning-from-hold phrase only if you placed the caller on hold. Provide the actual reference. Select the appropriate next action.',p:[[8,0],[8,1],[6,3],[15,5]],a:[['Emergency Center assistance','emergency'],['Technical troubleshooting','troubleshoot'],['Ticket still pending / follow-up','pending'],['Issue already resolved','resolved'],['General inquiry answered','closing']]},
+troubleshoot:{title:'Technical troubleshooting',note:'Use only authorized troubleshooting procedures. Document the steps and test the result before selecting an outcome.',p:[...all(9),[4,0],[15,0],[15,1]],a:[['Working now','resolved'],['Still not working / escalate','pending'],['Emergency Center needed','emergency'],['Active 911 disruption','urgent','Critical 911 disruption']]},
+emergency:{title:'Contact Emergency Center',note:'Send the message through your authorized channel. For active service disruption, follow the critical escalation path without routine delay.',p:[[10,0],[10,1],[10,2],[10,3]],a:[['Message actually sent','emergencyResponse'],['Critical disruption / immediate escalation','urgent','Critical 911 disruption']]},
+emergencyResponse:{title:'Await Emergency Center response',note:'For routine coordination only, allow approximately five minutes as instructed and keep the caller updated. For critical cases, escalate per policy immediately.',p:[[10,4],[10,5],...all(8)],a:[['Manager available for warm transfer','transferBrief'],['Team provides a resolution','resolved'],['Team investigating / no transfer needed','pending'],['No response / manager escalation','manager']]},
+manager:{title:'Escalate to the manager',note:'Contact the manager or authorized escalation contact. Ask permission before placing the caller on hold and use the hold timer only if appropriate.',p:all(11),a:[['Manager ready to assist','transferBrief'],['Manager unavailable / follow escalation policy','pending'],['Continue coordination / check again','manager']]},
+transferBrief:{title:'Warm transfer · brief the manager',note:'Speak to Joseph privately first. Include incident date/time and other relevant impact or troubleshooting information from the caller panel. If another manager answers, adapt the name verbally.',p:[[12,0]],a:[['Manager briefed and ready','transferCaller'],['Manager not ready','manager']]},
+transferCaller:{title:'Warm transfer · return to caller',note:'Introduce the manager to the caller and explain the next action before connecting both parties.',p:[[12,1],[12,2]],a:[['Conference / transfer initiated','transferConfirm']]},
+transferConfirm:{title:'Warm transfer · confirm connection',note:'Confirm both parties can hear each other and the manager accepts the handoff. Do not disconnect before that confirmation.',p:[[12,3]],a:[['Both parties connected and handoff accepted','transferDone'],['Connection failed','manager']]},
+transferDone:{title:'Complete the warm transfer',note:'Document the handoff and disposition in the ticket. Do not mark the concern resolved solely because it was transferred.',p:[[12,4]],a:[['Handoff documented / end call','done']]},
+pending:{title:'Unresolved / escalated concern',note:'Use only statements that match actual ticket status and actions. Record the assigned team, next steps and confirmed ETA if one exists. For critical 911 disruption, continue the required escalation and do not end prematurely.',p:[...all(13),[15,5]],a:[['Caller informed / safe to close call','closing'],['Further manager coordination required','manager']]},
+resolved:{title:'Verify resolution',note:'Confirm the reported issue is actually resolved and verify whether the caller agrees to ticket closure, if applicable.',p:[[15,0],[15,1],[15,2],[15,3]],a:[['Resolved and closure authorized','closeTicket'],['Resolved but keep ticket open','closing'],['Still experiencing issue','troubleshoot'],['No ticket applicable','closing']]},
+closeTicket:{title:'Close the ticket',note:'Close the ticket in the actual system only after authorization; confirm the reference.',p:[[15,4],[15,5]],a:[['Ticket closed / documented','closing']]},
+closing:{title:'Offer assistance & close',note:'Ask about additional concerns before the farewell. If the caller reports another issue, return to identification.',p:all(16),a:[['Additional concern','identify'],['No further assistance / end call','done']]},
+done:{title:'Call completed',note:'Finish documentation in the authorized system, including call date/time, disposition and any unresolved follow-up. Verify the checklist; reset when ready for the next call.',p:[],a:[]}
+};
+function go(next,t){history.push({step,type});step=next;if(t)type=t;render();update()}
+let selectedCategory=0;
+function render(){const root=$('content');root.replaceChildren();$('guided').classList.toggle('active',mode==='guided');$('library').classList.toggle('active',mode==='library');if(mode==='library'){renderLibrary(root);return}renderMap(root);const s=stages[step];root.append(make('div','divider'));const bar=make('div','toolbar');const title=make('h2','stage-title',s.title);bar.append(title);if(history.length){const back=make('button','btn','← Back');back.onclick=()=>{const prev=history.pop();step=prev.step;type=prev.type;render();update()};bar.append(back)}root.append(bar,make('p','stage-note',s.note));if(type==='Critical 911 disruption'||step==='urgent')root.append(make('div','notice','Follow authorized immediate escalation. Do not delay emergency assistance for documentation or routine holds.'));s.p.forEach(([g,i])=>root.append(phrase(g,i)));if(s.a.length){const a=make('div','actions');s.a.forEach(([label,next,t])=>{const b=make('button','action'+(next==='urgent'?' danger':''),label+' →');b.onclick=()=>go(next,t);a.append(b)});root.append(a)}const quick=make('div','quickbar');[[2,'Acknowledgment'],[7,'Hold'],[8,'Return'],[14,'Frustrated caller']].forEach(([g,label])=>{const b=make('button','btn',label);b.onclick=()=>{selectedCategory=g;query='';mode='library';render()};quick.append(b)});root.append(make('div','divider'),make('h3','','Quick phrases'),quick)}
+function renderLibrary(root){root.append(make('h2','stage-title','Spiel catalog'));const input=make('input','search');input.placeholder='Search phrases or categories…';input.value=query;input.setAttribute('aria-label','Search spiels');const cats=make('div','cataloggrid'),results=make('div');root.append(input,cats,results);function show(){cats.replaceChildren();results.replaceChildren();const q=query.trim().toLowerCase();groups.forEach(([label,ps],g)=>{const b=make('button','btn'+(g===selectedCategory&&!q?' sel':''),label+' · '+ps.length);b.onclick=()=>{selectedCategory=g;query='';input.value='';show()};cats.append(b)});let n=0;groups.forEach(([label,ps],g)=>{if(!q&&g!==selectedCategory)return;const matches=ps.map((p,i)=>({p,i})).filter(({p})=>!q||label.toLowerCase().includes(q)||p.toLowerCase().includes(q)||personalize(p).toLowerCase().includes(q));if(!matches.length)return;n+=matches.length;results.append(make('h3','',label));matches.forEach(({i})=>results.append(phrase(g,i)))});if(!n)results.append(make('p','small','No matching phrases.'))}input.oninput=()=>{query=input.value;show()};show()}
+function renderMap(root){root.append(make('div','flowhead','Select a call stage'));const f=make('div','flow');const lines=[[['Incoming call','opening']],[['Identify concern','identify']],[['911 / Emergency','gather911','911 / Emergency Center','emergency'],['Technical concern','gatherTech','Technical support','tech'],['Ticket follow-up','gatherFollow','Ticket follow-up','follow']],[['Emergency Center','emergency'],['Troubleshooting','troubleshoot'],['Review ticket','existingTicket']],[['Manager / transfer','manager'],['Verify resolution','resolved'],['Pending / follow-up','pending']],[['Closing','closing']]];lines.forEach((line,i)=>{const r=make('div',line.length===3?'flowrow':'');line.forEach(([label,key,t,cls])=>{const b=make('button','btn flowbtn '+(cls||'')+(step===key?' sel':''),label);b.onclick=()=>go(key,t);r.append(b)});f.append(r);if(i<lines.length-1)f.append(make('div','arrow','↓'))});root.append(f);const urgent=make('button','btn danger','Active 911 disruption — immediate escalation');urgent.onclick=()=>go('urgent','Critical 911 disruption');root.append(urgent)}
+
+function stopTimer(){clearInterval(timerId);timerId=null;end=0;$('timer').textContent='00:00';$('timerLabel').textContent='Choose a duration when appropriate.'}
+function startTimer(n){stopTimer();end=Date.now()+n*1000;$('timerLabel').textContent=`${n/60}-minute reminder running`;function tick(){const left=Math.max(0,Math.ceil((end-Date.now())/1000));$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timerId);timerId=null;$('timerLabel').textContent='Time elapsed — check in / escalate as appropriate.';toast('Timer elapsed')}}tick();timerId=setInterval(tick,250)}
+function reset(){start(false);toast('Form cleared');$('field-name').focus()}
+function newCaller(){start(true);toast('New caller started');$('field-name').focus()}
+function start(capture=false){rewriteVersion++;data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;$('recording').checked=false;stopTimer();initFields();render();update()}
+$('reset').onclick=reset;$('newCaller').onclick=newCaller;$('guided').onclick=()=>{mode='guided';render()};$('library').onclick=()=>{mode='library';render()};$('copySummary').onclick=()=>copy(summary());$('stop').onclick=stopTimer;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.time)));start();
+function updateClock(){const now=new Date();$('liveClock').textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});$('liveDate').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · Local time'}updateClock();setInterval(updateClock,1000);
+(() => {
+  'use strict';
+  const el = id => document.getElementById('cfLive' + id);
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const lang = 'en-US';
+  const cap = el('Caption');
+  const SOURCES={
+    system:{surface:'monitor',c:{systemAudio:'include',windowAudio:'system'}},
+    tab:{surface:'browser',c:{}},
+    window:{surface:'window',c:{windowAudio:'window'}}
+  };
+  let ready = false, checking = false, pending = false, active = false;
+  let stream = null, recognizer = null, run = 0, restart = 0, attempts = 0;
+  let restarts = [], dt = 0;
+  let finalText = '', lastUtterance = '', suggested = '';
+  let blockedReason = '', installing = false, packState = 'Not checked', recognitionState = 'Not started';
+  let captureState = 'Not requested', surfaceState = '—', trackState = '—', failure = '—';
+  let audioCtx = null, audioSource = null, analyser = null, meterTimer = 0, sawSignal = false, speechSeen = false;
+  let signalState = 'Not tested';
+  const options = {langs:[lang],processLocally:true};
+  const sched = t => { clearTimeout(dt); dt = setTimeout(() => suggest(t), 300); };
+  function report() {
+    const ua = navigator.userAgent || '';
+    const browser = ua.match(/Edg\/\d+|Chrome\/\d+|Firefox\/\d+/);
+    const policyLabel = feature => { const p = policy(feature); return p === null ? 'Not reported' : p ? 'Allowed' : 'Blocked'; };
+    return [
+      'CallFlow V8 caption diagnostics',
+      'Browser: ' + (browser ? browser[0] : 'Other'),
+      'Context: ' + (window.self === window.top ? 'Top-level' : 'Embedded frame'),
+      'Secure context: ' + Boolean(window.isSecureContext),
+      'Display capture API: ' + Boolean(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
+      'Display capture policy: ' + policyLabel('display-capture'),
+      'Local speech API: ' + Boolean(SR && 'processLocally' in SR.prototype && typeof SR.available === 'function'),
+      'Local speech policy: ' + policyLabel('on-device-speech-recognition'),
+      'English language pack: ' + packState, 'Capture: ' + captureState,
+      'Surface: ' + surfaceState, 'Audio track: ' + trackState,
+      'Audio signal: ' + signalState, 'Recognition: ' + recognitionState,
+      'Last failure: ' + failure
+    ].join('\n');
+  }
+  function refreshReport() { el('Diagnostic').textContent = report(); }
+  function signal(label, level=0) {
+    signalState=label; el('Signal').textContent='Audio signal: '+label;
+    el('Meter').style.width=Math.max(0,Math.min(100,level))+'%';
+    refreshReport();
+  }
+  function closeMeter() {
+    clearInterval(meterTimer);meterTimer=0;
+    if (audioSource) {try{audioSource.disconnect();}catch(_){}audioSource=null;}
+    analyser=null;
+    if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
+    el('Meter').style.width='0%';
+  }
+  function startMeter(track,id) {
+    if(!audioCtx){signal('Meter unavailable');return;}
+    try{
+      audioSource=audioCtx.createMediaStreamSource(new MediaStream([track]));
+      analyser=audioCtx.createAnalyser();analyser.fftSize=1024;audioSource.connect(analyser);
+      const buf=new Float32Array(analyser.fftSize);
+      signal('Waiting for sound');
+      let elapsed=0;
+      meterTimer=setInterval(()=>{
+        if(id!==run || !active || !analyser)return;
+        analyser.getFloatTimeDomainData(buf);let sum=0;
+        for(const value of buf)sum+=value*value;
+        const rms=Math.sqrt(sum/buf.length);
+        const db=20*Math.log10(Math.max(rms,1e-8));
+        if(db>-50) sawSignal=true;
+        signal(track.muted?'Track muted':sawSignal?'Detected':'Waiting for sound',(db+65)*100/65);
+        elapsed+=250;
+        if(elapsed===10000 && !speechSeen){
+          status(sawSignal?'Audio detected, but recognition has returned no text yet. Check the language pack / recognition status.':'No audio signal yet. Verify the call audio is playing and that you enabled Share audio.');
+        }
+      },250);
+    }catch(_){signal('Meter unavailable');}
+  }
+  function badge(label, cls = '') {
+    el('Badge').textContent = label; el('Badge').className = 'cf-live-badge' + (cls ? ' ' + cls : '');
+  }
+  function status(message) { el('Status').textContent = message; refreshReport(); }
+  function buttons() {
+    el('Start').disabled = checking || installing || pending || active;
+    el('Start').textContent = ready ? 'Start captions' : 'Check captions';
+    el('Stop').disabled = !pending && !active;
+    el('Install').hidden = packState !== 'downloadable' || policy('display-capture') === false || typeof SR?.install !== 'function';
+    el('Install').disabled = checking || installing || pending || active;
+    el('Source').disabled = pending || active;
+    cap.readOnly = pending || active;
+  }
+  function policy(feature) {
+    try {
+      const p = document.permissionsPolicy || document.featurePolicy;
+      if (!p || typeof p.allowsFeature !== 'function') return null;
+      if (typeof p.features === 'function' && !p.features().includes(feature)) return null;
+      return p.allowsFeature(feature);
+    } catch (_) { return null; }
+  }
+  // Never silently select microphone or cloud recognition.
+  async function checkSupport() {
+    if (checking || installing || pending || active) return;
+    checking = true; ready = false; packState = 'Not checked'; failure='—'; buttons(); badge('Checking'); status('Checking local caption support…');
+    blockedReason = '';
+    try {
+      if (!window.isSecureContext || !navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function')
+        throw new Error('Display audio capture is unavailable in this page.');
+      if (policy('display-capture') === false)
+        throw new Error('Display audio sharing is blocked by this page or browser policy.');
+      if (!SR || !('processLocally' in SR.prototype) || typeof SR.available !== 'function')
+        throw new Error('This browser does not expose verified on-device speech recognition. Use a recent Chrome or Edge.');
+      if (policy('on-device-speech-recognition') === false)
+        throw new Error('Page policy blocks on-device speech recognition.');
+      packState = await SR.available(options);
+      if (packState !== 'available')
+        throw new Error(packState === 'downloadable'
+          ? 'Local English pack is not installed. Install it only if your organization permits browser language downloads.'
+          : packState === 'downloading' ? 'Language pack is downloading. Check again when ready.'
+          : 'Local English captions are unavailable or restricted in this page.');
+      ready = true; badge('Ready');
+      status('Click Start captions, choose a source, then enable Share audio for an authorized mock call.');
+    } catch (err) {
+      blockedReason = err.name === 'NotAllowedError' ? 'Browser policy denied the local caption check.' : (err.message || 'Local caption support could not be verified.');
+      failure=blockedReason; badge('Manual mode', 'warn'); status(blockedReason + ' You can still type a phrase for a suggestion.');
+    } finally {
+      checking = false;
+      if (/Mac/i.test(navigator.platform || '')) el('Source').value = 'tab'; // macOS can't share system audio
+      buttons(); refreshReport();
+    }
+  }
+  async function installPack() {
+    if(checking || installing || pending || active || packState!=='downloadable' || typeof SR?.install!=='function')return;
+    installing=true;buttons();badge('Preparing');status('Requesting the browser’s local English language pack…');
+    try{
+      const installed=await SR.install(options);
+      if(!installed)throw new Error('Browser did not install the language pack.');
+      installing=false;await checkSupport();
+    }catch(err){installing=false;failure=err.name==='NotAllowedError'?'Pack download denied or restricted.':(err.message||'Pack install failed.');badge('Manual mode','warn');status(failure+' Ask IT about approved setup.');buttons();}
+  }
+  function chooseResponse(utterance) {
+    const t = String(utterance || '').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+    if (!t) return null;
+    const has = pattern => pattern.test(t);
+    const p = (g,i) => groups[g][1][i];
+    // Rules return approved phrases only, never invented facts or completed actions.
+    const emergency = has(/\b(?:9\s*-?\s*1\s*-?\s*1|nine one one|nine eleven|emergency calls?|emergency center|psap|dispatch|public safety)\b/);
+    const impact = has(/\b(?:outage|down|not working|not receiving|not able|unable|cannot|can't|failed|failure|disrupt(?:ed|ion)?|urgent|all calls|no calls|won't|lost)\b/);
+    if (emergency && impact) return {reply:p(1,2),next:'Verify emergency-call impact. If active disruption is confirmed, follow the critical escalation procedure immediately.',urgent:true};
+    if (emergency) return {reply:p(4,2),next:'Confirm the reported impact; follow the required emergency escalation if applicable.',urgent:true};
+    if (has(/\b(?:frustrat(?:ed|ing|ion)|upset|ridiculous|unacceptable|angry|still waiting|long time|no response)\b/))
+      return {reply:p(14,0)+' '+p(14,4),next:'Acknowledge the concern and verify the actual status before making commitments.'};
+    if (has(/\b(?:ticket|reference|case number|tac[- ]?\d+|follow[ -]?up|status update)\b/))
+      return {reply:p(1,1)+' '+p(3,5),next:'Verify the ticket before providing updates.'};
+    if (has(/\b(?:not fixed|not resolved|still not working|still happening|same issue|still having|doesn't work|didn't work|not working|not back)\b/))
+      return {reply:p(1,0)+' '+p(4,0),next:'Verify what was already attempted and what is affected.'};
+    if (has(/\b(?:working now|fixed now|resolved now|back up now|it works now|all good now)\b/))
+      return {reply:p(15,0),next:'Confirm resolution and obtain closure permission, if applicable.'};
+    if (has(/\b(?:password|login|log[ -]?in|sign[ -]?in|error|network|internet|software|hardware|phone|softphone|connection|offline|system|device|audio|restart|reboot|access|disconnect|dropping|dropped)\b/))
+      return {reply:p(1,0)+' '+p(4,0),next:'Gather scope, location, incident time and emergency-call impact; troubleshoot per procedure.'};
+    if (has(/\b(?:thank you|thanks|that's all|nothing else|no other issue)\b/))
+      return {reply:p(2,0)+' '+p(16,0),next:'Confirm the issue and disposition before ending the call.'};
+    if (has(/\b(?:hello|good morning|good afternoon|good evening)\b/) && t.length < 40)
+      return {reply:p(0,0),next:'Gather caller details.'};
+    return {reply:p(1,1)+' '+p(5,2),next:'Ask relevant probing questions and verify the caller’s concern.'};
+  }
+  function suggest(text) {
+    const result = chooseResponse(text);
+    suggested = result ? personalize(result.reply) : '';
+    el('Reply').textContent = suggested || 'Waiting for caller’s words…';
+    el('Next').textContent = result ? result.next : '';
+    el('Next').classList.toggle('urgent', Boolean(result && result.urgent));
+    el('Copy').disabled = !suggested;
+  }
+  function clearText() {
+    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest('');
+  }
+  function stop(message='Captions stopped. Type a short phrase for a suggestion.', warn=false) {
+    ++run; clearTimeout(restart); restart = 0; pending = active = false; attempts = 0; restarts = [];
+    if(warn)failure=message;
+    closeMeter();
+    recognitionState='Stopped';
+    if(captureState==='Sharing'||captureState==='Waiting')captureState='Stopped';
+    const previous = recognizer; recognizer = null;
+    if (previous) {
+      previous.onresult = previous.onerror = previous.onend = previous.onstart = null;
+      try { previous.abort(); } catch (_) {}
+    }
+    if (stream) { stream.getTracks().forEach(track => track.stop()); stream = null; }
+    clearText(); badge(warn ? 'Manual mode' : 'Stopped', warn ? 'warn' : ''); status(message); buttons();
+  }
+  function startRecognizer(track, id) {
+    if (id !== run || !active || track.readyState !== 'live') return;
+    const rec = new SR();
+    if (!('processLocally' in rec)) { stop('Local processing cannot be enforced. Captions stopped.',true); return; }
+    rec.processLocally = true;
+    if (rec.processLocally !== true) { stop('Local processing cannot be enforced. Captions stopped.',true); return; }
+    rec.lang = lang;
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    recognizer = rec;
+    rec.onstart = () => {
+      if (id !== run || recognizer !== rec) return;
+      recognitionState='Listening'; badge('Listening','active'); status('Listening to the selected audio source. Stop at any time.');
+    };
+    let processed = 0;
+    rec.onresult = event => {
+      if (id !== run || recognizer !== rec) return;
+      if(!speechSeen){speechSeen=true;recognitionState='Receiving text';status('Captions active.');}
+      let interim = '';
+      for (let i = 0; i < event.results.length; i++) {
+        const result = event.results[i];
+        const text = result[0] && result[0].transcript ? result[0].transcript.trim() : '';
+        if (result.isFinal && i >= processed) {
+          finalText = (finalText + ' ' + text).trim().slice(-900);
+          lastUtterance = text; processed = i+1;
+        } else if (!result.isFinal) interim += ' ' + text;
+      }
+      cap.value = (finalText + interim).trim().slice(-1200);
+      cap.scrollTop = cap.scrollHeight;
+      // Respond to current speech, not the whole transcript from an earlier issue.
+      if (interim.trim().length >= 6) sched(interim);
+      else if (lastUtterance) sched(lastUtterance);
+    };
+    rec.onerror = event => {
+      if (id !== run || recognizer !== rec) return;
+      if (event.error === 'no-speech') {recognitionState='No speech detected';refreshReport();return;} // onend handles restarts.
+      stop('Captioning stopped: ' + (event.error || 'recognition error') + '. Type a phrase below instead.',true);
+    };
+    rec.onend = () => {
+      if (id !== run || recognizer !== rec || !active) return;
+      recognizer = null;
+      // Rolling window: silence (e.g. caller on hold) won't kill captions; only rapid restart loops do.
+      const now = Date.now(); restarts = restarts.filter(t => now - t < 60000); restarts.push(now);
+      if (track.readyState !== 'live' || restarts.length > 8) {
+        stop('Caption service ended. Restart or use manual input.',true); return;
+      }
+      recognitionState='Restarting';refreshReport();badge('Resuming','active'); restart = setTimeout(() => startRecognizer(track,id),400);
+    };
+    try { rec.start(track); } catch (_) {
+      stop('This browser could not start local recognition from the selected audio track. No microphone fallback is used.',true);
+    }
+  }
+  async function startCaptions() {
+    if (checking || active || pending) return;
+    if (!ready) { await checkSupport(); return; }
+    const id = ++run;
+    const mode = el('Source').value;
+    const src = SOURCES[mode] || SOURCES.system;
+    pending = true; attempts = 0; restarts = []; clearText();
+    sawSignal=false;speechSeen=false;captureState='Waiting';surfaceState='—';trackState='—';failure='—';recognitionState='Not started';signal('Not tested');
+    try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=new AC();audioCtx.resume().catch(()=>{});}}catch(_){} buttons(); badge('Waiting');
+    status(mode==='tab'?'Choose the call tab and tick “Share tab audio”.':'Choose the requested source in the browser and enable audio sharing.');
+    try {
+      const selected = await navigator.mediaDevices.getDisplayMedia(Object.assign({
+        video:{displaySurface:src.surface, frameRate:{max:1}, width:{max:320}, height:{max:180}},
+        audio:true, selfBrowserSurface:'exclude'
+      }, src.c));
+      if (id !== run) { selected.getTracks().forEach(t=>t.stop()); return; }
+      stream = selected; captureState='Sharing';
+      const audio = stream.getAudioTracks()[0];
+      const video = stream.getVideoTracks()[0];
+      const surface = video && video.getSettings().displaySurface;
+      surfaceState=surface||'Not reported';trackState=audio?audio.readyState:'Missing';refreshReport();
+      if (surface && surface !== src.surface) {
+        stop('The selected source did not match the requested source. Restart and pick the right one.',true); return;
+      }
+      if (!audio || audio.readyState !== 'live') {
+        stop('No active audio track was shared. Tick “Share audio” (system) or “Share tab audio” (tab), or try another source.',true); return;
+      }
+      stream.getTracks().forEach(t => t.addEventListener('ended', () => {
+        if (id === run) stop('Browser sharing ended.');
+      }, {once:true}));
+      pending = false; active = true; buttons();
+      startMeter(audio,id);
+      recognitionState='Starting'; badge('Starting','active'); status('Starting on-device captions…');
+      startRecognizer(audio,id);
+    } catch (err) {
+      if (id !== run) return;
+      captureState=err.name==='NotAllowedError'?'Denied / canceled':'Failed';
+      stop(err.name==='NotAllowedError'
+        ? 'Audio sharing was denied or canceled. Company policy may block it. Use manual input.'
+        : 'Audio capture failed. Use manual input or check approved browser support.',true);
+    }
+  }
+  cap.addEventListener('input', () => { if (!active && !pending) sched(cap.value.slice(-1200)); });
+  el('Start').onclick = startCaptions;
+  el('Install').onclick = installPack;
+  el('Report').onclick=()=>copy(report());
+  el('Stop').onclick = () => stop(pending?'Caption request canceled. Dismiss any open sharing dialog.':undefined);
+  el('Copy').onclick = () => { if (suggested) copy(suggested); };
+  ['reset','newCaller'].forEach(id => document.getElementById(id).addEventListener('click', () => {
+    stop(ready?'Ready for a new mock call.':(blockedReason || 'Type a short phrase for a suggestion.'));
+    captureState='Not requested';surfaceState='—';trackState='—';recognitionState='Not started';failure=blockedReason||'—';signal('Not tested');
+    badge(ready?'Ready':'Manual mode',ready?'':'warn');
+  },true));
+  window.addEventListener('pagehide', () => stop());
+  checkSupport();
+})();
+</script></body></html>

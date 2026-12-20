@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CallFlow</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2325D366'/%3E%3Cg transform='translate(14 14) scale(1.5)'%3E%3Cpath fill='white' d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/%3E%3C/g%3E%3C/svg%3E"><style>
+<!doctype html><html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CallAssist</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2325D366'/%3E%3Cg transform='translate(14 14) scale(1.5)'%3E%3Cpath fill='white' d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/%3E%3C/g%3E%3C/svg%3E"><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#172437;background:#fff;--navy:#173654;--blue:#1765b0;--muted:#617184;--line:#dce5ed}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}header{background:var(--navy);color:white;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.logo{background:#ffffff17;border:1px solid #ffffff35;border-radius:10px;padding:10px;font-weight:800;letter-spacing:1px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;margin:4px 0 0;color:#d5e3f0}.btn{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 13px;border-radius:8px;font-weight:600;font-size:13px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.headerbtn{background:transparent;color:white;border-color:#ffffff55}.shell{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:270px minmax(0,1fr) 310px;gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #20354d06;padding:16px;min-width:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 9px}p{line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.5}.record{display:flex;gap:8px;align-items:flex-start;padding:11px;background:#fef6e9;border:1px solid #f0d6a7;border-radius:8px;font-size:12px;margin-bottom:14px}.record input{accent-color:var(--blue);margin-top:2px}.field{display:block;font-size:12px;font-weight:650;margin-top:10px;color:#3b4e62}.field input,.field textarea,.field select,.search{display:block;width:100%;border:1px solid #cfdbe5;border-radius:7px;padding:9px;margin-top:5px;background:#fff;color:#172437;font-size:13px;min-width:0}.field textarea{resize:vertical;min-height:66px}.tabs{display:flex;gap:6px;background:#e8eef4;padding:5px;border-radius:10px;margin-bottom:14px}.tab{flex:1;border:0;background:transparent;color:#526579;padding:10px;border-radius:7px;font-weight:650;font-size:13px}.tab.active{background:white;color:var(--navy);box-shadow:0 1px 5px #253d5420}.stage-title{font-size:23px;margin:7px 0 8px}.stage-note{font-size:13px;color:var(--muted);margin:0 0 16px}.phrase{border:1px solid var(--line);border-left:3px solid #8db4d9;border-radius:8px;padding:12px 13px;margin:9px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.phrase p{font-size:15px;line-height:1.55;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.phrase button{flex:none;padding:5px 8px;font-size:11px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.action{flex:1;min-width:140px;text-align:left;padding:11px;border-radius:8px;border:1px solid #c5d9ea;background:#f2f8fe;color:#134d80;font-size:13px;font-weight:650}.action:hover,.btn:hover{filter:brightness(.96)}.danger{background:#fff4f3;color:#a52c25;border-color:#f1c4c1}.notice{background:#fff6e7;border:1px solid #f0d5a0;border-radius:8px;padding:12px;font-size:12px;line-height:1.5;margin:10px 0}.toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}.timer{font-size:35px;letter-spacing:2px;font-weight:750;font-variant-numeric:tabular-nums;margin:7px 0;color:var(--navy)}.row{display:flex;gap:7px;flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:16px 0}.summary{font-size:12px;white-space:pre-wrap;background:#f5f8fb;border-radius:8px;padding:10px;overflow-wrap:anywhere;line-height:1.6}.cataloggrid button{white-space:normal}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173654;color:white;padding:10px 16px;border-radius:8px;z-index:5;font-size:13px;display:none}.checkline{display:flex;gap:8px;font-size:13px;align-items:flex-start;margin:9px 0}.checkline input{accent-color:var(--blue)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #70b5fb;outline-offset:2px}
 
 header{background:#fff;color:var(--navy);border-bottom:1px solid var(--line)}.panel{border-radius:5px;box-shadow:none}.tabs{flex-wrap:wrap;background:#f5f7fa;border-radius:5px}.tab{min-width:100px}.flow{display:grid;gap:7px;margin:12px 0}.flowrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.flowbtn{width:100%;min-height:42px;white-space:normal;border-radius:5px}.arrow{text-align:center;color:#70849a;font-size:14px}.summary{background:#fafbfc}.field input,.field textarea,.field select,.search{border-radius:4px}
@@ -42,7 +42,82 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
 .cf-live-badge{display:none!important}
 .autofilled{background:#effaf3!important;border-color:#8fd0a8!important}.brand img{display:block}.field textarea[readonly]{background:#fafbfc}.checkline{margin:6px 0 0}
 .cf-live-replyhead .btn{padding:3px 9px;font-size:12px}
-</style></head><body><header><div class="brand"><img id="logoImg" alt="" width="30" height="30"><h1>CallFlow</h1></div><div class="headerclock"><strong id="liveClock">--:--:--</strong><span id="liveDate">Device local time</span></div></header>
+.hdrright{display:flex;align-items:center;gap:16px}
+.lockbox{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#617184;cursor:pointer}
+.lockbox input{width:auto!important;min-height:0!important;margin:0!important;padding:0!important;display:inline-block!important;border:0!important}
+.autotoggle{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--navy);margin-right:4px}
+.holdwrap{display:inline-flex;align-items:center;gap:8px}.holdbox{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--navy);cursor:pointer}
+.progress h2{margin:0;font-size:16px}
+.pglist{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pgsec{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#617184;margin:8px 0 1px}
+.pgrow{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid var(--line);border-radius:5px;font-size:12px;cursor:pointer;user-select:none;min-width:0}
+.pgrow .ic{width:14px;text-align:center;font-weight:700;color:#8a9bb0;flex:none}.pgrow .tag{margin-left:auto;font-size:10px;color:#617184}
+.pgrow.done{background:#eef9f2;border-color:#bfe3cc}.pgrow.done .ic{color:#1e8e55}
+.pgrow.next{background:#f2f8fe;border-color:#1765b0;font-weight:650}.pgrow.next .ic{color:#1765b0}
+.pgrow.opt{opacity:.55}
+.pgnext{margin-top:10px;padding:10px;border:1px solid #d8e6f3;border-left:3px solid #1765b0;background:#f3f8fd;border-radius:5px;font-size:13px}
+.pgnexttitle{font-weight:700;color:var(--navy);margin-bottom:4px}.pgnextsay{font-size:14px;line-height:1.5;margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#field-analysis{min-height:240px;font-size:13px;line-height:1.55}
+@media(max-width:560px){.pglist{grid-template-columns:1fr}}
+/* ---- Dark theme ---- */
+html[data-theme=dark]{color-scheme:dark;--navy:#d7e6f6;--line:#2c3b4f;--muted:#9fb0c3;--blue:#2f7fd8;background:#0f1720;color:#e6edf5}
+html[data-theme=dark] body{background:#0f1720;color:#e6edf5}
+html[data-theme=dark] header{background:#141f2d;color:#e6edf5;border-color:#2c3b4f}
+html[data-theme=dark] .headerclock strong{color:#e6edf5}html[data-theme=dark] .headerclock span{color:#9fb0c3}
+html[data-theme=dark] .panel,html[data-theme=dark] .cf-live{background:#172231;border-color:#2c3b4f}
+html[data-theme=dark] .btn{background:#1d2a3b;color:#d7e6f6;border-color:#2c3b4f}
+html[data-theme=dark] .btn.primary,html[data-theme=dark] .primary{background:#2f7fd8;color:#fff;border-color:#2f7fd8}
+html[data-theme=dark] .field input,html[data-theme=dark] .field textarea,html[data-theme=dark] .field select,html[data-theme=dark] .search,html[data-theme=dark] #cfLiveCaption,html[data-theme=dark] .cf-live-controls select{background:#0f1a27;color:#e6edf5;border-color:#33465c}
+html[data-theme=dark] #cfLiveCaption:read-only,html[data-theme=dark] .field textarea[readonly]{background:#121e2c}
+html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeholder{color:#7d8ea3}
+html[data-theme=dark] .tabs{background:#121c29}html[data-theme=dark] .tab{color:#9fb0c3}html[data-theme=dark] .tab.active{background:#1d2a3b;color:#e6edf5}
+html[data-theme=dark] .phrase{background:#172231;border-color:#2c3b4f;border-left-color:#3b82d6}html[data-theme=dark] .phrase p{color:#e6edf5}
+html[data-theme=dark] .action{background:#14263a;border-color:#2c4766;color:#9ccaf7}
+html[data-theme=dark] .danger{background:#3a1d1d;color:#ff9d96;border-color:#6b2c2c}
+html[data-theme=dark] .notice{background:#33291a;border-color:#6b5a2c;color:#f2d9a0}
+html[data-theme=dark] .summary{background:#121c29;color:#e6edf5;border-color:#2c3b4f}
+html[data-theme=dark] .cf-live-reply,html[data-theme=dark] .pgnext{background:#14263a;color:#e6edf5;border-color:#2c4766;border-left-color:#3b82d6}
+html[data-theme=dark] .cf-live-label{color:#c6d3e2}html[data-theme=dark] .cf-live-next{color:#9ccaf7}html[data-theme=dark] .cf-live-privacy{color:#8da0b5}
+html[data-theme=dark] .cf-live-diagnostics pre{background:#0f1a27}html[data-theme=dark] .cf-live-meter{background:#2c3b4f}
+html[data-theme=dark] .small,html[data-theme=dark] .stage-note,html[data-theme=dark] .tag,html[data-theme=dark] .lockbox,html[data-theme=dark] .pgsec{color:#9fb0c3}
+html[data-theme=dark] .flowhead,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .stage-title{color:#e6edf5}
+html[data-theme=dark] .flowbtn.emergency:not(.sel){background:#3a1d1d;color:#ff9d96}
+html[data-theme=dark] .flowbtn.tech:not(.sel){background:#14263a;color:#9ccaf7}
+html[data-theme=dark] .flowbtn.follow:not(.sel){background:#2a2140;color:#c7b0ee}
+html[data-theme=dark] .flowbtn.sel,html[data-theme=dark] .cataloggrid button.sel{background:#2f7fd8;color:#fff}
+html[data-theme=dark] .autofilled{background:#12301f!important;border-color:#2f7a4d!important}
+html[data-theme=dark] .hint{background:#1d2a3b;border-color:#33465c;color:#9ccaf7}
+html[data-theme=dark] .divider{background:#2c3b4f}html[data-theme=dark] .miniTimer{border-color:#2c3b4f}html[data-theme=dark] .timer{color:#e6edf5}
+html[data-theme=dark] .pgrow{background:#172231;border-color:#2c3b4f}
+html[data-theme=dark] .pgrow.done{background:#12301f;border-color:#2f7a4d}
+html[data-theme=dark] .pgrow.next{background:#14263a;border-color:#3b82d6}
+html[data-theme=dark] .arrow{color:#6f8399}html[data-theme=dark] summary{color:#d7e6f6}
+.iconbtn{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.inputwrap{position:relative;margin-top:5px}.inputwrap input{margin-top:0!important;padding-right:36px!important}
+.lockbtn{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#8a9bb0;border-radius:4px;padding:0}
+.lockbtn:hover{background:#eaf1f8;color:#1765b0}.lockbtn[aria-pressed=true]{color:#1e8e55}
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px;box-shadow:0 2px 6px #1b2a3c10}
+.pgtop{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pgtitle{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--navy)}
+.pgmeter{flex:0 1 240px;height:6px;background:#e4ebf1;border-radius:3px;overflow:hidden}.pgmeter span{display:block;height:100%;width:0;background:#269467;transition:width .25s}
+.pgchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pgchips .pgsec{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#617184;margin:0 2px 0 10px}.pgchips .pgsec:first-child{margin-left:0}
+.pgchip{border:1px solid var(--line);background:#fff;color:#526579;border-radius:14px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pgchip.done{background:#e8f6ee;border-color:#b6dec6;color:#1d7a4b}
+.pgchip.next{background:#1765b0;border-color:#1765b0;color:#fff}
+.pgchip.opt{opacity:.5;border-style:dashed}
+.pgnextbar{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;min-width:0}
+.pgnextbar b{color:var(--navy);flex:none}.pgnextbar .say{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#365875}
+.pgnextbar .btn{padding:3px 10px;font-size:12px;flex:none}
+@media(max-width:700px){.topbar{padding:6px 10px}.pgmeter{display:none}}
+html[data-theme=dark] .topbar{background:#141f2d;border-color:#2c3b4f}
+html[data-theme=dark] .pgmeter{background:#2c3b4f}
+html[data-theme=dark] .pgchip{background:#172231;border-color:#2c3b4f;color:#9fb0c3}
+html[data-theme=dark] .pgchip.done{background:#12301f;border-color:#2f7a4d;color:#7fd6a4}
+html[data-theme=dark] .pgchip.next{background:#2f7fd8;border-color:#2f7fd8;color:#fff}
+html[data-theme=dark] .pgnextbar .say{color:#9ccaf7}
+html[data-theme=dark] .lockbtn:hover{background:#1d2a3b;color:#9ccaf7}
+html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
+</style></head><body><header><div class="brand"><img id="logoImg" alt="" width="30" height="30"><h1>CallAssist</h1></div><div class="hdrright"><button class="btn iconbtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme"></button><div class="headerclock"><strong id="liveClock">--:--:--</strong><span id="liveDate">Device local time</span></div></div></header>
 <div class="shell"><section class="panel cf-live" aria-labelledby="cfLiveHeading">
   <div class="cf-live-header">
     <h3 id="cfLiveHeading">Live assist</h3>
@@ -64,7 +139,7 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
   <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Captions appear here when supported. You can also type the caller's words to get a suggestion."></textarea>
   <div class="cf-live-replyhead">
     <span class="cf-live-label">Suggested response</span>
-    <button class="btn" id="cfLiveCopy" type="button" disabled>Copy</button>
+    <span class="holdwrap"><label class="holdbox" title="Keep this suggestion until you untick"><input type="checkbox" id="cfLiveHold"> Hold</label><button class="btn" id="cfLiveCopy" type="button" disabled>Copy</button></span>
   </div>
   <div id="cfLiveReply" class="cf-live-reply" aria-live="polite">Waiting for caller's words…</div>
   <div id="cfLiveNext" class="small cf-live-next"></div>
@@ -74,13 +149,16 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
   </details>
   <p class="small cf-live-privacy">Local captions and approved spiels only. No audio recording, uploads or saved captions. Authorized mock calls only until approved for use.</p>
 </section>
-<main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
+<main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><label class="autotoggle"><input type="checkbox" id="autofillOn" checked> Auto-fill</label><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
 <aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><div class="toast" role="status" id="toast"></div>
 <script>
 // ====== CONFIG: paste your Apps Script Web App /exec URL here ======
 const API_URL='https://script.google.com/macros/s/AKfycbzHIIapA_fDbHaxzj7I_snqVj7bJgILzkmt22WW9LI7tN3mmfn5V6xr-tPOEvSgXSpEqg/exec';
 
 document.getElementById('logoImg').src=document.querySelector('link[rel=icon]').href;
+(function(){const b=document.getElementById('themeBtn');let t='light';try{t=localStorage.getItem('cfTheme')||'light'}catch(_){}
+const apply=x=>{document.documentElement.dataset.theme=x;b.innerHTML=x==='dark'?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';b.title=x==='dark'?'Switch to light theme':'Switch to dark theme';try{localStorage.setItem('cfTheme',x)}catch(_){}};
+apply(t);b.onclick=()=>apply(document.documentElement.dataset.theme==='dark'?'light':'dark')})();
 const groups=[
 ['Opening', ["Thank you for calling VIIZ Service Desk. My name is Arnel. May I have your first and last name, please?"]],
 ['Empathy and acknowledgment',["I'm sorry to hear that. Let me see how I can help.","I understand. Let me look into that for you.","I understand how urgent this is. Let me get someone to assist us.","I see. Let me check what we can do about that."]],
@@ -92,9 +170,9 @@ const groups=[
 ['Placing the caller on hold',["May I place you on a brief hold while I check on this?","Would it be alright if I placed you on hold for about three minutes?","You're welcome to stay on the line while I check."]],
 ['Returning from hold',["Thank you for waiting.","Thank you for your patience."]],
 ['Troubleshooting',["Let's try a few things and see if that helps.","Could you try this for me?"]],
-['911 / Emergency Center concerns',["I'm sorry to hear that. Let me get someone from our Emergency Center to assist us.","I understand the urgency. I'll reach out to our Emergency Center right away.","I'll also create a ticket so we have your concern documented.","I'm sending a message to our Emergency Center now.","I've reached out to the team. May I have about five minutes while we wait for a response?","I'll keep you updated while we wait for their response."]],
-['No response and manager escalation',["We haven't heard back from the team yet. Let me reach out to their manager directly.","Let me see if I can get their manager on the line to assist us.","May I place you on a brief hold while I contact the manager?","I'm still trying to get someone on the line for you. Thank you for your patience."]],
-['Warm transfer',["Hi, Joseph. This is Arnel from the Service Desk. I have [Name] from [Company] on the line regarding [Issue]. Their callback number is [Phone], their email is [Email], and the ticket number is [Ticket]. Would you be able to assist them?","Hi, [Name]. Thank you for waiting. I have our manager, Joseph Nelson, on the line to assist you further.","I've already provided him with the details of your concern, so I'll go ahead and connect you.","Joseph, I have [Name] on the line with us now.","I'll leave you both to continue. Thank you."]],
+['911 / Emergency Center concerns',["I'm sorry to hear that. Let me get someone from our Emergency Center to assist us.","I understand the urgency. I'll reach out to our Emergency Center right away.","I'll also create a ticket so we have your concern documented.","I'm sending a message to our Emergency Center now.","I've reached out to the team. May I have about five minutes while we wait for a response?","I'll keep you updated while we wait for their response.","Let me get someone from our Emergency Center to assist us. In the meantime, I'll create a ticket to document your concern.","I'm now sending a message to the Emergency Call Center regarding your concern.","I've sent a message to the team. Let's allow approximately five minutes for someone to respond."]],
+['No response and manager escalation',["We haven't heard back from the team yet. Let me reach out to their manager directly.","Let me see if I can get their manager on the line to assist us.","May I place you on a brief hold while I contact the manager?","I'm still trying to get someone on the line for you. Thank you for your patience.","It appears that we haven't received a response yet. Let me contact their manager for further assistance. May I place you on hold, or would you prefer to stay on the line while I coordinate with the manager?","May I place you on a brief hold while I contact the manager to assist us further? Please allow at least five minutes."]],
+['Warm transfer',["Hi, Joseph. This is Arnel from the Service Desk. I have [Name] from [Company] on the line regarding [Issue]. Their callback number is [Phone], their email is [Email], and the ticket number is [Ticket]. Would you be able to assist them?","Hi, [Name]. Thank you for waiting. I have our manager, Joseph Nelson, on the line to assist you further.","I've already provided him with the details of your concern, so I'll go ahead and connect you.","Joseph, I have [Name] on the line with us now.","I'll leave you both to continue. Thank you.","Hi, Jnelson. I have a caller on the line who requires assistance. The caller's name is [Name], representing [Company]. Their callback number is [Phone], and their email address is [Email]. The concern is regarding [Issue]. The associated ticket number is [Ticket], if applicable.","Hi, [Name]. We have our Manager, Joseph Nelson, on the line to assist you further. I will now connect the call."]],
 ['Unresolved issues and setting expectations',["This will need further investigation from our technical team.","We don't have a confirmed timeframe just yet.","We're still waiting for an update from the team.","I'll make sure your concern is documented and escalated.","We'll keep your ticket open until the issue is resolved.","I'll add your request for a follow-up to the ticket."]],
 ['Handling frustrated callers',["I understand where you're coming from.","I'm sorry this has taken longer than expected.","I understand your frustration, especially since this has happened before.","I understand you'd like to get this resolved as soon as possible.","Let me see what else I can do to help."]],
 ['Resolution and ticket closure',["Just to confirm, everything is working fine on your end now?","Are you still experiencing any issues?","Glad to hear it's working now.","Would it be alright if I closed the ticket?","I'll go ahead and close the ticket with your confirmation.","Once again, your reference number is TAC-[Number]."]],
@@ -102,6 +180,10 @@ const groups=[
 ];
 const $=id=>document.getElementById(id); const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
 const fields=[['name','Full name','text'],['company','Company','text'],['phone','Callback number','tel'],['email','Email address','email'],['received','Call received (local time)','datetime-local'],['observed','Incident date and time / time zone','text'],['site','Site / location','text'],['ticket','TAC ticket number','text'],['issue','Description','textarea']];
+const AUTO_KEYS=['name','company','phone','email','ticket'];
+const SVGA='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const LOCK_OPEN=SVGA+'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+const LOCK_CLOSED=SVGA+'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const checkNames=['Caller details documented','Ticket created or retrieved','Reference number provided','Resolution / escalation documented','Closure permission or handoff confirmed, if applicable','Additional assistance offered, if applicable'];
 let data={},step='opening',history=[],type='',mode='guided',query='',end=0,timerId=null,toastId=null;
 function localNow(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,19)}
@@ -116,11 +198,14 @@ function prettyReceived(v){if(!v)return 'Not recorded';const d=new Date(v);retur
 function summary(){const lines=[`Ticket: ${ticket()||'Not provided'}`,`Call received: ${prettyReceived(data.received)}`,`Caller: ${clean(data.name)||'Not provided'}`,`Company: ${clean(data.company)||'Not provided'}`,`Callback: ${clean(data.phone)||'Not provided'}`,`Email: ${clean(data.email)||'Not provided'}`,`Incident date/time: ${clean(data.observed)||'Not provided'}`];if(clean(data.site))lines.push('Site: '+clean(data.site));if(type)lines.push('Concern type: '+type);return lines.join('\n')+'\n\nDescription:\n'+(clean(data.issue)||'Not documented')}
 let rewriteVersion=0;
 const fieldHints={name:groups[0][1][0],company:groups[3][1][0],phone:groups[3][1][2],email:groups[3][1][3],received:'Record the call received time from your phone system.',observed:groups[3][1][4],site:groups[3][1][6],ticket:groups[3][1][5],issue:groups[4][1][0]+'  '+groups[4][1][2]};
-function initFields(){const root=$('fields');root.replaceChildren();fields.forEach(([k,label,t])=>{const l=make('div','field'+(t==='textarea'?' wide':'')),head=make('div','fieldname'),labelEl=make('label','',label),hint=make('button','hint','?'),tip=make('span','hinttext',fieldHints[k]);labelEl.htmlFor='field-'+k;hint.type='button';hint.setAttribute('aria-label','Suggested spiel for '+label);tip.id='hint-'+k;hint.setAttribute('aria-describedby',tip.id);head.append(labelEl,hint,tip);const e=make(t==='textarea'?'textarea':'input');if(t!=='textarea')e.type=t;if(t==='datetime-local')e.step='1';e.id='field-'+k;e.value=data[k]||'';e.autocomplete='off';if(k==='issue')e.placeholder='Enter the reported concern, impact, actions taken and next steps…';e.addEventListener('input',()=>{e.dataset.touched=e.value?'1':'';e.dataset.auto='';e.classList.remove('autofilled');data[k]=e.value;update();if(k==='issue'&&window.cfAnalyze)window.cfAnalyze()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey&&t!=='textarea'){ev.preventDefault();const inputs=Array.from(root.querySelectorAll('input, textarea'));inputs[inputs.indexOf(e)+1]?.focus()}});l.append(head,e);if(k==='issue'){const bar=make('div','rewritebar'),b=make('button','btn primary','REWRITE'),status=make('span','small','');b.type='button';b.id='rewrite';status.id='rewriteStatus';status.setAttribute('role','status');b.onclick=()=>rewriteDescription();bar.append(b,status);l.append(bar)}root.append(l)});
+function initFields(){const root=$('fields');root.replaceChildren();fields.forEach(([k,label,t])=>{const l=make('div','field'+(t==='textarea'?' wide':'')),head=make('div','fieldname'),labelEl=make('label','',label),hint=make('button','hint','?'),tip=make('span','hinttext',fieldHints[k]);labelEl.htmlFor='field-'+k;hint.type='button';hint.setAttribute('aria-label','Suggested spiel for '+label);tip.id='hint-'+k;hint.setAttribute('aria-describedby',tip.id);head.append(labelEl,hint,tip);const e=make(t==='textarea'?'textarea':'input');if(t!=='textarea')e.type=t;if(t==='datetime-local')e.step='1';e.id='field-'+k;e.value=data[k]||'';e.autocomplete='off';if(k==='issue')e.placeholder='Enter the reported concern, impact, actions taken and next steps…';e.addEventListener('input',()=>{e.dataset.touched=e.value?'1':'';e.dataset.auto='';e.classList.remove('autofilled');data[k]=e.value;update();if(window.cfAnalyze)window.cfAnalyze()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey&&t!=='textarea'){ev.preventDefault();const inputs=Array.from(root.querySelectorAll('input, textarea'));inputs[inputs.indexOf(e)+1]?.focus()}});if(AUTO_KEYS.includes(k)){const w=make('div','inputwrap'),lb=make('button','lockbtn');lb.type='button';lb.id='lock-'+k;lb.setAttribute('aria-pressed','false');lb.setAttribute('aria-label','Lock '+label+' (stop auto-fill)');lb.title='Lock: stop auto-fill for this field once it is correct';lb.innerHTML=LOCK_OPEN;
+lb.onclick=()=>{const on=lb.getAttribute('aria-pressed')!=='true';lb.setAttribute('aria-pressed',String(on));lb.innerHTML=on?LOCK_CLOSED:LOCK_OPEN;lb.title=on?'Locked: auto-fill is off for this field. Click to unlock':'Lock: stop auto-fill for this field once it is correct'};
+w.append(e,lb);l.append(head,w)}else l.append(head,e);if(k==='issue'){const bar=make('div','rewritebar'),b=make('button','btn primary','REWRITE'),status=make('span','small','');b.type='button';b.id='rewrite';status.id='rewriteStatus';status.setAttribute('role','status');b.onclick=()=>rewriteDescription();bar.append(b,status);l.append(bar)}root.append(l)});
 const ab=make('div','field wide'),ah=make('div','fieldname'),al=make('label','','Problem analysis');al.htmlFor='field-analysis';ah.append(al);
 const ao=make('textarea');ao.id='field-analysis';ao.readOnly=true;ao.placeholder='Updates automatically from the call: likely problem, scope, what is still unknown, next step.';
 const abar=make('div','rewritebar'),acp=make('button','btn','Copy');acp.type='button';acp.onclick=()=>copy($('field-analysis').value);
-abar.append(acp);ab.append(ah,ao,abar);root.append(ab);
+const ud=make('button','btn','Use draft as Description');ud.type='button';ud.onclick=()=>{const d=window.cfDraft||'';if(!d)return;const ie=$('field-issue');ie.value=ie.value.trim()?ie.value.trim()+'\n'+d:d;data.issue=ie.value;update()};
+abar.append(acp,ud);ab.append(ah,ao,abar);root.append(ab);
 $('checks').replaceChildren();checkNames.forEach(s=>{const l=make('label','checkline'),c=make('input');c.type='checkbox';l.append(c,document.createTextNode(s));$('checks').append(l)})}
 function rewriteDescription(){const e=$('field-issue'),b=$('rewrite'),status=$('rewriteStatus'),raw=e.value.trim();const say=(msg,cls='')=>{status.textContent=msg;status.className='small '+cls};
 if(!raw){say('Enter a description first.','error');e.focus();return}
@@ -137,7 +222,7 @@ fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'}
 .catch(()=>{if(id!==rewriteVersion)return;done();say('Cannot reach the rewrite service. In Apps Script, set Who has access to Anyone and redeploy.','error')})}
 const all=g=>groups[g][1].map((_,i)=>[g,i]);
 const stages={
-opening:{title:'Opening & recording',note:'Activate call recording in the phone system. Obtain the full name, then ask how you can help in your own words.',p:all(0),a:[['Caller has explained concern','identify']]},
+opening:{title:'Opening & recording',note:'Activate call recording in the phone system. Obtain the full name, then ask how you can help in your own words. All information collected must be accurate and complete for proper ticket creation, tracking and future reference.',p:all(0),a:[['Caller has explained concern','identify']]},
 identify:{title:'Identify the concern',note:'Select the call type based on what the caller reports. If emergency call handling is impaired or there is immediate danger, follow your critical-incident process without delay.',p:all(1),a:[['911 / Emergency Center concern','gather911','911 / Emergency Center'],['Technical issue','gatherTech','Technical support'],['Existing TAC follow-up','gatherFollow','Ticket follow-up'],['General inquiry','gatherOther','General inquiry'],['Active 911 disruption / urgent escalation','urgent','Critical 911 disruption']]},
 urgent:{title:'Urgent 911 escalation',note:'Contact the designated emergency escalation channel immediately per authorized procedures. Do not make ticket creation, a hold timer, or routine questioning a prerequisite. If this is a caller reporting an actual emergency, follow your authorized emergency-call handling protocol.',p:[[10,1],[10,3],[10,2]],a:[['Emergency Center contacted','emergencyResponse'],['Manager / designated escalation needed','manager'],['Gather remaining details when safe','gather911']]},
 gather911:{title:'Gather caller & emergency details',note:'Record date/time observed, contact details, site and impact. Ask whether emergency calls can be handled; escalate immediately if active disruption is identified.',p:[...all(3),[4,2],[4,1],...all(2)],a:[['Active 911 disruption identified','urgent','Critical 911 disruption'],['No existing ticket','newTicket'],['Existing ticket','existingTicket']]},
@@ -148,11 +233,11 @@ newTicket:{title:'Create a ticket',note:'Create the TAC ticket in the authorized
 existingTicket:{title:'Review existing ticket',note:'Check the actual ticket status and document the new information in your authorized system.',p:[[6,4],[6,5]],a:[['Ticket reviewed / updated','ticketReady'],['Active 911 disruption identified','urgent','Critical 911 disruption']]},
 ticketReady:{title:'Provide ticket reference',note:'Use the returning-from-hold phrase only if you placed the caller on hold. Provide the actual reference. Select the appropriate next action.',p:[[8,0],[8,1],[6,3],[15,5]],a:[['Emergency Center assistance','emergency'],['Technical troubleshooting','troubleshoot'],['Ticket still pending / follow-up','pending'],['Issue already resolved','resolved'],['General inquiry answered','closing']]},
 troubleshoot:{title:'Technical troubleshooting',note:'Use only authorized troubleshooting procedures. Document the steps and test the result before selecting an outcome.',p:[...all(9),[4,0],[15,0],[15,1]],a:[['Working now','resolved'],['Still not working / escalate','pending'],['Emergency Center needed','emergency'],['Active 911 disruption','urgent','Critical 911 disruption']]},
-emergency:{title:'Contact Emergency Center',note:'Send the message through your authorized channel. For active service disruption, follow the critical escalation path without routine delay.',p:[[10,0],[10,1],[10,2],[10,3]],a:[['Message actually sent','emergencyResponse'],['Critical disruption / immediate escalation','urgent','Critical 911 disruption']]},
-emergencyResponse:{title:'Await Emergency Center response',note:'For routine coordination only, allow approximately five minutes as instructed and keep the caller updated. For critical cases, escalate per policy immediately.',p:[[10,4],[10,5],...all(8)],a:[['Manager available for warm transfer','transferBrief'],['Team provides a resolution','resolved'],['Team investigating / no transfer needed','pending'],['No response / manager escalation','manager']]},
-manager:{title:'Escalate to the manager',note:'Contact the manager or authorized escalation contact. Ask permission before placing the caller on hold and use the hold timer only if appropriate.',p:all(11),a:[['Manager ready to assist','transferBrief'],['Manager unavailable / follow escalation policy','pending'],['Continue coordination / check again','manager']]},
-transferBrief:{title:'Warm transfer · brief the manager',note:'Speak to Joseph privately first. Include incident date/time and other relevant impact or troubleshooting information from the caller panel. If another manager answers, adapt the name verbally.',p:[[12,0]],a:[['Manager briefed and ready','transferCaller'],['Manager not ready','manager']]},
-transferCaller:{title:'Warm transfer · return to caller',note:'Introduce the manager to the caller and explain the next action before connecting both parties.',p:[[12,1],[12,2]],a:[['Conference / transfer initiated','transferConfirm']]},
+emergency:{title:'Contact Emergency Center',note:'Send the message through your authorized channel. For active service disruption, follow the critical escalation path without routine delay.',p:[[10,6],[10,7],[10,0],[10,1],[10,2],[10,3]],a:[['Message actually sent','emergencyResponse'],['Critical disruption / immediate escalation','urgent','Critical 911 disruption']]},
+emergencyResponse:{title:'Await Emergency Center response',note:'For routine coordination only, allow approximately five minutes as instructed and keep the caller updated. For critical cases, escalate per policy immediately.',p:[[10,8],[10,4],[10,5],...all(8)],a:[['Manager available for warm transfer','transferBrief'],['Team provides a resolution','resolved'],['Team investigating / no transfer needed','pending'],['No response / manager escalation','manager']]},
+manager:{title:'Escalate to the manager',note:'Contact the manager or authorized escalation contact. Ask permission before placing the caller on hold and use the hold timer only if appropriate.',p:[[11,4],[11,5],[11,0],[11,1],[11,2],[11,3]],a:[['Manager ready to assist','transferBrief'],['Manager unavailable / follow escalation policy','pending'],['Continue coordination / check again','manager']]},
+transferBrief:{title:'Warm transfer · brief the manager',note:'Speak to Joseph privately first. Include incident date/time and other relevant impact or troubleshooting information from the caller panel. If another manager answers, adapt the name verbally.',p:[[12,5],[12,0]],a:[['Manager briefed and ready','transferCaller'],['Manager not ready','manager']]},
+transferCaller:{title:'Warm transfer · return to caller',note:'Introduce the manager to the caller and explain the next action before connecting both parties.',p:[[12,6],[12,1],[12,2]],a:[['Conference / transfer initiated','transferConfirm']]},
 transferConfirm:{title:'Warm transfer · confirm connection',note:'Confirm both parties can hear each other and the manager accepts the handoff. Do not disconnect before that confirmation.',p:[[12,3]],a:[['Both parties connected and handoff accepted','transferDone'],['Connection failed','manager']]},
 transferDone:{title:'Complete the warm transfer',note:'Document the handoff and disposition in the ticket. Do not mark the concern resolved solely because it was transferred.',p:[[12,4]],a:[['Handoff documented / end call','done']]},
 pending:{title:'Unresolved / escalated concern',note:'Use only statements that match actual ticket status and actions. Record the assigned team, next steps and confirmed ETA if one exists. For critical 911 disruption, continue the required escalation and do not end prematurely.',p:[...all(13),[15,5]],a:[['Caller informed / safe to close call','closing'],['Further manager coordination required','manager']]},
@@ -200,13 +285,13 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
   let audioCtx = null, audioSource = null, analyser = null, meterTimer = 0, sawSignal = false, speechSeen = false;
   let signalState = 'Not tested';
   const options = {langs:[lang],processLocally:true};
-  const sched = t => { clearTimeout(dt); dt = setTimeout(() => suggest(t), 120); };
+  const sched = (t, force) => { clearTimeout(dt); dt = setTimeout(() => suggest(t, force), 120); };
   function report() {
     const ua = navigator.userAgent || '';
     const browser = ua.match(/Edg\/\d+|Chrome\/\d+|Firefox\/\d+/);
     const policyLabel = feature => { const p = policy(feature); return p === null ? 'Not reported' : p ? 'Allowed' : 'Blocked'; };
     return [
-      'CallFlow V8 caption diagnostics',
+      'CallAssist caption diagnostics',
       'Browser: ' + (browser ? browser[0] : 'Other'),
       'Context: ' + (window.self === window.top ? 'Top-level' : 'Embedded frame'),
       'Secure context: ' + Boolean(window.isSecureContext),
@@ -333,7 +418,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
       t.push(b);
     }
     if (t.every(x => x in NUM && NUM[x] < 10)) {
-      if (t.length < 2 || t[0] === 'oh' || t.every(x => x === 'oh')) return null;
+      if (t.length < 2 || (t[0] === 'oh' && t.length < 7) || t.every(x => x === 'oh')) return null;
       return t.map(x => NUM[x]).join('');
     }
     if (t.some(x => x === 'hundred' || x === 'thousand')) {
@@ -366,7 +451,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     let s = numberize(text).replace(/\s+/g, ' ').trim();
     if (!s) return '';
     s = s[0].toUpperCase() + s.slice(1);
-    s = s.replace(/\bi\b/g, 'I');
+    s = s.replace(/(?<!\b[a-z] )\bi\b(?! [a-z]\b)/g, 'I');
     if (!/[.?!]$/.test(s)) s += /^(?:who|what|when|where|why|how|is|are|do|does|did|can|could|would|will|may|have|has)\b/i.test(s) ? '?' : '.';
     return s;
   }
@@ -477,90 +562,140 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     }
     const nm = firstName();
     const reply = best.say.replace(/\{n\}/g, nm ? ', ' + nm : '').replace(/\{c\}/g, c || 'there');
-    return {reply: reply, next: best.tip, urgent: Boolean(best.urgent), title: best.title};
+    return {reply: reply, next: best.tip, urgent: Boolean(best.urgent), title: best.title, id: best.id, pri: best.pri};
   }
 
   // ===== Auto-fill caller details from what the caller says =====
-  const STOP = new Set(['calling','from','with','having','trying','just','not','going','still','here','looking','experiencing','unable','reporting','a','the','an','so','also','really','very','currently','afraid','sorry','sure','okay','fine','good','now','at','in','on','morning','afternoon','evening','urgent','sure','glad','happy','calling']);
-  const CSTOP = new Set(['and','but','we','i','our','because','regarding','about','for','calling','have','has','had','is','are','was','were','been','my','so','that','which','who','experiencing','having','reporting','cannot',"can't",'unable',"i'm",'there','it','they','to','since','please','thank','thanks','at','in','on']);
+  const STOP = new Set(['calling','from','with','having','trying','just','not','going','still','here','looking','experiencing','unable','reporting','a','the','an','so','also','really','very','currently','afraid','sorry','sure','okay','fine','good','now','at','in','on','morning','afternoon','evening','urgent','glad','happy','i','im',"i'm",'we','my','our','it','this','that','hello','hi','hey','yes','no']);
+  const CSTOP = new Set(['and','but','we','i','our','because','regarding','about','for','calling','have','has','had','is','are','was','were','been','my','so','that','which','who','experiencing','having','reporting','cannot',"can't",'unable',"i'm",'there','it','they','to','since','please','thank','thanks','at','in','on','from','with','here','speaking','and']);
+  const NOT_NAME = new Set(['help','please','thanks','thank','yeah','yep','ok','um','uh','well','emergency','911','down','issue','problem','outage','error','phone','phones','system','internet','working','call','calls','ticket','number','email','address','center','county','dispatch','report','follow','up','update','status','manager','supervisor','again','nothing','everything','all','who','what','when','where','why','how','can','could','would','will','is','are','was','were','have','has','do','does','did','me','you','your','his','her','their','they','he','she','bye','goodbye']);
   const title = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
-  const FIELD_LABEL = {name:'Full name', company:'Company', phone:'Callback number', email:'Email address'};
-  let numBuf = {d:'', t:0};
+  const FIELD_LABEL = {name:'Full name', company:'Company', phone:'Callback number', email:'Email address', ticket:'TAC ticket number'};
+  let numBuf = {d:'', t:0}, sentCount = 0;
   function setField(k, v) {
     const f = document.getElementById('field-' + k);
     if (!f || !v) return;
-    if (f.dataset.touched === '1') return;          // never overwrite what you typed
+    const on = document.getElementById('autofillOn');
+    if (on && !on.checked) return;                    // master switch
+    const lk = document.getElementById('lock-' + k);
+    if (lk && lk.getAttribute('aria-pressed') === 'true') return;                     // this field is locked (marked correct)
+    if (f.dataset.touched === '1') return;            // never overwrite what you typed
     if (f.value && f.dataset.auto !== '1') return;
     if (f.value === v) return;
-    if (k === 'phone' && f.dataset.auto === '1' && v.replace(/\D/g, '').length < f.value.replace(/\D/g, '').length) return; // keep the fuller number
+    if (k === 'phone' && f.dataset.auto === '1' && v.replace(/\D/g, '').length < f.value.replace(/\D/g, '').length) return;
     f.value = v; f.dataset.auto = '1'; f.classList.add('autofilled');
     data[k] = v; update(); analysisSoon(); toast('Auto-filled ' + FIELD_LABEL[k] + ': ' + v);
   }
-  function findName(t) {
+  function findName(t, early) {
     const pats = [
-      /\bmy name is ([a-z]+)(?: ([a-z]+))?/,
-      /\bmy name's ([a-z]+)(?: ([a-z]+))?/,
-      /\bthis is ([a-z]+)(?: ([a-z]+))? (?:from|with|calling|at|speaking|of)\b/,
-      /\b(?:i am|i'm) ([a-z]+)(?: ([a-z]+))? (?:from|with|calling|at|of)\b/,
-      /\b([a-z]+)(?: ([a-z]+))? speaking\b/
+      /\bmy (?:full |first )?name(?: is|'s)? ([a-z]+)(?: ([a-z]+))?(?: ([a-z]+))?/,
+      /\bthis is ([a-z]+)(?: ([a-z]+))? (?:from|with|calling|at|speaking|of|here)\b/,
+      /\bthis is ([a-z]+)(?: ([a-z]+))?$/,
+      /\b(?:i am|i'm|im) ([a-z]+)(?: ([a-z]+))? (?:from|with|calling|at|of|here)\b/,
+      /\b(?:you(?:'re| are) (?:speaking|talking) (?:with|to)|speaking with|call me|it's|it is) ([a-z]+)(?: ([a-z]+))?(?: (?:from|with|calling|here)\b|$)/,
+      /\b([a-z]+)(?: ([a-z]+))? (?:speaking|here)$/
     ];
     for (const re of pats) {
       const m = t.match(re); if (!m) continue;
-      const w = [m[1], m[2]].filter(Boolean);
-      if (STOP.has(w[0])) continue;
-      if (w[1] && (CSTOP.has(w[1]) || STOP.has(w[1]))) w.pop();
-      return title(w.join(' '));
+      const w = m.slice(1).filter(Boolean);
+      if (w[0].length < 2 || STOP.has(w[0]) || NOT_NAME.has(w[0])) continue;
+      const out = [w[0]];
+      for (const x of w.slice(1)) { if (x.length < 2 || CSTOP.has(x) || STOP.has(x) || NOT_NAME.has(x)) break; out.push(x); }
+      return title(out.join(' '));
+    }
+    if (early) {                                      // first lines of the call: a bare answer like "John Reyes"
+      const w = t.split(' ');
+      if (w.length <= 3 && w.every(x => /^[a-z]{2,}$/.test(x) && !NOT_NAME.has(x) && !STOP.has(x)) && !EMG.test(t) && !IMPACT.test(t) && !CATS.some(c => c[1].test(t))) return title(w.join(' '));
     }
     return '';
   }
   function findCompany(t) {
-    const m = t.match(/\b(?:calling from|calling with|(?:i'm|i am|we're|we are) (?:from|with|at)|(?:my name is|this is|i'm|i am) [a-z]+(?: [a-z]+)? (?:from|with|at|of)|speaking (?:from|with|at)) (?:the )?([a-z0-9&'.-]+(?: [a-z0-9&'.-]+){0,5})/);
+    const pre = "(?:calling from|calling with|calling on behalf of|(?:i'm|i am|we're|we are|im) (?:from|with|at|calling from)|i work (?:for|at|with)|representing|on behalf of|my company is|company(?: name)? is|organization is|agency is|(?:my name is|this is|i'm|i am|im) [a-z]+(?: [a-z]+)? (?:from|with|at|of)|speaking (?:from|with|at)|here (?:from|at|with))";
+    const m = t.match(new RegExp('\\b' + pre + " (?:the )?([a-z0-9&'.-]+(?: [a-z0-9&'.-]+){0,5})"));
     if (!m) return '';
     const out = [];
     for (const w of m[1].split(' ')) { if (CSTOP.has(w)) break; out.push(w.replace(/[.]+$/, '')); if (out.length === 5) break; }
     return out.length ? title(out.join(' ')) : '';
   }
-  function fmtPhone(d) {
+  function fmtPhone(d, plus) {
+    if (plus) return '+' + d;
     if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
     if (d.length === 11 && d[0] === '1') return '1-' + d.slice(1, 4) + '-' + d.slice(4, 7) + '-' + d.slice(7);
+    if (d.length === 11 && d[0] === '0') return d.slice(0, 4) + '-' + d.slice(4, 7) + '-' + d.slice(7);
     if (d.length === 7) return d.slice(0, 3) + '-' + d.slice(3);
     return d;
   }
   function findPhone(s) {
-    let digits = '';
-    const m = s.match(/\d(?:[\s().-]?\d){6,}/);
-    if (m && !/(?:tac|ticket|case|reference)[\s#-]*(?:number )?(?:is )?$/i.test(s.slice(0, m.index))) {
-      digits = m[0].replace(/\D/g, '');
+    let digits = '', plus = false;
+    const m = s.match(/(\+|plus )?\d(?:[\s().,-]{0,2}\d){6,}/i);
+    if (m && !/\b\d{1,3}(?:\.\d{1,3}){3}\b/.test(s) && !/(?:tac|ticket|case|reference)[\s#-]*(?:number )?(?:is )?$/i.test(s.slice(0, m.index))) {
+      digits = m[0].replace(/\D/g, ''); plus = Boolean(m[1]);
     } else if (/^[\d\s().,-]+[.?!]?$/.test(s.trim()) && /\d/.test(s)) {
       const d = s.replace(/\D/g, '');
       if (d === '911') return '';
-      numBuf = (Date.now() - numBuf.t < 15000) ? {d: numBuf.d + d, t: Date.now()} : {d: d, t: Date.now()};
+      numBuf = (Date.now() - numBuf.t < 20000) ? {d: numBuf.d + d, t: Date.now()} : {d: d, t: Date.now()};
       digits = numBuf.d.length >= 7 ? numBuf.d : '';
     }
-    return digits.length >= 7 && digits.length <= 15 ? fmtPhone(digits) : '';
+    return digits.length >= 7 && digits.length <= 15 ? fmtPhone(digits, plus) : '';
   }
-  function findEmail(t) {
-    const dom = '([a-z0-9-]+(?: dot [a-z0-9-]+)*? dot (?:com|org|net|gov|edu|us|ph|io|co))';
-    const cue = t.match(/\b(?:e-?mail)(?: address)?(?: is)? (.*)$/);
-    const re = cue ? new RegExp('([a-z0-9_-]+(?: (?:dot )?[a-z0-9_-]+){0,3}) at ' + dom) : new RegExp('([a-z0-9_-]+(?: dot [a-z0-9_-]+)*(?: [0-9]+)?) at ' + dom);
-    const m = (cue ? cue[1] : t).match(re);
-    if (!m) return '';
-    const clean = x => x.replace(/ dot /g, '.').replace(/\s+/g, '');
-    return clean(m[1]) + '@' + clean(m[2]);
+  const TLDS = '(?:com|org|net|gov|edu|us|ph|io|co|info|biz|me|uk|ca|au|mil|int|tv|app|dev|ai|xyz|online|site|tech)';
+  const PROVIDERS = '(?:gmail|yahoo|outlook|hotmail|icloud|protonmail|proton|live|msn|aol|ymail|zoho)';
+  function findEmail(t0) {
+    // 1) already typed out by the recognizer: john@gmail.com
+    let m = t0.match(/([a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})/);
+    if (m) return m[1];
+    m = t0.match(new RegExp('([a-z0-9._%+-]+@' + PROVIDERS + ')\\b'));
+    if (m) return m[1] + '.com';
+    // 2) spoken: "john dot smith at gmail dot com", spelled letters, underscore, dash
+    let t = ' ' + t0 + ' ';
+    t = t.replace(/ (?:dot|period|point) /g, ' dot ').replace(/ underscore /g, '_').replace(/ (?:dash|hyphen) /g, '-').replace(/ at the rate(?: of)? /g, ' at ').replace(/ @ /g, ' at ');
+    t = t.replace(/\b(?:[a-z0-9] ){2,}[a-z0-9]\b/g, s => s.replace(/ /g, ''));
+    t = t.trim();
+    const cueM = t.match(/\be-?mail(?: address)?(?: is| would be)? (.*)$/);
+    const src = cueM ? cueM[1] : t;
+    const domRe = new RegExp('^((?:[a-z0-9-]+ dot )+' + TLDS + '|[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.' + TLDS + '|' + PROVIDERS + '(?: dot ' + TLDS + ')?)\\b');
+    const parts = src.split(' at ');
+    for (let i = 0; i < parts.length - 1; i++) {
+      const dm = parts.slice(i + 1).join(' at ').trim().match(domRe);
+      if (!dm) continue;
+      const words = parts.slice(0, i + 1).join(' at ').trim().split(' ');
+      let loc = [];
+      if (cueM) loc = words.slice(-4);
+      else {
+        let j = words.length - 1; loc.unshift(words[j]); j--;
+        while (j >= 1 && words[j] === 'dot') { loc.unshift('dot', words[j - 1]); j -= 2; }
+      }
+      const clean = x => x.replace(/ dot /g, '.').replace(/\s+/g, '');
+      let dom = dm[1];
+      if (!/dot|\./.test(dom)) dom += ' dot com';
+      const local = clean(loc.join(' '));
+      if (local.length < 2) continue;
+      return local + '@' + clean(dom);
+    }
+    return '';
+  }
+  function findTicket(t) {
+    const m = t.match(/\btac[- ]?(\d{3,})\b/) || t.match(/\bticket (?:number )?(?:is |number is )?(\d{4,})\b/);
+    return m ? 'TAC-' + m[1] : '';
   }
   function autofillFrom(sent) {
+    sentCount++;
     const digitsOnly = /^[\d\s().,-]+[.?!]?$/.test(sent.trim());
     if (!digitsOnly) numBuf = {d:'', t:0};
     const t = sent.toLowerCase().replace(/[’‘]/g, "'").replace(/[,!?]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
-    setField('name', findName(t));
+    const early = sentCount <= 3 && !data.name;
+    setField('name', findName(t, early));
     setField('company', findCompany(t));
     setField('phone', findPhone(sent));
     setField('email', findEmail(t));
+    setField('ticket', findTicket(t));
   }
-  // ===== Automatic problem analysis (runs locally on the captions; nothing is sent anywhere) =====
+  // ===== Problem analysis + call progress (runs locally; nothing is sent anywhere) =====
   const CATS = [
     ['Login / access problem', /\b(?:password|log[ -]?in|sign[ -]?in|locked out|account|access|credentials)\b/],
     ['Network / connectivity problem', /\b(?:network|internet|connection|offline|wifi|wi-fi|vpn|latency|dropp\w+|disconnect\w*|dial tone|packet)\b/],
+    ['Carrier / trunk / call-routing problem', /\b(?:trunk|sip|carrier|circuit|call routing|rerout\w*|failover|lumen|verizon|att)\b/],
+    ['ANI/ALI / location-data problem', /\b(?:ani|ali|location data|phase (?:one|two|1|2)|geolocation|mapping|rapidsos|rebid)\b/],
     ['Phone / audio problem', /\b(?:audio|no sound|can't hear|cannot hear|one[- ]way|echo|headset|softphone|phone|call quality|static|choppy)\b/],
     ['Software / system error', /\b(?:error|software|application|crash\w*|freez\w*|frozen|slow|update|install\w*|server|cad|system)\b/],
     ['Hardware problem', /\b(?:hardware|monitor|keyboard|mouse|computer|workstation|power|battery|cable|router|printer|radio)\b/],
@@ -571,53 +706,176 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
   const TIME_RE = /\b(?:since (?:this morning|yesterday|last night|last week|today|this afternoon|\d{1,2}(?::\d\d)? ?(?:am|pm)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|for (?:the last |about |almost )?\d+ (?:minutes?|hours?|days?)|started (?:at|around) \d{1,2}(?::\d\d)? ?(?:am|pm)?|this morning|yesterday|last night)/;
   const TRIED_RE = /\b(?:tried|restart\w*|reboot\w*|reset|unplug\w*|power cycl\w*)\b/;
   const SITE_RE = /\b(?:site|location|center|office|psap|county|city|station)\b/;
+  const NOIMPACT = /\b(?:not affected|no impact|unaffected|still (?:receiving|working|able)|working fine|can still)\b/;
+  const RESOLVED_RE = /\b(?:working now|fixed now|resolved now|back up|it works now|all good now|working again|works now)\b/;
+  const FRUSTRATED = /\b(?:frustrat\w*|upset|ridiculous|unacceptable|angry|still waiting|long time|no response)\b/;
+  const WANTS = [['a manager', /\b(?:manager|supervisor)\b/], ['a callback', /\b(?:call me back|callback|call back|call us back)\b/], ['a timeframe / ETA', /\b(?:how long|when (?:will|can)|eta|timeframe)\b/], ['an update', /\b(?:any update|status update|update me|keep me posted)\b/]];
   const SKIP_IDS = new Set(['phone','email','name','company','thanks','bye','hello','ticket-num','eta']);
+  const short = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
+
+  // ----- Call progress tracker -----
+  // auto: detected from the form + conversation.  No auto = tick it yourself (agent-side actions).  opt = only needed when escalating.
+  const PG = [
+    {id:'name', abbr:'Name', sec:'Collect', label:'Caller name', say:groups[0][1][0], auto:() => !!data.name},
+    {id:'company', abbr:'Company', sec:'Collect', label:'Company', say:groups[3][1][0], auto:() => !!data.company},
+    {id:'phone', abbr:'Callback', sec:'Collect', label:'Callback number', say:groups[3][1][1], auto:() => !!data.phone},
+    {id:'email', abbr:'Email', sec:'Collect', label:'Email address', say:groups[3][1][3], auto:() => !!data.email},
+    {id:'concern', abbr:'Concern', sec:'Collect', label:'Concern described', say:"Could you tell me a little more about what's happening?", auto:t => (data.issue || '').trim().length > 12 || CATS.some(c => c[1].test(t)) || EMG.test(t)},
+    {id:'site', abbr:'Site', sec:'Collect', label:'Site / location', say:groups[3][1][6], auto:t => !!data.site || SITE_RE.test(t)},
+    {id:'when', abbr:'Started', sec:'Collect', label:'When it started', say:groups[3][1][4], auto:t => !!data.observed || TIME_RE.test(t)},
+    {id:'impact', abbr:'911 impact', sec:'Collect', label:'911 / emergency-call impact', say:groups[4][1][2], auto:t => EMG.test(t) && (IMPACT.test(t) || NOIMPACT.test(t))},
+    {id:'tried', abbr:'Tried', sec:'Collect', label:'Already tried', say:groups[4][1][0], auto:t => TRIED_RE.test(t)},
+    {id:'ticket', abbr:'Ticket', sec:'Handle', label:'Ticket created / retrieved', say:groups[6][1][1], auto:() => !!data.ticket},
+    {id:'ec', abbr:'EC messaged', sec:'Handle', label:'Emergency Center messaged', say:groups[10][1][7], opt:true},
+    {id:'wait', abbr:'Waited 5 min', sec:'Handle', label:'Waited ~5 min for reply', say:groups[10][1][8], opt:true},
+    {id:'mgr', abbr:'Manager', sec:'Handle', label:'Manager contacted', say:groups[11][1][4], opt:true},
+    {id:'xfer', abbr:'Transfer', sec:'Handle', label:'Warm transfer done', say:groups[12][1][5], opt:true},
+    {id:'resolved', abbr:'Resolved', sec:'Wrap-up', label:'Resolution confirmed', say:groups[15][1][0], auto:t => RESOLVED_RE.test(t)},
+    {id:'more', abbr:'Offered help', sec:'Wrap-up', label:'Offered more help', say:groups[16][1][0]},
+    {id:'close', abbr:'Closed', sec:'Wrap-up', label:'Ticket updated / closed', say:groups[15][1][4]}
+  ];
+  let pgManual = {}, pgSig = '';
+  function pgState(t) {
+    const escalate = (EMG.test(t) && IMPACT.test(t)) || WANTS[0][1].test(t);
+    const items = PG.map(it => {
+      const m = pgManual[it.id];
+      const auto = it.auto ? Boolean(it.auto(t)) : false;
+      return {it: it, auto: auto, manual: m !== undefined, done: m === undefined ? auto : m, needed: !it.opt || escalate};
+    });
+    return {items: items, next: items.find(x => !x.done && x.needed), escalate: escalate};
+  }
+  function transcriptLines() {
+    return (cap.value + '\n' + (data.issue || '')).split('\n').map(x => x.trim()).filter(Boolean);
+  }
+  function transcriptText() {
+    return transcriptLines().join('. ').toLowerCase().replace(/[’‘]/g, "'");
+  }
+  function renderProgress(t) {
+    const box = document.getElementById('pgList');
+    if (!box) return;
+    const st = pgState(t);
+    const sig = st.items.map(x => (x.done ? 'd' : 'o') + (x.manual ? 'm' : 'a') + (x.needed ? 'n' : 'x')).join('') + '|' + (st.next ? st.next.it.id + personalize(st.next.it.say) : '-');
+    if (sig === pgSig) return;
+    pgSig = sig;
+    box.replaceChildren();
+    let sec = '';
+    st.items.forEach(x => {
+      if (x.it.sec !== sec) { sec = x.it.sec; const h = document.createElement('span'); h.className = 'pgsec'; h.textContent = sec; box.append(h); }
+      const isNext = st.next && st.next.it === x.it;
+      const r = document.createElement('button');
+      r.type = 'button';
+      r.className = 'pgchip' + (x.done ? ' done' : '') + (isNext ? ' next' : '') + (!x.needed && !x.done ? ' opt' : '');
+      r.dataset.id = x.it.id;
+      r.title = x.it.label + (x.manual ? ' (marked by you)' : x.done ? ' (detected automatically)' : '') + ' - click to mark done / not done';
+      r.textContent = (x.done ? '✓ ' : isNext ? '● ' : '○ ') + x.it.abbr;
+      box.append(r);
+    });
+    const needed = st.items.filter(x => x.needed), doneN = needed.filter(x => x.done).length;
+    const sum = document.getElementById('pgSummary'); if (sum) sum.textContent = doneN + ' / ' + needed.length;
+    const fill = document.getElementById('pgFill'); if (fill) fill.style.width = (needed.length ? Math.round(doneN * 100 / needed.length) : 0) + '%';
+    const nx = document.getElementById('pgNext');
+    if (nx) {
+      nx.replaceChildren();
+      if (st.next) {
+        const sayText = personalize(st.next.it.say);
+        const a = document.createElement('b'); a.textContent = 'Next: ' + st.next.it.label;
+        const b = document.createElement('span'); b.className = 'say'; b.textContent = sayText; b.title = sayText;
+        const c = document.createElement('button'); c.className = 'btn'; c.type = 'button'; c.textContent = 'Copy';
+        c.onclick = () => copy(sayText);
+        nx.append(a, b, c);
+      } else nx.textContent = 'All required steps are done. Finish documentation and the completion checklist.';
+    }
+  }
+  function pgToggle(id) {
+    const x = pgState(transcriptText()).items.find(i => i.it.id === id);
+    if (!x) return;
+    const nv = !x.done;
+    if (nv === x.auto) delete pgManual[id]; else pgManual[id] = nv;
+    pgSig = ''; renderProgress(transcriptText());
+  }
+  const pgBox = document.getElementById('pgList');
+  if (pgBox) pgBox.addEventListener('click', e => { const r = e.target.closest('.pgchip'); if (r) pgToggle(r.dataset.id); });
+
+  // ----- Problem analysis -----
   let anTimer = 0;
   function analysisSoon() { clearTimeout(anTimer); anTimer = setTimeout(analyzeLocal, 250); }
   window.cfAnalyze = analysisSoon;
+  window.cfDraft = '';
   function analyzeLocal() {
+    const lines = transcriptLines();
+    const t = transcriptText();
+    renderProgress(t);
     const out = document.getElementById('field-analysis');
     if (!out) return;
-    const lines = (cap.value + '\n' + (data.issue || '')).split('\n').map(x => x.trim()).filter(Boolean);
-    const t = lines.join('. ').toLowerCase().replace(/[’‘]/g, "'");
-    if (t.length < 12) { if (out.value) out.value = ''; return; }
+    if (t.length < 12) { if (out.value) out.value = ''; window.cfDraft = ''; return; }
     const emg = EMG.test(t), impact = IMPACT.test(t);
-    const hits = CATS.filter(c => c[1].test(t));
+    const counts = CATS.map(c => [c[0], c[1], (t.match(new RegExp(c[1].source, 'g')) || []).length]).filter(c => c[2] > 0).sort((a, b) => b[2] - a[2]);
+    const top = counts[0];
+    const conf = n => n >= 3 ? 'high' : n === 2 ? 'medium' : 'low';
+    const multi = MULTI.test(t), frustrated = FRUSTRATED.test(t);
+    const wants = WANTS.filter(w => w[1].test(t)).map(w => w[0]);
+    let sev = 'NORMAL', why = 'no urgent indicators heard';
+    if (emg && impact) { sev = 'CRITICAL'; why = 'possible 911 / emergency-call disruption'; }
+    else if (emg) { sev = 'HIGH'; why = 'emergency calls mentioned, impact not confirmed'; }
+    else if (multi || frustrated || wants[0] === 'a manager') { sev = 'HIGH'; why = multi ? 'more than one user affected' : frustrated ? 'caller is frustrated' : 'caller asked for a manager'; }
     const probs = [];
     if (emg && impact) probs.push('911 / emergency-call service may be disrupted');
     else if (emg) probs.push('Emergency-call related (impact not confirmed)');
-    hits.slice(0, 2).forEach(c => probs.push(c[0]));
-    let problem = probs.length ? probs.join('; ') : 'Not clear yet. Keep asking questions.';
-    const topRe = hits[0] ? hits[0][1] : (emg ? EMG : null);
-    const quote = topRe ? (lines.find(l => topRe.test(l.toLowerCase())) || '') : '';
-    if (quote) problem += '\nCaller said: "' + (quote.length > 140 ? quote.slice(0, 140) + '…' : quote) + '"';
+    counts.slice(0, 2).forEach(c => probs.push(c[0] + ' (' + conf(c[2]) + ' confidence)'));
+    const evRe = top ? top[1] : (emg ? EMG : null);
+    const evidence = evRe ? lines.filter(l => evRe.test(l.toLowerCase())).slice(0, 2).map(l => short(l, 110)) : [];
     const scope = [];
     if (emg && impact) scope.push('Emergency-call handling may be affected. Verify now.');
     else if (emg) scope.push('Emergency calls mentioned; impact not confirmed.');
-    if (MULTI.test(t)) scope.push('More than one user or position appears affected.');
+    if (multi) scope.push('More than one user or position appears affected.');
     else if (SINGLE.test(t)) scope.push('Appears limited to one user.');
-    const when = t.match(TIME_RE);
-    if (when) scope.push('Started: ' + when[0] + '.');
     if (data.site) scope.push('Site: ' + data.site + '.');
-    const unknown = [];
-    if (!emg) unknown.push('whether emergency calls are affected');
-    if (!data.name) unknown.push('caller name');
-    if (!data.company) unknown.push('company');
-    if (!data.phone) unknown.push('callback number');
-    if (!data.site && !SITE_RE.test(t)) unknown.push('affected site');
-    if (!when && !data.observed) unknown.push('when it started');
-    if (!TRIED_RE.test(t)) unknown.push('what was already tried');
-    const next = chooseResponse(t, SKIP_IDS);
+    const when = t.match(TIME_RE);
+    const tried = lines.filter(l => TRIED_RE.test(l.toLowerCase())).slice(0, 2).map(l => short(l, 80));
+    const st = pgState(t);
+    const missing = st.items.filter(x => x.needed && !x.done && x.it.sec === 'Collect').map(x => x.it.label.toLowerCase());
+    const steps = [];
+    if (emg && impact) steps.push('Verify emergency-call impact and follow the critical escalation procedure now.');
+    if (st.next) steps.push('Ask / do: ' + personalize(st.next.it.say));
+    const kb = chooseResponse(t, SKIP_IDS);
+    if (kb && kb.id !== 'default' && steps.indexOf(kb.next) < 0) steps.push(kb.next);
+    if (wants.length) steps.push('Caller asked for ' + wants.join(', ') + '. Answer only with confirmed information.');
+    const subject = (sev === 'CRITICAL' ? '[911 impact] ' : '') + (top ? top[0] : (emg ? 'Emergency-call concern' : 'Caller concern')) + (data.company ? ' - ' + data.company : data.site ? ' - ' + data.site : '');
+    const who = [data.name, data.company ? 'from ' + data.company : ''].filter(Boolean).join(' ') || 'Caller';
+    let draft = who + ' reported ' + (top ? top[0].toLowerCase() : (emg ? 'an emergency-call concern' : 'a concern')) + (evidence[0] ? ': "' + evidence[0].replace(/[.]+$/, '') + '"' : '') + '.';
+    if (when) draft += ' Reported timing: ' + when[0] + '.';
+    if (scope.length) draft += ' ' + scope.join(' ');
+    if (tried[0]) draft += ' Already tried: "' + tried[0].replace(/[.]+$/, '') + '".';
+    if (data.phone) draft += ' Callback: ' + data.phone + '.';
+    window.cfDraft = draft;
     const text = [
-      'Likely problem: ' + problem,
+      'Severity: ' + sev + ' (' + why + ')',
+      'Likely problem: ' + (probs.join('; ') || 'Not clear yet. Keep asking questions.'),
+      evidence.length ? 'Evidence: ' + evidence.map(e => '"' + e + '"').join(' | ') : '',
       'Scope / impact: ' + (scope.join(' ') || 'Not stated yet.'),
-      'Still unknown: ' + (unknown.slice(0, 6).join(', ') || 'Nothing critical missing.'),
-      'Suggested next step: ' + (next ? next.next : 'Keep gathering details.')
-    ].join('\n');
+      when ? 'Timeline: ' + when[0] : '',
+      tried.length ? 'Already tried: ' + tried.map(e => '"' + e + '"').join(' | ') : '',
+      wants.length ? 'Caller asked for: ' + wants.join(', ') : '',
+      'Still missing: ' + (missing.slice(0, 6).join(', ') || 'nothing critical'),
+      'Next steps:\n' + (steps.slice(0, 4).map((s, i) => (i + 1) + ') ' + s).join('\n') || '1) Keep gathering details.'),
+      'Suggested subject: ' + subject,
+      'Draft description: ' + draft
+    ].filter(Boolean).join('\n');
     if (out.value !== text) out.value = text;
   }
-  function suggest(text) {
+  // Stable suggestions: a new sentence only replaces the current suggestion if it matches something
+  // at least as important, the current one was copied, or 20 seconds passed. "Hold" freezes it.
+  let curRes = null, curAt = 0, usedCurrent = false;
+  function suggest(text, force) {
     const result = chooseResponse(text);
+    const hold = document.getElementById('cfLiveHold');
+    if (!result) { curRes = null; usedCurrent = false; }
+    else if (curRes && !force) {
+      if (hold && hold.checked) return;
+      if (result.id !== curRes.id && result.pri < curRes.pri && !usedCurrent && Date.now() - curAt < 20000) return;
+    }
+    if (result && (!curRes || result.id !== curRes.id)) { curRes = result; curAt = Date.now(); usedCurrent = false; }
+    else if (result) curRes = result;
     suggested = result ? result.reply : '';
     el('Reply').textContent = suggested || 'Waiting for caller’s words…';
     el('Next').textContent = result ? 'Guide · ' + result.title + ': ' + result.next : '';
@@ -625,7 +883,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
     el('Copy').disabled = !suggested;
   }
   function clearText() {
-    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest(''); analysisSoon();
+    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest(''); sentCount = 0; analysisSoon();
   }
   function stop(message='Captions stopped. Type a short phrase for a suggestion.', warn=false) {
     ++run; clearTimeout(restart); restart = 0; pending = active = false; attempts = 0; restarts = [];
@@ -677,7 +935,7 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
       cap.value = finalText + (live ? (finalText ? '\n' : '') + live : '');
       cap.scrollTop = cap.scrollHeight;
       if (fresh) { lastUtterance = fresh; clearTimeout(dt); suggest(fresh); autofillFrom(fresh); }
-      else if (live) sched(live);
+      else if (live && !curRes) sched(live);
       analysisSoon();
     };
     rec.onerror = event => {
@@ -741,15 +999,16 @@ function updateClock(){const now=new Date();$('liveClock').textContent=now.toLoc
         : 'Audio capture failed. Use manual input or check approved browser support.',true);
     }
   }
-  cap.addEventListener('input', () => { analysisSoon(); if (!active && !pending) sched(cap.value.trim().split('\n').pop()); });
+  cap.addEventListener('input', () => { analysisSoon(); if (!active && !pending) sched(cap.value.trim().split('\n').pop(), true); });
   el('Start').onclick = startCaptions;
   el('Install').onclick = installPack;
   el('Report').onclick=()=>copy(report());
   el('Stop').onclick = () => stop(pending?'Caption request canceled. Dismiss any open sharing dialog.':undefined);
-  el('Copy').onclick = () => { if (suggested) copy(suggested); };
+  el('Copy').onclick = () => { if (suggested) { copy(suggested); usedCurrent = true; } };
   // New caller / Clear form only clear the caption text. Captions stop ONLY via the Stop button.
-  ['reset','newCaller'].forEach(id => document.getElementById(id).addEventListener('click', clearText, true));
+  ['reset','newCaller'].forEach(id => document.getElementById(id).addEventListener('click', () => { clearText(); pgManual = {}; pgSig = ''; }, true));
   window.addEventListener('pagehide', () => stop());
+  analysisSoon();
   checkSupport();
 })();
 </script></body></html>

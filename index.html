@@ -153,7 +153,43 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
 [data-theme="dark"] #caAuthNotice[data-kind="error"]{color:#ffaaa4}
 [data-theme="dark"] #caAuthNotice[data-kind="success"]{color:#6ee2aa}
 @media(max-width:600px){.ca-login-card{padding:23px 20px}#caIdentity{max-width:105px}}
-</style></head><body>
+</style>
+<style>
+#caDirectory[hidden],#caCallWorkspace[hidden]{display:none!important}
+.ca-nav{display:flex;gap:6px;align-items:center;padding:9px 18px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ca-nav .btn{font-size:13px;padding:8px 14px}
+.ca-nav .btn[aria-pressed="true"]{background:#173654;color:white;border-color:#173654}
+#caDirectoryStatus{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+#caDirectory{max-width:1700px;margin:0 auto;padding:18px}
+.ca-dir-panel{padding:20px}
+.ca-dir-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ca-dir-head h2{margin:0;font-size:22px}
+.ca-dir-tools{display:grid;grid-template-columns:minmax(200px,2fr) minmax(150px,1fr) minmax(150px,1fr);gap:10px;margin:18px 0 12px}
+.ca-dir-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650}
+.ca-dir-tools input,.ca-dir-tools select{min-width:0;width:100%;border:1px solid var(--line);background:transparent;color:inherit;border-radius:5px;padding:10px;font:inherit;font-size:14px}
+#caDirStatus{font-size:13px;color:var(--muted);margin:10px 0;min-height:20px}
+#caDirStatus[data-error="true"]{color:#b4372d}
+.ca-dir-tablewrap{overflow:auto}
+.ca-dir-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.5}
+.ca-dir-table th{background:#f2f5f8;white-space:nowrap;font-size:12px;color:#526579;text-align:left}
+.ca-dir-table th,.ca-dir-table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ca-dir-table td:first-child{min-width:190px}
+.ca-dir-table td:nth-child(2),.ca-dir-table td:nth-child(3){min-width:140px}
+.ca-dir-table td:nth-child(4){min-width:170px}
+.ca-dir-table td:nth-child(5){min-width:200px;overflow-wrap:anywhere}
+.ca-dir-meta{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+.ca-dir-line{display:flex;align-items:center;gap:6px;margin:2px 0;flex-wrap:wrap}
+.ca-dir-line .btn,.ca-dir-table .btn{font-size:11px;padding:4px 7px}
+.ca-dir-value{user-select:text;overflow-wrap:anywhere}
+.ca-dir-empty{padding:24px;text-align:center;color:var(--muted)}
+[data-theme="dark"] .ca-nav{background:#1e2937}
+[data-theme="dark"] .ca-nav .btn[aria-pressed="true"]{background:#2466a4;color:white;border-color:#4387c7}
+[data-theme="dark"] .ca-dir-table th{background:#27374a;color:#c6d4e6}
+[data-theme="dark"] .ca-dir-tools option{background:#1e2937;color:#e6edf5}
+[data-theme="dark"] #caDirStatus[data-error="true"]{color:#ffaaa4}
+@media(max-width:760px){#caDirectory{padding:10px}.ca-dir-panel{padding:12px}.ca-dir-tools{grid-template-columns:1fr}.ca-nav{padding:9px}.ca-dir-head h2{font-size:18px}#caDirectoryStatus{width:100%;margin-left:0}}
+</style>
+</head><body>
 <section id="caGate" aria-label="CallAssist account">
   <div class="ca-login-card">
     <div class="ca-brand"><span class="ca-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a3 3 0 0 1 3-3h1v7H6a3 3 0 0 1-3-3zm18 0a3 3 0 0 0-3-3h-1v7h1a3 3 0 0 0 3-3zM17 18c0 2-2 3-5 3"/></svg></span>CallAssist</div>
@@ -179,7 +215,12 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
 </section>
 
 <div id="caWorkspace" hidden><header><div class="brand"><img id="logoImg" alt="" width="30" height="30"><h1>CallAssist</h1></div><div class="hdrright"><div class="ca-account"><span id="caIdentity"></span><button class="btn" id="caLogout" type="button">Sign out</button></div><button class="btn iconbtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme"></button><div class="headerclock"><strong id="liveClock">--:--:--</strong><span id="liveDate">Eastern Time</span></div></div></header>
-<div class="shell"><section class="panel cf-live" aria-labelledby="cfLiveHeading">
+<nav class="ca-nav" aria-label="Workspace">
+  <button id="caNavLive" type="button" class="btn" aria-pressed="true">Live Assist</button>
+  <button id="caNavDirectory" type="button" class="btn" aria-pressed="false">Directory Assistance</button>
+  <span id="caDirectoryStatus" role="status" aria-live="polite"></span>
+</nav>
+<div class="shell" id="caCallWorkspace"><section class="panel cf-live" aria-labelledby="cfLiveHeading">
   <div class="cf-live-header">
     <h3 id="cfLiveHeading">Live assist</h3>
     <span id="cfLiveBadge" class="cf-live-badge">Checking</span>
@@ -211,7 +252,24 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
 
 </section>
 <main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><label class="autotoggle"><input type="checkbox" id="autofillOn" checked> Auto-fill</label><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
-<aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><div class="toast" role="status" id="toast"></div>
+<aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><section id="caDirectory" hidden aria-labelledby="caDirHeading">
+  <div class="panel ca-dir-panel">
+    <div class="ca-dir-head"><h2 id="caDirHeading">Directory Assistance</h2><button id="caDirRefresh" type="button" class="btn primary">Refresh directory</button></div>
+    <div class="ca-dir-tools">
+      <label>Search<input id="caDirSearch" type="search" placeholder="Name, phone number, extension, email..." autocomplete="off"></label>
+      <label>Department<select id="caDirDepartment"><option value="">All departments</option></select></label>
+      <label>Region<select id="caDirRegion"><option value="">All regions</option></select></label>
+    </div>
+    <div id="caDirStatus" role="status" aria-live="polite"></div>
+    <div class="ca-dir-tablewrap">
+      <table class="ca-dir-table" aria-label="Directory contacts">
+        <thead><tr><th>Name / position</th><th>Department / group</th><th>Region / location</th><th>Phone</th><th>Email</th><th>Action</th></tr></thead>
+        <tbody id="caDirRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<div class="toast" role="status" id="toast"></div>
 </div>
 <script src="config.js"></script>
 <script>
@@ -1193,4 +1251,5 @@ function updateClock(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=20261222-clean"></script>
+<script src="directory.js?v=20261222-da"></script>
 </body></html>

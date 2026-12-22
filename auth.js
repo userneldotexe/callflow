@@ -28,7 +28,7 @@
   function layout(next, text='', kind='') {
     mode=next; gate.hidden=false; workspace.hidden=true;
     const formMode=['login','signup','forgot','recovery'].includes(next);
-    form.hidden=!formMode; $('caAuthLinks').hidden=!formMode;
+    form.hidden=!formMode; $('caAuthLinks').hidden=!(formMode||next==='checkemail'||next==='checkreset');
     $('caPendingActions').hidden=!['pending','disabled','checkerror'].includes(next);
     $('caRecheck').hidden=next==='disabled';
     const showName=next==='signup', showEmail=next!=='recovery', showPw=next!=='forgot', showConfirm=next==='signup'||next==='recovery';
@@ -43,12 +43,14 @@
     const views={
       boot:['Checking your account','Connecting to the account service...', ''],
       login:['Sign in','Access your authorized service desk workspace.','Sign in'],
-      signup:['Create your account','Verify your email. An administrator must approve your account.','Register'],
+      signup:['Create your account','Verify your email to access CallAssist.','Create account'],
+      checkemail:['Please check your email','Open your inbox and click the confirmation link to verify your account. You can then return to CallAssist and sign in.',''],
+      checkreset:['Please check your email','Open the password reset link in your inbox to choose a new password.',''],
       forgot:['Reset password','Enter your account email to request a reset link.','Send reset link'],
       recovery:['Set a new password','Choose a new password for your CallAssist account.','Update password'],
-      pending:['Awaiting approval','Your account is registered but an administrator must approve access.',''],
+      pending:['Account verification pending','Your email is verified, but your profile has not synced. Check your account again.',''],
       disabled:['Account disabled','Contact your administrator if you believe this is a mistake.',''],
-      checkerror:['Account verification unavailable','Refresh your approval status or sign out and sign in again.',''],
+      checkerror:['Account verification unavailable','Refresh your account status or sign out and sign in again.',''],
       config:['Setup required','Configure your Supabase project and secured Apps Script endpoint.','']
     };
     const v=views[next]||views.login;
@@ -153,11 +155,11 @@
         if(error)throw new Error('Registration could not be completed. Check the email and password or contact your administrator.');
         scrubInputs();
         if(data.session)await checkSession(data.session);
-        else layout('login','If eligible, check your email for a verification link. Administrator approval is required.','success');
+        else layout('checkemail','If the address is eligible, check '+em+' for the verification email, including your spam folder.','success');
       }else if(operation==='forgot'){
         const {error}=await client.auth.resetPasswordForEmail(em,{redirectTo:resetRedirect.href});
         if(error)throw new Error('The reset request could not be completed. Try again later.');
-        layout('login','If an eligible account exists, check its email inbox for the reset link.','success');
+        layout('checkreset','If the account exists, check '+em+' for the reset email, including your spam folder.','success');
       }else if(operation==='recovery'){
         if(!currentSession)throw new Error('Open a valid password reset link first.');
         const {error}=await client.auth.updateUser({password:pw});

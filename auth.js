@@ -42,7 +42,7 @@
     $('caAuthAlt').textContent=next==='login'?'Create an account':'Back to sign in';
     const views={
       boot:['Checking your account','Connecting to the account service...', ''],
-      login:['Sign in','Access your authorized service desk workspace.','Sign in'],
+      login:['Sign in','','Sign in'],
       signup:['Create your account','Verify your email to access CallAssist.','Create account'],
       checkemail:['Please check your email','Open your inbox and click the confirmation link to verify your account. You can then return to CallAssist and sign in.',''],
       checkreset:['Please check your email','Open the password reset link in your inbox to choose a new password.',''],
@@ -128,7 +128,7 @@
   window.CallAssistAuth=Object.freeze({
     isApproved:()=>approved,
     async getAccessToken(){
-      if(!approved || !client)throw new Error('Sign in with an approved account first.');
+      if(!approved || !client)throw new Error('Sign in to continue.');
       const {data,error}=await client.auth.getSession();
       if(error || !data.session?.access_token || data.session.user?.id!==approvedUserId || !approved)throw new Error('Session unavailable. Sign in again.');
       return data.session.access_token;

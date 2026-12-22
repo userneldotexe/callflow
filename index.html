@@ -21,7 +21,7 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
 #cfLiveCaption:read-only{background:#f8fafc}
 .cf-live-replyhead{margin-top:7px}
 .cf-live-reply{font-size:18px;line-height:1.5;padding:12px;margin-top:4px;border:1px solid #d8e6f3;border-left:3px solid #1765b0;background:#f3f8fd;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:45px}
-.cf-live-next{color:#365875}.cf-live-next.urgent{color:#a52c25;font-weight:650}.cf-live-privacy{color:#637385}
+.cf-live-next{color:#365875}.cf-live-next.urgent{color:#a52c25;font-weight:650}
 .shell{grid-template-rows:min-content 1fr}
 .shell>.cf-live{grid-column:1;grid-row:1}
 .shell>.main{grid-column:1;grid-row:2}
@@ -31,9 +31,9 @@ body{background:#f7f8fa}.shell{max-width:1700px;grid-template-columns:minmax(330
 .cf-live-signal>span{flex:1}
 .cf-live-meter{height:8px;width:38%;min-width:60px;background:#e4ebf1;border-radius:4px;overflow:hidden}
 .cf-live-meter span{display:block;width:0;height:100%;background:#269467;transition:width .1s}
-.cf-live-diagnostics{border-top:1px solid var(--line);margin-top:9px;padding-top:8px;font-size:12px;color:var(--muted)}
-.cf-live-diagnostics summary{cursor:pointer;font-weight:600;color:var(--navy)}
-.cf-live-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 monospace;background:#f6f8fb;padding:8px;border-radius:4px}
+
+
+
 
 @media(max-width:900px){.shell{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);padding:10px;gap:10px}.panel{padding:12px}.cataloggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.shell{display:flex;flex-direction:column}.shell>.cf-live{order:0;width:100%}.shell>.left{order:1;width:100%}.shell>.main{order:2;width:100%}.fieldgrid{grid-template-columns:1fr 1fr}.headerclock strong{font-size:19px}.hinttext{max-width:75vw}}
@@ -76,8 +76,8 @@ html[data-theme=dark] .danger{background:#3a1d1d;color:#ff9d96;border-color:#6b2
 html[data-theme=dark] .notice{background:#33291a;border-color:#6b5a2c;color:#f2d9a0}
 html[data-theme=dark] .summary{background:#121c29;color:#e6edf5;border-color:#2c3b4f}
 html[data-theme=dark] .cf-live-reply,html[data-theme=dark] .pgnext{background:#14263a;color:#e6edf5;border-color:#2c4766;border-left-color:#3b82d6}
-html[data-theme=dark] .cf-live-label{color:#c6d3e2}html[data-theme=dark] .cf-live-next{color:#9ccaf7}html[data-theme=dark] .cf-live-privacy{color:#8da0b5}
-html[data-theme=dark] .cf-live-diagnostics pre{background:#0f1a27}html[data-theme=dark] .cf-live-meter{background:#2c3b4f}
+html[data-theme=dark] .cf-live-label{color:#c6d3e2}html[data-theme=dark] .cf-live-next{color:#9ccaf7}
+html[data-theme=dark] .cf-live-meter{background:#2c3b4f}
 html[data-theme=dark] .small,html[data-theme=dark] .stage-note,html[data-theme=dark] .tag,html[data-theme=dark] .lockbox,html[data-theme=dark] .pgsec{color:#9fb0c3}
 html[data-theme=dark] .flowhead,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .stage-title{color:#e6edf5}
 html[data-theme=dark] .flowbtn.emergency:not(.sel){background:#3a1d1d;color:#ff9d96}
@@ -196,23 +196,19 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
     <button class="btn" id="cfLiveDisconnect" type="button" disabled>Disconnect audio</button>
     <button class="btn" id="cfLiveInstall" type="button" hidden>Install local English pack</button>
   </div>
-  <p id="cfLiveStatus" class="small" role="status">Checking local caption support…</p>
+  <p id="cfLiveStatus" class="small" role="status">Connecting…</p>
   <div class="cf-live-replyhead"><span class="cf-live-label">Recording</span><span id="cfLiveRecordingState" role="status" class="small">Not recording</span></div>
   <div class="cf-live-controls"><audio id="cfLivePlayback" controls hidden style="width:100%;height:38px"></audio><button id="cfLiveDownload" class="btn" type="button" hidden>Download audio</button></div>
-  <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not tested</span><div class="cf-live-meter" aria-label="Audio level"><span id="cfLiveMeter"></span></div></div>
+  <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not connected</span><div class="cf-live-meter" aria-label="Audio level"><span id="cfLiveMeter"></span></div></div>
   <div class="cf-live-replyhead"><label for="cfLiveCaption" class="cf-live-label">Live captions / caller's words</label><span><button class="btn" id="cfLiveSmaller" type="button" aria-label="Smaller caption text">A−</button> <button class="btn" id="cfLiveLarger" type="button" aria-label="Larger caption text">A+</button></span></div>
-  <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Captions appear here when supported. You can also type the caller's words to get a suggestion."></textarea>
+  <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Caller captions"></textarea>
   <div class="cf-live-replyhead">
     <span class="cf-live-label">Suggested response</span>
     <span class="holdwrap"><label class="holdbox" title="Keep this suggestion until you untick"><input type="checkbox" id="cfLiveHold"> Hold</label><button class="btn" id="cfLiveCopy" type="button" disabled>Copy</button></span>
   </div>
   <div id="cfLiveReply" class="cf-live-reply" aria-live="polite">Waiting for caller's words…</div>
   <div id="cfLiveNext" class="small cf-live-next"></div>
-  <details class="cf-live-diagnostics"><summary>Caption diagnostics</summary>
-    <pre id="cfLiveDiagnostic">Checking…</pre>
-    <button class="btn" id="cfLiveReport" type="button">Copy diagnostics</button>
-  </details>
-  
+
 </section>
 <main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><label class="autotoggle"><input type="checkbox" id="autofillOn" checked> Auto-fill</label><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
 <aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><div class="toast" role="status" id="toast"></div>
@@ -295,7 +291,7 @@ async function rewriteDescription(){
   const say=(msg,cls='')=>{status.textContent=msg;status.className='small '+cls};
   if(!raw){say('Enter a description first.','error');e.focus();return}
   if(raw.length>5000){say('Limit: 5,000 characters.','error');return}
-  if(!window.CallAssistAuth?.isApproved()){say('Sign in with an approved account first.','error');return}
+  if(!window.CallAssistAuth?.isApproved()){say('Sign in to continue.','error');return}
   if(!API_URL||API_URL.includes('REPLACE_')){say('Configure the secured Apps Script endpoint in config.js.','error');return}
   const id=++rewriteVersion;b.disabled=true;b.textContent='Rewriting…';say('');
   try{
@@ -305,7 +301,7 @@ async function rewriteDescription(){
     const res=await response.json();
     if(id!==rewriteVersion)return;
     if(!res.ok){say(res.error||'Rewrite failed.','error');return}
-    if(e.value.trim()!==raw){say('Description changed; original AI result was not applied. Rewrite again.','error');return}
+    if(e.value.trim()!==raw){say('Description changed. Select Rewrite again.','error');return}
     e.value=String(res.text);data.issue=e.value;update();say('Rewritten. Review before copying.','ok');if(window.cfAnalyze)window.cfAnalyze();
   }catch(_){if(id===rewriteVersion)say('Cannot verify your session or reach the secure rewrite service. Sign in again or check configuration.','error')}
   finally{if(id===rewriteVersion){b.disabled=false;b.textContent='REWRITE'}}
@@ -400,7 +396,7 @@ function updateClock(){
       if(bytes && window.CallAssistAuth?.isApproved()){
         clipType=r.mimeType||chunks[0]?.type||'audio/webm';clipBlob=new Blob(chunks,{type:clipType});clipURL=URL.createObjectURL(clipBlob);
         const player=el('Playback');player.src=clipURL;player.hidden=false;el('Download').hidden=false;
-        recStatus('Recording ready');
+        recStatus('Recording ready — download before next call');
       }else recStatus('No recording available');
       buttons();
     };
@@ -419,33 +415,12 @@ function updateClock(){
   let blockedReason = '', installing = false, packState = 'Not checked', recognitionState = 'Not started';
   let captureState = 'Not requested', surfaceState = '—', trackState = '—', failure = '—';
   let audioCtx = null, audioSource = null, analyser = null, meterTimer = 0, sawSignal = false, speechSeen = false;
-  let signalState = 'Not tested';
+  let signalState = 'Not connected';
   const options = {langs:[lang],processLocally:true};
   const sched = (t, force) => { clearTimeout(dt); dt = setTimeout(() => suggest(t, force), 40); };
-  function report() {
-    const ua = navigator.userAgent || '';
-    const browser = ua.match(/Edg\/\d+|Chrome\/\d+|Firefox\/\d+/);
-    const policyLabel = feature => { const p = policy(feature); return p === null ? 'Not reported' : p ? 'Allowed' : 'Blocked'; };
-    return [
-      'CallAssist caption diagnostics',
-      'Browser: ' + (browser ? browser[0] : 'Other'),
-      'Context: ' + (window.self === window.top ? 'Top-level' : 'Embedded frame'),
-      'Secure context: ' + Boolean(window.isSecureContext),
-      'Display capture API: ' + Boolean(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
-      'Display capture policy: ' + policyLabel('display-capture'),
-      'Local speech API: ' + Boolean(SR && 'processLocally' in SR.prototype && typeof SR.available === 'function'),
-      'Local speech policy: ' + policyLabel('on-device-speech-recognition'),
-      'English language pack: ' + packState, 'Capture: ' + captureState,
-      'Surface: ' + surfaceState, 'Audio track: ' + trackState,
-      'Audio signal: ' + signalState, 'Recognition: ' + recognitionState,
-      'Last failure: ' + failure
-    ].join('\n');
-  }
-  function refreshReport() { el('Diagnostic').textContent = report(); }
   function signal(label, level=0) {
     signalState=label; el('Signal').textContent='Audio signal: '+label;
     el('Meter').style.width=Math.max(0,Math.min(100,level))+'%';
-    refreshReport();
   }
   function closeMeter() {
     clearInterval(meterTimer);meterTimer=0;
@@ -480,7 +455,7 @@ function updateClock(){
   function badge(label, cls = '') {
     el('Badge').textContent = label; el('Badge').className = 'cf-live-badge' + (cls ? ' ' + cls : '');
   }
-  function status(message) { el('Status').textContent = message; refreshReport(); }
+  function status(message) { el('Status').textContent = message;  }
   function buttons() {
     el('Connect').disabled=checking||installing||pending||active||sharing()||finalizing;
     el('Connect').textContent=sharing()?'Audio connected':ready?'Enable audio':'Check captions';
@@ -505,7 +480,7 @@ function updateClock(){
   // Never silently select microphone or cloud recognition.
   async function checkSupport() {
     if (checking || installing || pending || active) return;
-    checking = true; ready = false; packState = 'Not checked'; failure='—'; buttons(); badge('Checking'); status('Checking local caption support…');
+    checking = true; ready = false; packState = 'Not checked'; failure='—'; buttons(); badge('Checking'); status('Connecting…');
     blockedReason = '';
     try {
       if (!window.isSecureContext || !navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function')
@@ -519,18 +494,18 @@ function updateClock(){
       packState = await SR.available(options);
       if (packState !== 'available')
         throw new Error(packState === 'downloadable'
-          ? 'Local English pack is not installed. Install it only if your organization permits browser language downloads.'
+          ? 'English language pack is not installed.'
           : packState === 'downloading' ? 'Language pack is downloading. Check again when ready.'
           : 'Local English captions are unavailable or restricted in this page.');
       ready = true; badge('Ready');
-      status('Enable audio once. Press F1 to start a call and F2 to stop.');
+      status('Enable audio to begin.');
     } catch (err) {
       blockedReason = err.name === 'NotAllowedError' ? 'Browser policy denied the local caption check.' : (err.message || 'Local caption support could not be verified.');
       failure=blockedReason; badge('Manual mode', 'warn'); status(blockedReason + ' You can still type a phrase for a suggestion.');
     } finally {
       checking = false;
       if (/Mac/i.test(navigator.platform || '')) el('Source').value = 'tab'; // macOS can't share system audio
-      buttons(); refreshReport();
+      buttons(); 
     }
   }
   async function installPack() {
@@ -540,7 +515,7 @@ function updateClock(){
       const installed=await SR.install(options);
       if(!installed)throw new Error('Browser did not install the language pack.');
       installing=false;await checkSupport();
-    }catch(err){installing=false;failure=err.name==='NotAllowedError'?'Pack download denied or restricted.':(err.message||'Pack install failed.');badge('Manual mode','warn');status(failure+' Ask IT about approved setup.');buttons();}
+    }catch(err){installing=false;failure=err.name==='NotAllowedError'?'Pack download denied or restricted.':(err.message||'Pack install failed.');badge('Manual mode','warn');status(failure+'');buttons();}
   }
   // ===== Spoken numbers -> digits ("nine one one" -> 911, "five five five one two three four" -> 5551234) =====
   const NUM = {zero:0,oh:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -1083,7 +1058,7 @@ function updateClock(){
   function finishCall(message='Captions and recording stopped.') {
     if(!active)return;
     stopCaptionEngine();finishRecording();
-    signal(sharing()?'Connected · idle':'Not tested');
+    signal(sharing()?'Connected · idle':'Not connected');
     badge(sharing()?'Audio connected':'Stopped',sharing()?'active':'');
     status(message+(sharing()?' Audio stays connected. Press F1 for the next call.':''));
     buttons();
@@ -1093,7 +1068,7 @@ function updateClock(){
     if(warn)failure=message;
     if(discard)discardRecording();else finishRecording();
     const old=stream;stream=null;if(old)old.getTracks().forEach(t=>t.stop());
-    captureState='Stopped';trackState='—';signal('Not tested');
+    captureState='Stopped';trackState='—';signal('Not connected');
     clearText();badge(warn?'Manual mode':'Stopped',warn?'warn':'');status(message);buttons();
   }
   function startRecognizer(track, id) {
@@ -1137,7 +1112,7 @@ function updateClock(){
     };
     rec.onerror = event => {
       if (id !== run || recognizer !== rec) return;
-      if (event.error === 'no-speech') {recognitionState='No speech detected';refreshReport();return;} // onend handles restarts.
+      if (event.error === 'no-speech') {recognitionState='No speech detected';return;} // onend handles restarts.
       stop('Captioning stopped: ' + (event.error || 'recognition error') + '. Type a phrase below instead.',true);
     };
     rec.onend = () => {
@@ -1148,19 +1123,19 @@ function updateClock(){
       if (track.readyState !== 'live' || restarts.length > 8) {
         stop('Caption service ended. Restart or use manual input.',true); return;
       }
-      recognitionState='Restarting';refreshReport();badge('Resuming','active'); restart = setTimeout(() => startRecognizer(track,id),150);
+      recognitionState='Restarting';badge('Resuming','active'); restart = setTimeout(() => startRecognizer(track,id),150);
     };
     try { rec.start(track); } catch (_) {
       stop('This browser could not start local recognition from the selected audio track. No microphone fallback is used.',true);
     }
   }
   async function connectAudio(){
-    if(!window.CallAssistAuth?.isApproved()){status('Sign in with an approved account first.');return false;}
+    if(!window.CallAssistAuth?.isApproved()){status('Sign in to continue.');return false;}
     if(sharing())return true;
     if(checking||active||pending||finalizing)return false;
     if(!ready){await checkSupport();return false;}
     const id=++run, mode=el('Source').value, src=SOURCES[mode]||SOURCES.system;
-    pending=true;captureState='Waiting';surfaceState='—';trackState='—';failure='—';signal('Not tested');buttons();badge('Waiting');
+    pending=true;captureState='Waiting';surfaceState='—';trackState='—';failure='—';signal('Not connected');buttons();badge('Waiting');
     status(mode==='tab'?'Choose the call tab and enable Share tab audio.':'Choose the requested screen or window and enable audio sharing.');
     try{
       const selected=await navigator.mediaDevices.getDisplayMedia(Object.assign({
@@ -1174,7 +1149,7 @@ function updateClock(){
       if(surface&&surface!==src.surface){stop('Wrong source selected. Choose the requested source.',true);return false;}
       if(!audio||audio.readyState!=='live'){stop('No audio track shared. Restart and enable Share audio.',true);return false;}
       selected.getTracks().forEach(t=>t.addEventListener('ended',()=>{if(stream===selected)stop('Browser audio sharing ended.');},{once:true}));
-      pending=false;signal('Connected · idle');badge('Audio connected','active');status('Audio connected. No captions or recording until F1.');buttons();return true;
+      pending=false;signal('Connected · idle');badge('Audio connected','active');status('Ready · Press F1 to start.');buttons();return true;
     }catch(err){
       if(id===run)stop(err.name==='NotAllowedError'?'Sharing canceled or denied.':'Unable to connect audio.',true);
       return false;
@@ -1206,7 +1181,6 @@ function updateClock(){
     if(e.key==='F2'){e.preventDefault();finishCall();}
   },true);
   el('Install').onclick = installPack;
-  el('Report').onclick=()=>copy(report());
   el('Stop').onclick = () => finishCall();
   el('Copy').onclick = () => { if (suggested) { copy(suggested); usedCurrent = true; } };
   // Form reset clears caption text. F2 ends the recording; Disconnect releases sharing.
@@ -1218,5 +1192,5 @@ function updateClock(){
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=20261222-clean"></script>
 </body></html>

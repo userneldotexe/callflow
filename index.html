@@ -121,11 +121,11 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
 #caWorkspace[hidden], #caGate[hidden], #caGate [hidden]{display:none!important}
 #caGate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 20px;background:#f2f5f9}
 .ca-login-card{width:min(100%,440px);background:white;border:1px solid #dce3ea;border-radius:14px;padding:30px 28px;box-shadow:0 12px 50px #1736540e;color:#172437}
-.ca-brand{display:flex;gap:11px;align-items:center;font-size:21px;font-weight:750;color:#173654;margin-bottom:26px}
+.ca-brand{display:flex;gap:11px;align-items:center;justify-content:center;font-size:21px;font-weight:750;color:#173654;margin-bottom:26px}
 .ca-mark{width:40px;height:40px;border-radius:10px;background:#1765b0;color:white;display:grid;place-items:center}
 .ca-mark svg{width:25px;height:25px}
-.ca-login-card h2{font-size:22px;margin:0 0 8px;letter-spacing:-.4px;color:inherit}
-.ca-login-card .ca-sub{font-size:13px;color:#637489;line-height:1.55;margin:0 0 22px}
+.ca-login-card h2{text-align:center;font-size:24px;margin:0 0 8px;letter-spacing:-.4px;color:inherit}
+.ca-login-card .ca-sub{text-align:center;font-size:14px;color:#637489;line-height:1.55;margin:0 0 22px}
 .ca-auth-form{display:grid;gap:13px}
 .ca-auth-form label{font-weight:650;font-size:12px;color:#34475a;display:block}
 .ca-auth-form input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #d1dce6;border-radius:6px;background:#fff;color:#172437;font-size:14px}
@@ -133,11 +133,12 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
 .ca-login-card button{cursor:pointer}
 .ca-submit{width:100%;border:0;background:#1765b0;color:#fff;font-size:14px;font-weight:650;border-radius:6px;padding:12px 16px;margin-top:5px}
 .ca-submit:disabled{opacity:.5;cursor:wait}
-.ca-auth-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
-.ca-auth-link{border:0;background:transparent;padding:4px 0;color:#1765b0;font-size:13px;font-weight:600;text-align:left}
-#caAuthNotice{padding:0;margin-top:15px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#526579}
+.ca-auth-links{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-top:18px}
+.ca-auth-link{border:0;background:transparent;padding:4px 0;color:#1765b0;font-size:13px;font-weight:600;text-align:center}
+#caAuthNotice{text-align:center;padding:0;margin-top:15px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#526579}
 #caAuthNotice[data-kind="error"]{color:#a52c25}
-#caAuthNotice[data-kind="success"]{color:#216a47}
+#caAuthNotice[data-kind="success"]{color:#216a47;background:#eaf6ef;border:1px solid #c5e6d0;border-radius:8px;padding:12px;}
+#caAuthNotice:empty{display:none}
 #caPendingActions{display:grid;gap:8px}#caPendingActions button{width:100%}
 .ca-account{display:flex;align-items:center;gap:8px}
 #caIdentity{max-width:160px;font-size:12px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -170,7 +171,7 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
       <button class="ca-auth-link" id="caForgot" type="button">Forgot password?</button>
     </div>
     <div id="caPendingActions" hidden>
-      <button class="ca-submit" id="caRecheck" type="button">Check approval</button>
+      <button class="ca-submit" id="caRecheck" type="button">Check account</button>
       <button class="ca-auth-link" id="caGateLogout" type="button">Sign out</button>
     </div>
     <p id="caAuthNotice" role="status" aria-live="polite"></p>
@@ -196,8 +197,8 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
     <button class="btn" id="cfLiveInstall" type="button" hidden>Install local English pack</button>
   </div>
   <p id="cfLiveStatus" class="small" role="status">Checking local caption support…</p>
-  <div class="cf-live-replyhead"><span class="cf-live-label">Recording test</span><span id="cfLiveRecordingState" role="status" class="small">Not recording</span></div>
-  <div class="cf-live-controls"><audio id="cfLivePlayback" controls hidden style="width:100%;height:38px"></audio><button id="cfLiveDownload" class="btn" type="button" hidden>Download test audio</button></div>
+  <div class="cf-live-replyhead"><span class="cf-live-label">Recording</span><span id="cfLiveRecordingState" role="status" class="small">Not recording</span></div>
+  <div class="cf-live-controls"><audio id="cfLivePlayback" controls hidden style="width:100%;height:38px"></audio><button id="cfLiveDownload" class="btn" type="button" hidden>Download audio</button></div>
   <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not tested</span><div class="cf-live-meter" aria-label="Audio level"><span id="cfLiveMeter"></span></div></div>
   <div class="cf-live-replyhead"><label for="cfLiveCaption" class="cf-live-label">Live captions / caller's words</label><span><button class="btn" id="cfLiveSmaller" type="button" aria-label="Smaller caption text">A−</button> <button class="btn" id="cfLiveLarger" type="button" aria-label="Larger caption text">A+</button></span></div>
   <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Captions appear here when supported. You can also type the caller's words to get a suggestion."></textarea>
@@ -211,7 +212,7 @@ html[data-theme=dark] .lockbtn[aria-pressed=true]{color:#5fd39a}
     <pre id="cfLiveDiagnostic">Checking…</pre>
     <button class="btn" id="cfLiveReport" type="button">Copy diagnostics</button>
   </details>
-  <p class="small cf-live-privacy">Audio pilot: system audio only, up to 2 minutes per test. Nothing is uploaded. Use fictional test audio; disconnect sharing when finished.</p>
+  
 </section>
 <main class="panel left"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><label class="autotoggle"><input type="checkbox" id="autofillOn" checked> Auto-fill</label><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></main>
 <aside class="panel main"><div class="tabs"><button class="tab active" id="guided">Call flow</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div><div class="miniTimer"><span class="flowhead">Hold timer</span><span class="timer" id="timer">00:00</span><button class="btn" data-time="180">3 min</button><button class="btn" data-time="300">5 min</button><button class="btn" id="stop">Stop</button><p class="small" id="timerLabel">Optional reminder; never delay critical escalation.</p></div></aside></div><div class="toast" role="status" id="toast"></div>
@@ -391,26 +392,26 @@ function updateClock(){
     const preferred=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
     const r=new MediaRecorder(new MediaStream([track]),preferred?{mimeType:preferred}:{});
     recorder=r;finalizing=false;
-    r.ondataavailable=e=>{if(id!==recEpoch||!e.data.size)return;chunks.push(e.data);bytes+=e.data.size;if(bytes>12*1024*1024&&active)finishCall('Test recording size limit reached.');};
-    r.onerror=()=>{if(id!==recEpoch)return;discardRecording();stop('Recording failed. Begin a new test.',true);};
+    r.ondataavailable=e=>{if(id!==recEpoch||!e.data.size)return;chunks.push(e.data);bytes+=e.data.size;if(bytes>128*1024*1024&&active)finishCall('Recording size limit reached. Download the recording before starting another.');};
+    r.onerror=()=>{if(id!==recEpoch)return;discardRecording();stop('Recording failed. Start a new recording.',true);};
     r.onstop=()=>{
       if(id!==recEpoch)return;
       clearTimeout(recTimer);recTimer=0;recorder=null;finalizing=false;
       if(bytes && window.CallAssistAuth?.isApproved()){
         clipType=r.mimeType||chunks[0]?.type||'audio/webm';clipBlob=new Blob(chunks,{type:clipType});clipURL=URL.createObjectURL(clipBlob);
         const player=el('Playback');player.src=clipURL;player.hidden=false;el('Download').hidden=false;
-        recStatus('Test audio ready · local only');
-      }else recStatus('No test audio saved');
+        recStatus('Recording ready');
+      }else recStatus('No recording available');
       buttons();
     };
-    r.start(1000);recStatus('Recording system audio · 2-minute test');
-    recTimer=setTimeout(()=>{if(active)finishCall('Two-minute test completed.');},120000);
+    r.start(1000);recStatus('Recording system audio');
+    // No time cap; the memory cap still protects the tab during exceptionally long calls.
   }
   function finishRecording(){
     clearTimeout(recTimer);recTimer=0;
     if(recorder && recorder.state!=='inactive'){
-      finalizing=true;recStatus('Finalizing test audio…');
-      try{recorder.stop();}catch(_){discardRecording();recStatus('Unable to finalize test audio.');}
+      finalizing=true;recStatus('Finalizing recording…');
+      try{recorder.stop();}catch(_){discardRecording();recStatus('Unable to finalize recording.');}
     }
   }
   let restarts = [], dt = 0;
@@ -420,7 +421,7 @@ function updateClock(){
   let audioCtx = null, audioSource = null, analyser = null, meterTimer = 0, sawSignal = false, speechSeen = false;
   let signalState = 'Not tested';
   const options = {langs:[lang],processLocally:true};
-  const sched = (t, force) => { clearTimeout(dt); dt = setTimeout(() => suggest(t, force), 120); };
+  const sched = (t, force) => { clearTimeout(dt); dt = setTimeout(() => suggest(t, force), 40); };
   function report() {
     const ua = navigator.userAgent || '';
     const browser = ua.match(/Edg\/\d+|Chrome\/\d+|Firefox\/\d+/);
@@ -522,7 +523,7 @@ function updateClock(){
           : packState === 'downloading' ? 'Language pack is downloading. Check again when ready.'
           : 'Local English captions are unavailable or restricted in this page.');
       ready = true; badge('Ready');
-      status('Enable audio once, then press F1 to start a mock call and F2 to stop it.');
+      status('Enable audio once. Press F1 to start a call and F2 to stop.');
     } catch (err) {
       blockedReason = err.name === 'NotAllowedError' ? 'Browser policy denied the local caption check.' : (err.message || 'Local caption support could not be verified.');
       failure=blockedReason; badge('Manual mode', 'warn'); status(blockedReason + ' You can still type a phrase for a suggestion.');
@@ -710,7 +711,7 @@ function updateClock(){
   const NOT_NAME = new Set(['help','please','thanks','thank','yeah','yep','ok','um','uh','well','emergency','911','down','issue','problem','outage','error','phone','phones','system','internet','working','call','calls','ticket','number','email','address','center','county','dispatch','report','follow','up','update','status','manager','supervisor','again','nothing','everything','all','who','what','when','where','why','how','can','could','would','will','is','are','was','were','have','has','do','does','did','me','you','your','his','her','their','they','he','she','bye','goodbye']);
   const title = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
   const FIELD_LABEL = {name:'Full name', company:'Company', phone:'Callback number', email:'Email address', ticket:'TAC ticket number'};
-  let numBuf = {d:'', t:0}, sentCount = 0;
+  let numBuf = {d:'', t:0}, sentCount = 0, nameFlow={value:'',at:0}, infoHistory=[];
   function setField(k, v) {
     const f = document.getElementById('field-' + k);
     if (!f || !v) return;
@@ -783,8 +784,6 @@ function updateClock(){
     // 1) already typed out by the recognizer: john@gmail.com
     let m = t0.match(/([a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})/);
     if (m) return m[1];
-    m = t0.match(new RegExp('([a-z0-9._%+-]+@' + PROVIDERS + ')\\b'));
-    if (m) return m[1] + '.com';
     // 2) spoken: "john dot smith at gmail dot com", spelled letters, underscore, dash
     let t = ' ' + t0 + ' ';
     t = t.replace(/ (?:dot|period|point) /g, ' dot ').replace(/ underscore /g, '_').replace(/ (?:dash|hyphen) /g, '-').replace(/ at the rate(?: of)? /g, ' at ').replace(/ @ /g, ' at ');
@@ -792,7 +791,7 @@ function updateClock(){
     t = t.trim();
     const cueM = t.match(/\be-?mail(?: address)?(?: is| would be)? (.*)$/);
     const src = cueM ? cueM[1] : t;
-    const domRe = new RegExp('^((?:[a-z0-9-]+ dot )+' + TLDS + '|[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.' + TLDS + '|' + PROVIDERS + '(?: dot ' + TLDS + ')?)\\b');
+    const domRe = new RegExp('^((?:[a-z0-9-]+ dot )+' + TLDS + '|[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.' + TLDS + ')\\b');
     const parts = src.split(' at ');
     for (let i = 0; i < parts.length - 1; i++) {
       const dm = parts.slice(i + 1).join(' at ').trim().match(domRe);
@@ -806,7 +805,7 @@ function updateClock(){
       }
       const clean = x => x.replace(/ dot /g, '.').replace(/\s+/g, '');
       let dom = dm[1];
-      if (!/dot|\./.test(dom)) dom += ' dot com';
+      if (!/dot|\./.test(dom)) continue;
       const local = clean(loc.join(' '));
       if (local.length < 2) continue;
       return local + '@' + clean(dom);
@@ -817,17 +816,68 @@ function updateClock(){
     const m = t.match(/\btac[- ]?(\d{3,})\b/) || t.match(/\bticket (?:number )?(?:is |number is )?(\d{4,})\b/);
     return m ? 'TAC-' + m[1] : '';
   }
+  function normalizedInfo(sent){
+    return sent.toLowerCase().replace(/[’‘]/g,"'").replace(/[,!?]/g,' ').replace(/\s+/g,' ').trim().replace(/\.$/,'');
+  }
+  function nameWords(t){
+    const parts=t.split(/\s+/).filter(Boolean);
+    if(parts.length>3||!parts.length||parts.some(w=>!/^[a-z][a-z'-]+$/.test(w)||STOP.has(w)||NOT_NAME.has(w)||CSTOP.has(w)))return '';
+    if(EMG.test(t)||IMPACT.test(t)||CATS.some(c=>c[1].test(t)))return '';
+    return title(parts.join(' '));
+  }
+  function spelledName(t){
+    const letters=t.replace(/\b(?:spelled|spell|that's|that is)\b/g,'').trim().split(/[\s-]+/);
+    return letters.length>=2&&letters.length<=25&&letters.every(w=>/^[a-z]$/.test(w))?title(letters.join('')):'';
+  }
   function autofillFrom(sent) {
     sentCount++;
-    const digitsOnly = /^[\d\s().,-]+[.?!]?$/.test(sent.trim());
-    if (!digitsOnly) numBuf = {d:'', t:0};
-    const t = sent.toLowerCase().replace(/[’‘]/g, "'").replace(/[,!?]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\.$/, '');
-    const early = sentCount <= 3 && !data.name;
-    setField('name', findName(t, early));
-    setField('company', findCompany(t));
-    setField('phone', findPhone(sent));
-    setField('email', findEmail(t));
-    setField('ticket', findTicket(t));
+    const t=normalizedInfo(sent),now=Date.now();
+    if(!t)return;
+    const digitsOnly=/^[\d\s().,-]+[.?!]?$/.test(sent.trim());
+    if(!digitsOnly && !/\b(?:phone|callback|number|reach)\b/.test(t))numBuf={d:'',t:0};
+    infoHistory=infoHistory.filter(x=>now-x.at<30000).slice(-5);
+    const context=infoHistory.map(x=>x.t).concat(t).join(' ');
+    const firstLast=t.match(/\bfirst name(?: is)? (.+?)\s+(?:and )?(?:my )?last name(?: is)? (.+)$/);
+    const last=t.match(/\b(?:my )?(?:last name|surname)(?: is|'s)? (.+)$/);
+    const explicit=/\b(?:my (?:full |first )?name|this is|i am|i'm|speaking with|call me)\b/.test(t);
+    let n='';
+    if(firstLast){
+      const first=nameWords(firstLast[1]),lastName=nameWords(firstLast[2])||spelledName(firstLast[2]);
+      if(first&&lastName)n=first+' '+lastName;
+    }else if(last){
+      const suffix=nameWords(last[1])||spelledName(last[1]);
+      const first=(nameFlow.value||data.name||'').split(' ')[0];
+      if(first&&suffix)n=first+' '+suffix;
+    }else if(explicit){
+      const spelled=t.match(/\b(?:my (?:full |first )?name(?: is|'s)?|this is|i am|i'm)\s+((?:[a-z][\s-]){1,}[a-z])$/);
+      n=spelled?spelledName(spelled[1]):findName(t,false);
+    }else if(nameFlow.value&&nameFlow.value.split(' ').length===1&&now-nameFlow.at<25000){
+      const continuation=spelledName(t)||nameWords(t);
+      if(continuation&&continuation.toLowerCase()!==nameFlow.value.toLowerCase()&&!/\b(?:inc|llc|corp|company|department|city|logistics|county|agency|police|fire|services)\b/i.test(continuation)){
+        n=nameFlow.value+' '+continuation;
+      }
+    }else if(sentCount<=3&&!data.name){n=spelledName(t)||findName(t,true);}
+    if(n){setField('name',n);nameFlow={value:n,at:now};}
+    // A new unambiguous company cue ends a split-name collecting turn.
+    const company=findCompany(t);
+    if(company){setField('company',company);nameFlow={value:'',at:0};}
+    const phone=findPhone(sent);setField('phone',phone);
+    // Only accept a complete email with an explicitly heard suffix. Join adjacent final fragments.
+    const em=findEmail(t)||((/\bat\b|@|\bdot\b|\be-?mail\b/.test(context))?findEmail(context):'');
+    if(em)setField('email',em);
+    setField('ticket',findTicket(t));
+    if(em)infoHistory=[];else infoHistory.push({t,at:now});
+  }
+  function autofillInterim(live){
+    const t=normalizedInfo(live);
+    if(!t)return;
+    // Interim hypotheses change frequently. Only preview complete, strongly cued values.
+    // Name and split contact fragments are committed from finalized speech, never guessed.
+    const directEmail=t.match(/\b[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\b/);
+    if(directEmail)setField('email',directEmail[0]);
+    const ticket=findTicket(t);if(ticket&&/\btac[- ]?\d{4,}\b/.test(t))setField('ticket',ticket);
+    const ph=t.match(/\b(?:callback|phone|contact)(?: number)?(?: is)?\s+(\+?\d(?:[\s().-]{0,2}\d){9,14})(?:\s|$)/);
+    if(ph){const d=ph[1].replace(/\D/g,'');setField('phone',fmtPhone(d,ph[1].startsWith('+')));}
   }
   // ===== Problem analysis + call progress (runs locally; nothing is sent anywhere) =====
   const CATS = [
@@ -937,7 +987,7 @@ function updateClock(){
 
   // ----- Problem analysis -----
   let anTimer = 0;
-  function analysisSoon() { clearTimeout(anTimer); anTimer = setTimeout(analyzeLocal, 250); }
+  function analysisSoon() { clearTimeout(anTimer); anTimer = setTimeout(analyzeLocal, 80); }
   window.cfAnalyze = analysisSoon;
   window.cfDraft = '';
   function analyzeLocal() {
@@ -1022,7 +1072,7 @@ function updateClock(){
     el('Copy').disabled = !suggested;
   }
   function clearText() {
-    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest(''); sentCount = 0; numBuf={d:'',t:0}; el('Hold').checked=false; analysisSoon();
+    clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest(''); sentCount = 0; numBuf={d:'',t:0}; nameFlow={value:'',at:0};infoHistory=[]; el('Hold').checked=false; analysisSoon();
   }
   function stopCaptionEngine() {
     ++run;clearTimeout(restart);restart=0;clearTimeout(dt);active=false;attempts=0;restarts=[];
@@ -1035,7 +1085,7 @@ function updateClock(){
     stopCaptionEngine();finishRecording();
     signal(sharing()?'Connected · idle':'Not tested');
     badge(sharing()?'Audio connected':'Stopped',sharing()?'active':'');
-    status(message+(sharing()?' Audio stays connected. Press F1 for the next test.':''));
+    status(message+(sharing()?' Audio stays connected. Press F1 for the next call.':''));
     buttons();
   }
   function stop(message='Audio disconnected. Type a short phrase for a suggestion.',warn=false,discard=false){
@@ -1065,14 +1115,14 @@ function updateClock(){
     rec.onresult = event => {
       if (id !== run || recognizer !== rec) return;
       if(!speechSeen){speechSeen=true;recognitionState='Receiving text';status('Captions active.');}
-      let interim = '', fresh = '';
+      let interim = '', fresh = [];
       for (let i = 0; i < event.results.length; i++) {
         const result = event.results[i];
         const text = result[0] && result[0].transcript ? result[0].transcript.replace(/<\/?s>/gi, ' ').replace(/\s+/g, ' ').trim() : '';
         if (result.isFinal) {
           if (i >= processed) {
             processed = i + 1;
-            if (text) { fresh = sentence(text); finalText = (finalText ? finalText + '\n' : '') + fresh; }
+            if (text) { const line=sentence(text);fresh.push(line); finalText = (finalText ? finalText + '\n' : '') + line; }
           }
         } else interim += ' ' + text;
       }
@@ -1081,8 +1131,8 @@ function updateClock(){
       const live = interim.trim() ? numberize(interim.trim()) : '';
       cap.value = finalText + (live ? (finalText ? '\n' : '') + live : '');
       cap.scrollTop = cap.scrollHeight;
-      if (fresh) { lastUtterance = fresh; clearTimeout(dt); suggest(fresh); autofillFrom(fresh); }
-      else if (live && !curRes) sched(live);
+      if(fresh.length){for(const line of fresh)autofillFrom(line);lastUtterance=fresh[fresh.length-1];clearTimeout(dt);suggest(fresh.join(' '));}
+      if(live){autofillInterim(live);sched(live);}
       analysisSoon();
     };
     rec.onerror = event => {
@@ -1098,7 +1148,7 @@ function updateClock(){
       if (track.readyState !== 'live' || restarts.length > 8) {
         stop('Caption service ended. Restart or use manual input.',true); return;
       }
-      recognitionState='Restarting';refreshReport();badge('Resuming','active'); restart = setTimeout(() => startRecognizer(track,id),400);
+      recognitionState='Restarting';refreshReport();badge('Resuming','active'); restart = setTimeout(() => startRecognizer(track,id),150);
     };
     try { rec.start(track); } catch (_) {
       stop('This browser could not start local recognition from the selected audio track. No microphone fallback is used.',true);
@@ -1139,7 +1189,7 @@ function updateClock(){
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=new AC();audioCtx.resume().catch(()=>{});}
       active=true;beginRecording(audio);buttons();startMeter(audio,id);
-      recognitionState='Starting';badge('Recording','active');status('Starting local captions and test recording…');startRecognizer(audio,id);
+      recognitionState='Starting';badge('Recording','active');status('Starting captions and recording…');startRecognizer(audio,id);
     }catch(_){stop('Unable to start the test recorder. Check browser audio support.',true,true);}
   }
   cap.addEventListener('input', () => { analysisSoon(); if (!active && !pending) sched(cap.value.trim().split('\n').pop(), true); });
@@ -1148,7 +1198,7 @@ function updateClock(){
   el('Disconnect').onclick=()=>stop();
   el('Download').onclick=()=>{
     if(!clipURL||!clipBlob||!window.CallAssistAuth?.isApproved())return;
-    const a=document.createElement('a');a.href=clipURL;a.download='CallAssist-test-'+new Date().toISOString().replace(/[:.]/g,'-')+(clipType.includes('mp4')?'.m4a':'.webm');a.click();
+    const a=document.createElement('a');a.href=clipURL;a.download='CallAssist-call-'+new Date().toISOString().replace(/[:.]/g,'-')+(clipType.includes('mp4')?'.m4a':'.webm');a.click();
   };
   window.addEventListener('keydown',e=>{
     if(!window.CallAssistAuth?.isApproved()||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;

@@ -5,7 +5,7 @@
   const search = $('caDirSearch'), department = $('caDirDepartment'), region = $('caDirRegion');
   const rows = $('caDirRows'), status = $('caDirStatus'), refresh = $('caDirRefresh');
   const quickSearch=$('caQuickSearch'),quickResults=$('caQuickResults'),quickStatus=$('caQuickStatus'),quickRefresh=$('caQuickRefresh');
-  const quickForm=$('caQuickLookup'),quickPanel=$('caToolLookup'),quickTools=$('caTools');
+  const quickForm=$('caQuickLookup'),quickPanel=$('caToolLookup'),quickBox=$('caNavLookupBox');
   const keys = ['full_name','job_title','department','region','group_name','function_name',
     'location','extension','direct_dial','mobile_phone','toll_free','email'];
   const labels = {full_name:'Name',job_title:'Position',department:'Department',region:'Region',
@@ -101,8 +101,7 @@
     message(filtered.length+' of '+contacts.length+' contacts');
   }
   function quickVisible(){
-    return !!quickSearch && !!quickResults && authorized() && !live.hidden &&
-      !quickPanel?.hidden && !quickTools?.hidden;
+    return !!quickSearch && !!quickResults && authorized() && !quickPanel?.hidden;
   }
   function quickMessage(text,error=false){
     if(!quickStatus)return;
@@ -144,8 +143,19 @@
     if(force || (!fresh() && (quickSearch.value.trim() || !loaded)))loadDirectory(force);
     else renderQuick();
   }
-  // Called by the reference tabs, but never navigates away from the workspace.
-  window.caRenderQuickLookup=()=>requestQuick();
+  function openQuick(){
+    if(!authorized())return;
+    quickPanel.hidden=false;
+    quickForm.querySelector('button').setAttribute('aria-expanded','true');
+    requestQuick();
+  }
+  function closeQuick(restore=false){
+    quickPanel.hidden=true;
+    quickForm.querySelector('button').setAttribute('aria-expanded','false');
+    quickResults.replaceChildren();
+    quickMessage('');
+    if(restore&&authorized())quickSearch.focus();
+  }
   function clearCache(resetFilters=false) {
     clearTimeout(expirationTimer);expirationTimer=null;
     contacts=[];loaded=false;fetchedAt=0;rows.replaceChildren();quickResults?.replaceChildren();
@@ -172,6 +182,7 @@
     cancel();clearCache(true);lastError='';
     search.value='';department.value='';region.value='';if(quickSearch)quickSearch.value='';quickMessage('');
     message('');
+    closeQuick();
     showLive();
   }
   function updateNavStatus() {
@@ -264,11 +275,16 @@
     loadDirectory();
   });
   refresh.addEventListener('click',()=>loadDirectory(true));
-  quickForm?.addEventListener('submit',event=>{event.preventDefault();requestQuick();});
-  quickSearch?.addEventListener('input',()=>requestQuick());
-  quickRefresh?.addEventListener('click',()=>requestQuick(true));
-  // When a directory tab closes, show the current quick-search matches again.
-  $('caNavLive').addEventListener('click',()=>{if(quickVisible()&&quickSearch.value.trim())requestQuick();});
+  quickForm.addEventListener('submit',event=>{event.preventDefault();openQuick();});
+  quickSearch.addEventListener('input',()=>{if(quickSearch.value.trim())openQuick();else closeQuick();});
+  quickSearch.addEventListener('focus',()=>{if(quickSearch.value.trim())openQuick();});
+  quickRefresh.addEventListener('click',()=>requestQuick(true));
+  $('caQuickClose').addEventListener('click',()=>{quickSearch.value='';closeQuick(true);});
+  document.addEventListener('pointerdown',event=>{if(quickVisible()&&!quickBox.contains(event.target))closeQuick();});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&quickVisible()){event.preventDefault();event.stopImmediatePropagation();quickSearch.value='';closeQuick(true);}
+  },true);
+  for(const id of ['caNavLive','caNavDirectory','caNavKnowledge'])$(id).addEventListener('click',()=>closeQuick());
 
   search.addEventListener('input',render);
   department.addEventListener('change',render);

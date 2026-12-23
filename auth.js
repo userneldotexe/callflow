@@ -6,6 +6,38 @@
   const email = $('caAuthEmail'), password = $('caAuthPassword'), confirm = $('caAuthConfirm'), name = $('caAuthName');
   const submit = $('caAuthSubmit'), notice = $('caAuthNotice');
   let mode='boot', client=null, approved=false, approvedUserId=null, checkSeq=0, eventSeq=0, busy=false, currentSession=null;
+  const HOUR=60*60*1000;
+  const IDLE_TIMEOUT_MS=9*HOUR;
+  const MAX_SESSION_MS=0; // 0 = no fixed limit; activity renews the idle timer.
+  let sessionStartedAt=0,lastActivityAt=0;
+  function expiryReason(now=Date.now()){
+    if(!approved)return '';
+    if(now<sessionStartedAt || now<lastActivityAt)return 'Session expired. Sign in again.';
+    if(MAX_SESSION_MS>0&&now-sessionStartedAt>=MAX_SESSION_MS)return 'Your session has ended. Sign in again.';
+    if(now-lastActivityAt>=IDLE_TIMEOUT_MS)return 'Signed out due to inactivity. Please sign in again.';
+    return '';
+  }
+  function expireIfNeeded(){
+    const reason=expiryReason();
+    if(!reason)return false;
+    void logout(reason);
+    return true;
+  }
+  function noteActivity(event){
+    if(!event.isTrusted||!approved||document.hidden)return;
+    if(expireIfNeeded())return;
+    lastActivityAt=Date.now();
+  }
+  function clearLegacyAuth(){
+    // Discard previously persisted tokens when upgrading to memory-only auth.
+    for(const storageName of ['sessionStorage','localStorage']){
+      try{
+        const store=window[storageName];
+        store.removeItem('callassist-auth-v1');
+        store.removeItem('callassist-auth-v1-code-verifier');
+      }catch(_){}
+    }
+  }
   let recovery = new URL(window.location.href).searchParams.get('recovery') === '1' ||
     new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
   const redirect = new URL(window.location.href); redirect.hash=''; redirect.search='';
@@ -18,7 +50,7 @@
   function scrubInputs() {password.value='';confirm.value='';}
   function hideWorkspace(clear=true) {
     const wasApproved=approved;
-    approved=false;approvedUserId=null;workspace.hidden=true;gate.hidden=false;
+    approved=false;approvedUserId=null;sessionStartedAt=0;lastActivityAt=0;workspace.hidden=true;gate.hidden=false;
     if(wasApproved || clear) {
       try { if(typeof window.cfStopForAccount==='function')window.cfStopForAccount(); } catch (_) {}
       try { $('reset').click(); } catch (_) {}
@@ -70,6 +102,7 @@
     }
   }
   async function checkSession(session) {
+    if(expireIfNeeded())return;
     const id=++checkSeq; currentSession=session;
     if(!session || !session.access_token) {
       hideWorkspace(); recovery=false; clearRecoveryURL(); layout('login'); return;
@@ -92,18 +125,21 @@
       if(profile.status!=='approved' || !['agent','admin'].includes(profile.role)) {
         hideWorkspace();layout(profile.status==='disabled'?'disabled':'pending');return;
       }
+      if(expireIfNeeded())return;
       if(approvedUserId && approvedUserId!==u.user.id)hideWorkspace();
+      // Token refresh, focus changes, and profile checks never renew the idle timer.
+      if(!approved){sessionStartedAt=Date.now();lastActivityAt=sessionStartedAt;}
       approved=true;approvedUserId=u.user.id;mode='workspace';gate.hidden=true;workspace.hidden=false;
       $('caIdentity').textContent=(profile.display_name||'Agent')+' · '+(profile.role==='admin'?'Admin':'Agent');
       $('caIdentity').title=profile.display_name||'Agent';
       if(typeof window.cfSetAgent==='function')window.cfSetAgent(profile.display_name||'Agent');
-      scrubInputs();
+      clearRecoveryURL();scrubInputs();
     }catch(_) {
       if(id!==checkSeq)return; hideWorkspace();layout('checkerror','Unable to verify your account. Please try again.','error');
     }
   }
   async function refresh() {
-    if(!client || busy || recovery)return;
+    if(!client || busy || recovery || expireIfNeeded())return;
     const seq=checkSeq;
     try {
       const {data,error}=await client.auth.getSession();
@@ -112,25 +148,29 @@
       await checkSession(data.session);
     }catch(_){if(seq===checkSeq&&!busy){hideWorkspace();layout('checkerror','Could not verify account session.','error');}}
   }
-  async function logout() {
+  async function logout(reason='Signed out.') {
+    if(typeof reason!=='string')reason='Signed out.';
     if(!client || busy)return;
     setBusy(true); ++checkSeq; ++eventSeq; hideWorkspace();currentSession=null;recovery=false;
+    layout('login',reason,'success');
+    let deadline;
     try {
-      const {error}=await client.auth.signOut({scope:'local'});
+      const {error}=await Promise.race([client.auth.signOut({scope:'local'}),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(new Error('Sign-out timeout')),8000);})]);
       if(error)throw error;
-      scrubInputs();email.value='';name.value='';clearRecoveryURL();layout('login','Signed out.','success');
+      scrubInputs();email.value='';name.value='';clearRecoveryURL();layout('login',reason,'success');
     }catch(_) {
-      // Fail closed regardless of remote signout failure. Remove our tab-scoped storage and reload.
-      try{sessionStorage.removeItem('callassist-auth-v1');sessionStorage.removeItem('callassist-auth-v1-code-verifier');}catch(_){}
+      // Fail closed if the remote sign-out request was interrupted.
+      // Reloading destroys this page's in-memory auth client as well.
+      clearLegacyAuth();
       window.location.replace(redirect.href);
-    }finally{setBusy(false);}
+    }finally{clearTimeout(deadline);setBusy(false);}
   }
   window.CallAssistAuth=Object.freeze({
-    isApproved:()=>approved,
+    isApproved:()=>approved&&!expireIfNeeded(),
     async getAccessToken(){
-      if(!approved || !client)throw new Error('Sign in to continue.');
+      if(!approved || !client || expireIfNeeded())throw new Error('Sign in to continue.');
       const {data,error}=await client.auth.getSession();
-      if(error || !data.session?.access_token || data.session.user?.id!==approvedUserId || !approved)throw new Error('Session unavailable. Sign in again.');
+      if(error || !data.session?.access_token || data.session.user?.id!==approvedUserId || !approved || expireIfNeeded())throw new Error('Session unavailable. Sign in again.');
       return data.session.access_token;
     }
   });
@@ -168,7 +208,7 @@
         // Keep the workspace locked until the user signs in with the new password.
         ++checkSeq; ++eventSeq; hideWorkspace();currentSession=null;
         const {error:signoutError}=await client.auth.signOut({scope:'local'});
-        if(signoutError){try{sessionStorage.removeItem('callassist-auth-v1');}catch(_){}window.location.replace(redirect.href);return;}
+        if(signoutError){clearLegacyAuth();window.location.replace(redirect.href);return;}
         layout('login','Password updated. Sign in using your new password.','success');
       }
     }catch(err){message(err.message||'The account request failed.','error');}
@@ -179,9 +219,11 @@
     layout('config','The Supabase browser library did not load. Ask IT about an approved same-origin copy or CDN access.','error');return;
   }
   try{
-    // Tab-scoped session; survives refresh within this tab, not browser closure.
+    // Memory-only: an actual browser restart or page reload cannot restore
+    // the old tokens, even when the browser restores its tabs.
+    clearLegacyAuth();
     client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{
-      auth:{persistSession:true,storage:window.sessionStorage,storageKey:'callassist-auth-v1',autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}
+      auth:{persistSession:false,storageKey:'callassist-auth-v2',autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}
     });
     client.auth.onAuthStateChange((event,session)=>{
       const eventId=++eventSeq;
@@ -194,7 +236,24 @@
     });
     // A separate check gives a legible failure if initialization does not produce a session event.
     setTimeout(()=>{if(mode==='boot'&&!busy)refresh();},1500);
-    setInterval(()=>{if(approved&&!busy)refresh();},60000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&approved&&!busy)refresh();});
+    // Use wall-clock timestamps so sleep and suspended browser timers are
+    // accounted for when the page resumes. Genuine in-app interaction only.
+    for(const type of ['pointerdown','pointermove','keydown','input','wheel','touchstart']){
+      document.addEventListener(type,noteActivity,{capture:true,passive:true});
+    }
+    setInterval(()=>{if(approved)expireIfNeeded();},15000);
+    setInterval(()=>{if(approved&&!busy&&!expireIfNeeded())refresh();},60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&approved&&!busy&&!expireIfNeeded())refresh();});
+    window.addEventListener('focus',()=>{if(approved)expireIfNeeded();});
+    window.addEventListener('pagehide',()=>{
+      // Browser shutdown / tab closure / reload. A network sign-out request
+      // is best effort; local credentials are never persisted.
+      if(client&&(approved||currentSession)&&!busy)void logout('Session ended. Sign in again.');
+    });
+    window.addEventListener('pageshow',event=>{
+      // A restored back-forward cache may retain old JS memory.
+      if(event.persisted){clearLegacyAuth();window.location.replace(redirect.href);}
+      else if(approved)expireIfNeeded();
+    });
   }catch(_){layout('config','Unable to initialize the account service. Check project configuration and browser permissions.','error');}
 })();

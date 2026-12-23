@@ -513,7 +513,7 @@ html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
     </form>
     <div class="ca-lookup-bar"><span id="caQuickStatus" aria-live="polite" role="status"></span><button type="button" id="caQuickRefresh" class="ca-text-link">Refresh</button></div>
     <div id="caQuickResults" class="ca-quick-results" aria-label="Matching contacts"></div>
-    <button type="button" id="caOpenDirectory" class="ca-text-link">Open full directory <span aria-hidden="true">›</span></button>
+
   </section>
   <section class="panel ca-spiels" id="caToolSpiels" hidden>
     <div id="content"></div>
@@ -1546,8 +1546,8 @@ function updateClock(){
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js?v=20261222-clean"></script>
-<script src="directory.js?v=20261222-refined"></script>
+<script src="auth.js?v=20261223-session"></script>
+<script src="directory.js?v=20261223-inline"></script>
 <script>
 (() => {
   'use strict';
@@ -1606,12 +1606,6 @@ function updateClock(){
   get('caTabLookup').onclick=()=>window.caSelectReference('lookup',true);
   get('caTabNotes').onclick=()=>window.caSelectReference('notes',true);
   get('caHideReferences').onclick=()=>setCollapse('caTools','caToggleTools','hide-tools',true);
-  get('caOpenDirectory').onclick=()=>{
-    if(!window.CallAssistAuth?.isApproved())return;
-    get('caDirDepartment').value='';get('caDirRegion').value='';
-    get('caDirSearch').value=get('caQuickSearch').value.trim();
-    get('caNavDirectory').click();get('caDirSearch').focus();
-  };
   window.caSelectReference('lookup');
   get('caCopyNote').onclick=()=>{if(window.CallAssistAuth?.isApproved()&&note.value.trim())copy(note.value);};
   new MutationObserver(syncIdentity).observe(get('caIdentity'),{childList:true,subtree:true,characterData:true});

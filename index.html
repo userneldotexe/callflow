@@ -510,6 +510,46 @@ html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
  #caCallWorkspace .ca-audio .cf-live-controls .btn{font-size:11px}
 }
 
+
+/* Compact header lookup and live audio state. */
+#caWorkspace .ca-nav-links{order:0;flex-wrap:wrap;min-width:0}
+#caWorkspace .ca-nav-lookup{order:1;position:relative;flex:0 1 340px;min-width:180px;margin-left:auto;color:var(--desk-ink)}
+#caWorkspace .ca-nav-lookup .ca-lookup-form{position:relative;display:block;margin:0}
+#caQuickSearch{width:100%;min-width:0;height:33px;padding:7px 36px 7px 11px;background:var(--desk-surface);border:1px solid var(--line);border-radius:6px;color:var(--desk-ink);font-size:12px;outline-offset:2px}
+#caQuickSearch:focus{outline:2px solid var(--desk-accent);outline-offset:0}
+#caWorkspace .ca-search-icon{position:absolute;right:3px;top:3px;display:grid;place-items:center;width:28px;height:27px;color:var(--muted);border:0;border-radius:4px;background:transparent;padding:0;cursor:pointer}
+#caWorkspace .ca-search-icon:hover{color:var(--desk-accent);background:var(--desk-soft)}
+#caToolLookup{position:absolute;top:calc(100% + 8px);right:0;z-index:80;width:min(440px,calc(100vw - 24px));max-height:70dvh;overflow:auto;padding:10px;background:var(--desk-surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 7px 26px #142c4529}
+#caToolLookup[hidden]{display:none!important}
+#caToolLookup .ca-lookup-bar{min-height:26px;margin-bottom:6px}
+#caToolLookup .ca-lookup-actions{display:flex;align-items:center;gap:10px;flex:none}
+#caQuickClose{font-size:17px;padding:0!important;width:26px;height:26px;line-height:1}
+#caToolLookup .ca-quick-results{max-height:min(54vh,500px)}
+#caToolLookup .ca-quick-line .btn,#caToolLookup .ca-quick-card>.btn{white-space:normal}
+#caCallWorkspace>.ca-tools .ca-reference-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#caCallWorkspace .ca-audio-state{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--desk-soft);color:var(--muted);font-size:11px;font-weight:600;line-height:1;padding:5px 8px;border-radius:15px;white-space:nowrap}
+#caCallWorkspace .ca-audio-state[data-state=active]{background:#edf8f1;border-color:#d0e9d9;color:#23764c}
+#caCallWorkspace .ca-audio-state[data-state=warn]{background:#fff4e5;border-color:#edd7ae;color:#8b5a14}
+html[data-theme=dark] #caCallWorkspace .ca-audio-state[data-state=active]{background:#173629;border-color:#285641;color:#8cdeb0}
+html[data-theme=dark] #caCallWorkspace .ca-audio-state[data-state=warn]{background:#3c2d19;border-color:#664c27;color:#f1c77c}
+#caCallWorkspace .ca-audio .cf-live-signal{gap:5px;margin-top:5px}
+#caCallWorkspace .ca-audio .cf-live-meter{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:stretch;gap:3px;height:9px;width:100%;background:transparent;border-radius:0;overflow:visible}
+#cfLiveMeter i{display:block;border-radius:2px;background:var(--line);transition:background .12s ease}
+#cfLiveMeter i.lit{background:#33a379}
+#cfLiveMeter i.lit:nth-child(n+19){background:#d6a743}
+#cfLiveMeter i.lit:nth-child(n+23){background:#d76b60}
+html[data-theme=dark] #cfLiveMeter i{background:#34475b}
+html[data-theme=dark] #cfLiveMeter i.lit{background:#45bc8b}
+html[data-theme=dark] #cfLiveMeter i.lit:nth-child(n+19){background:#e1b75b}
+html[data-theme=dark] #cfLiveMeter i.lit:nth-child(n+23){background:#ee867a}
+.ca-dir-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:620px){
+  #caWorkspace .ca-nav-lookup{flex:1 0 100%;margin-left:0;min-width:0}
+  #caToolLookup{width:100%}
+  #caWorkspace .ca-nav-links .btn{padding:6px 8px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#cfLiveMeter i{transition:none}}
+
 </style>
 </head><body>
 <section id="caGate" aria-label="CallAssist account">
@@ -541,23 +581,24 @@ html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
   <div class="ca-nav-links">
     <button id="caNavLive" type="button" class="btn" aria-pressed="true">Workspace</button>
     <button id="caNavDirectory" type="button" class="btn" aria-pressed="false">Directory Assistance</button>
+    <button id="caNavKnowledge" type="button" class="btn" aria-pressed="false" aria-expanded="false" aria-controls="caTools">Knowledge base</button>
   </div>
-  <div class="ca-nav-status" role="status">
-    <span class="ca-status-dot" id="caStatusDot"></span><span id="caSessionStatus">Checking audio</span>
-    <button id="caStopFromNav" type="button" class="btn ca-stop" hidden>Stop · F2</button>
-  </div>
-  <div class="ca-panel-switches ca-reference-nav" aria-label="Reference tools">
-    <button id="caNavKnowledge" type="button" class="btn" aria-expanded="false" aria-controls="caTools">Knowledge base</button>
-    <button id="caNavLookup" type="button" class="btn" aria-expanded="false" aria-controls="caTools">Quick lookup</button>
-    <button id="caNavSpiels" type="button" class="btn" aria-expanded="false" aria-controls="caTools">Spiels</button>
-    <button id="caNavNotes" type="button" class="btn" aria-expanded="false" aria-controls="caTools">Notes</button>
+  <div class="ca-nav-lookup" id="caNavLookupBox">
+    <form id="caQuickLookup" class="ca-lookup-form" role="search">
+      <input id="caQuickSearch" type="search" aria-label="Quick directory lookup" aria-controls="caToolLookup" placeholder="Search name, phone or extension…" autocomplete="off" spellcheck="false">
+      <button type="submit" class="ca-search-icon" aria-label="Search directory" title="Search directory" aria-expanded="false" aria-controls="caToolLookup"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+    </form>
+    <section class="ca-lookup-popover" id="caToolLookup" aria-label="Quick directory results" hidden>
+      <div class="ca-lookup-bar"><span id="caQuickStatus" aria-live="polite" role="status"></span><div class="ca-lookup-actions"><button type="button" id="caQuickRefresh" class="ca-text-link">Refresh</button><button type="button" id="caQuickClose" class="btn" aria-label="Close search results" title="Close search results">×</button></div></div>
+      <div id="caQuickResults" class="ca-quick-results" aria-label="Matching contacts"></div>
+    </section>
   </div>
   <span id="caDirectoryStatus" class="ca-offscreen" role="status" aria-live="polite"></span>
 </nav>
 <div class="shell ca-desk" id="caCallWorkspace">
   <aside class="ca-operator" id="caOperator" aria-label="Live assistance">
     <section class="panel ca-audio">
-      <div class="cf-live-header"><h3 id="cfLiveHeading">Call controls</h3><span id="cfLiveBadge" class="cf-live-badge">Checking</span><span class="ca-control-duration" aria-label="Call duration"><span>Duration</span> <strong id="caCallDuration">00:00</strong></span></div>
+      <div class="cf-live-header"><h3 id="cfLiveHeading">Call controls</h3><span id="cfLiveBadge" class="cf-live-badge">Checking</span><span class="ca-audio-state" id="caAudioState" role="status" aria-live="polite"><span class="ca-status-dot" id="caStatusDot" aria-hidden="true"></span><span id="caSessionStatus">Checking audio</span></span><span class="ca-control-duration" aria-label="Call duration"><span>Duration</span> <strong id="caCallDuration">00:00</strong></span></div>
         <div class="cf-live-controls">
     <select id="cfLiveSource" aria-label="Caller audio source">
       <option value="system">System audio (entire screen)</option>
@@ -573,7 +614,7 @@ html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
   <p id="cfLiveStatus" class="small" role="status">Connecting…</p>
   <div class="cf-live-replyhead"><span class="cf-live-label">Recording</span><span id="cfLiveRecordingState" role="status" class="small">Not recording</span></div>
   <div class="cf-live-controls"><audio id="cfLivePlayback" controls hidden style="width:100%;height:38px"></audio><button id="cfLiveDownload" class="btn" type="button" hidden>Download audio</button></div>
-  <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not connected</span><div class="cf-live-meter" aria-label="Audio level"><span id="cfLiveMeter"></span></div></div>
+  <div class="cf-live-signal"><span id="cfLiveSignal">Audio signal: Not connected</span><div class="cf-live-meter" id="cfLiveMeter" role="meter" aria-label="Audio level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div></div>
 
     </section>
     <section class="panel cf-live ca-captions" aria-label="Live captions"><div class="ca-live-transcript"><div class="cf-live-replyhead"><label for="cfLiveCaption" class="cf-live-label">Live captions</label><span><button class="btn" id="cfLiveSmaller" type="button" aria-label="Smaller caption text">A−</button> <button class="btn" id="cfLiveLarger" type="button" aria-label="Larger caption text">A+</button></span></div>
@@ -598,25 +639,15 @@ html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
   </main>
   <aside class="ca-tools" id="caTools" aria-label="Reference tools" hidden>
   <div class="ca-reference-head">
-    <h2 id="caReferenceHeading">Quick lookup</h2>
+    <h2 id="caReferenceHeading">Knowledge base</h2>
     <button class="btn ca-ref-hide" type="button" id="caHideReferences" aria-label="Collapse references" title="Collapse references">Hide</button>
   </div>
   <div class="ca-reference-tabs" role="group" aria-label="Reference view">
-    <button id="caTabLookup" type="button" aria-pressed="true" aria-controls="caToolLookup">Lookup</button>
     <button id="guided" type="button" aria-pressed="false" aria-controls="caToolSpiels">Guidance</button>
     <button id="library" type="button" aria-pressed="false" aria-controls="caToolSpiels">Spiels</button>
     <button id="caTabNotes" type="button" aria-pressed="false" aria-controls="caToolNotes">Notes</button>
-    <button id="caTabKnowledge" type="button" aria-pressed="false" aria-controls="caToolKnowledge">Knowledge</button>
+    <button id="caTabKnowledge" type="button" aria-pressed="true" aria-controls="caToolKnowledge">Knowledge</button>
   </div>
-  <section class="panel ca-lookup" id="caToolLookup">
-    <form id="caQuickLookup" class="ca-lookup-form" role="search">
-      <input id="caQuickSearch" type="search" aria-label="Search directory contacts" placeholder="Name, number, extension..." autocomplete="off">
-      <button type="submit" class="btn primary">Search</button>
-    </form>
-    <div class="ca-lookup-bar"><span id="caQuickStatus" aria-live="polite" role="status"></span><button type="button" id="caQuickRefresh" class="ca-text-link">Refresh</button></div>
-    <div id="caQuickResults" class="ca-quick-results" aria-label="Matching contacts"></div>
-
-  </section>
   <section class="panel ca-spiels" id="caToolSpiels" hidden>
     <div id="content"></div>
   </section>
@@ -633,7 +664,7 @@ html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
 </div>
 <section id="caDirectory" hidden aria-labelledby="caDirHeading">
   <div class="panel ca-dir-panel">
-    <div class="ca-dir-head"><h2 id="caDirHeading">Directory Assistance</h2><button id="caDirRefresh" type="button" class="btn primary">Refresh directory</button></div>
+    <div class="ca-dir-head"><h2 id="caDirHeading">Directory Assistance</h2><div class="ca-dir-actions"><button id="caStopFromNav" type="button" class="btn ca-stop" hidden>Stop · F2</button><button id="caDirRefresh" type="button" class="btn primary">Refresh directory</button></div></div>
     <div class="ca-dir-tools">
       <label>Search<input id="caDirSearch" type="search" placeholder="Name, phone number, extension, email..." autocomplete="off"></label>
       <label>Department<select id="caDirDepartment"><option value="">All departments</option></select></label>
@@ -877,16 +908,22 @@ function updateClock(){
   let signalState = 'Not connected';
   const options = {langs:[lang],processLocally:true};
   const sched = (t, force) => { clearTimeout(dt); dt = setTimeout(() => suggest(t, force), 40); };
+  function updateMeter(level=0) {
+    const meter=el('Meter'),value=Math.round(Math.max(0,Math.min(100,Number(level)||0)));
+    meter.setAttribute('aria-valuenow',String(value));
+    const count=Math.ceil(value/100*meter.children.length);
+    for(let i=0;i<meter.children.length;i++)meter.children[i].classList.toggle('lit',i<count);
+  }
   function signal(label, level=0) {
     signalState=label; el('Signal').textContent='Audio signal: '+label;
-    el('Meter').style.width=Math.max(0,Math.min(100,level))+'%';
+    updateMeter(level);
   }
   function closeMeter() {
     clearInterval(meterTimer);meterTimer=0;
     if (audioSource) {try{audioSource.disconnect();}catch(_){}audioSource=null;}
     analyser=null;
     if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
-    el('Meter').style.width='0%';
+    updateMeter(0);
   }
   function startMeter(track,id) {
     if(!audioCtx){signal('Meter unavailable');return;}
@@ -1654,7 +1691,7 @@ function updateClock(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=20261223-session"></script>
-<script src="directory.js?v=20261223-inline"></script>
+<script src="directory.js?v=20261223-navlookup"></script>
 <script>
 (() => {
   'use strict';
@@ -1675,19 +1712,18 @@ function updateClock(){
     else if(stop.disabled){clockStarted=null;frozen=0;}tick();
   };
   setInterval(tick,250);
-  const tabs={lookup:'caTabLookup',guide:'guided',spiels:'library',notes:'caTabNotes',knowledge:'caTabKnowledge'};
-  const navTabs={lookup:'caNavLookup',spiels:'caNavSpiels',notes:'caNavNotes',knowledge:'caNavKnowledge'};
-  const headings={lookup:'Quick lookup',guide:'Call guidance',spiels:'Spiel catalog',notes:'Notepad',knowledge:'Knowledge base'};
-  let refView='lookup',returnFocus=null;
+  const tabs={guide:'guided',spiels:'library',notes:'caTabNotes',knowledge:'caTabKnowledge'};
+  const headings={guide:'Call guidance',spiels:'Spiel catalog',notes:'Notepad',knowledge:'Knowledge base'};
+  let refView='knowledge',returnFocus=null;
   function positionReference(){
     if(tools.hidden)return;
     tools.style.setProperty('--ca-ref-top',Math.max(8,nav.getBoundingClientRect().bottom+8)+'px');
   }
   function syncReference(){
     for(const [key,id] of Object.entries(tabs))get(id).setAttribute('aria-pressed',String(key===refView));
-    for(const [key,id] of Object.entries(navTabs))get(id).setAttribute('aria-expanded',String(!tools.hidden&&key===refView));
+    get('caNavKnowledge').setAttribute('aria-expanded',String(!tools.hidden));
+    get('caNavKnowledge').setAttribute('aria-pressed',String(!tools.hidden));
     get('caReferenceHeading').textContent=headings[refView];
-    get('caToolLookup').hidden=refView!=='lookup';
     get('caToolSpiels').hidden=!(refView==='guide'||refView==='spiels');
     get('caToolNotes').hidden=refView!=='notes';
     get('caToolKnowledge').hidden=refView!=='knowledge';
@@ -1729,21 +1765,14 @@ function updateClock(){
     }
     syncReference();
     if(tools.hidden)return;
-    if(view==='lookup')window.caRenderQuickLookup?.();
     if(view==='knowledge')renderKnowledge();
   };
-  for(const [view,id] of Object.entries(navTabs)){
-    get(id).onclick=()=>{
-      if(!window.CallAssistAuth?.isApproved())return;
-      if(!tools.hidden&&refView===view){closeReference(true);return;}
-      if(view==='spiels'){get('library').click();return;}
-      window.caSelectReference(view,true);
-      if(view==='lookup')get('caQuickSearch').focus();
-      if(view==='knowledge')get('caKnowledgeSearch').focus();
-      if(view==='notes')note.focus();
-    };
-  }
-  get('caTabLookup').onclick=()=>window.caSelectReference('lookup',true);
+  get('caNavKnowledge').onclick=()=>{
+    if(!window.CallAssistAuth?.isApproved())return;
+    if(!tools.hidden&&refView==='knowledge'){closeReference(true);return;}
+    window.caSelectReference('knowledge',true);
+    get('caKnowledgeSearch').focus();
+  };
   get('caTabNotes').onclick=()=>window.caSelectReference('notes',true);
   get('caTabKnowledge').onclick=()=>window.caSelectReference('knowledge',true);
   get('caHideReferences').onclick=()=>closeReference(true);
@@ -1756,6 +1785,7 @@ function updateClock(){
     const badge=get('cfLiveBadge'),running=!stop.disabled;
     get('caSessionStatus').textContent=badge.textContent;
     get('caStatusDot').dataset.state=running||badge.classList.contains('active')?'active':badge.classList.contains('warn')?'warn':'idle';
+    get('caAudioState').dataset.state=get('caStatusDot').dataset.state;
     get('caStopFromNav').hidden=!running;
   }
   get('caStopFromNav').onclick=()=>stop.click();
@@ -1763,7 +1793,7 @@ function updateClock(){
   new MutationObserver(syncStatus).observe(stop,{attributes:true,attributeFilter:['disabled']});
   new MutationObserver(records=>{
     if(workspace.hidden||records.some(r=>r.oldValue!==null)){
-      closeReference();note.value='';get('caQuickSearch').value='';get('caKnowledgeSearch').value='';get('caKnowledgeResults').replaceChildren();refView='lookup';syncReference();
+      closeReference();note.value='';get('caQuickSearch').value='';get('caKnowledgeSearch').value='';get('caKnowledgeResults').replaceChildren();refView='knowledge';syncReference();
       clockStarted=null;frozen=0;tick();
     }
   }).observe(workspace,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});

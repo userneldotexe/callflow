@@ -296,6 +296,118 @@ html[data-theme=dark] .ca-audio #cfLiveStop,html[data-theme=dark] .ca-stop{backg
 @media(max-width:900px){.ca-desk.shell{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto}.ca-desk>.ca-operator{grid-column:1;grid-row:1/3}.ca-desk>.ca-center{grid-column:2;grid-row:1}.ca-desk>.ca-tools{grid-column:2;grid-row:2}.ca-desk.hide-operator,.ca-desk.hide-operator.hide-tools{grid-template-columns:0 minmax(0,1fr)}.ca-desk.hide-tools{grid-template-columns:200px minmax(0,1fr)}.ca-desk.hide-operator>.ca-center,.ca-desk.hide-operator>.ca-tools{grid-column:1/-1}.ca-desk.hide-tools>.ca-center{grid-column:2}.ca-desk.hide-operator.hide-tools>.ca-center{grid-column:1/-1}.ca-nav-status{margin-left:0}.ca-panel-switches{margin-left:auto}}
 @media(max-width:620px){.ca-desk.shell{display:flex;flex-direction:column;gap:9px}.ca-desk>.ca-operator,.ca-desk>.ca-center,.ca-desk>.ca-tools{width:100%;gap:9px}.ca-desk>.ca-operator{order:0}.ca-desk>.ca-center{order:1}.ca-desk>.ca-tools{order:2}.ca-desk .ca-callflow .flowrow{grid-template-columns:repeat(3,minmax(0,1fr))}.ca-desk .ca-callflow .flowrow .flowbtn{text-align:center}.ca-desk .ca-documentation .fieldgrid{grid-template-columns:1fr}.ca-desk-nav{padding:7px 9px;gap:8px}.ca-panel-switches{margin-left:0}.ca-nav-status{font-size:11px}.ca-desk .hinttext{max-width:75vw}#caWorkspace>header{padding:10px}.ca-nav-links .btn{padding:7px 8px}}
 
+</style><style>
+/* Refined CallAssist: three calm surfaces, a compact live row, and one reference view. */
+:root{--desk-bg:#edf2f6;--desk-surface:#fff;--desk-soft:#f5f8fb;--desk-ink:#1d3247;--desk-accent:#1564a9;--desk-radius:10px}
+html[data-theme=dark]{--desk-bg:#101923;--desk-surface:#192635;--desk-soft:#14212e;--desk-ink:#e4edf5;--desk-accent:#9acafb}
+#caWorkspace>header{min-height:56px;padding:8px 20px}
+#caWorkspace .headerclock strong{font-size:19px}
+#caWorkspace .brand h1{font-size:20px}
+#caWorkspace .ca-account #caIdentity{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ca-desk-nav{min-height:41px;padding:5px 20px;gap:12px}
+.ca-desk-nav .btn{font-size:12px;padding:7px 11px;line-height:1.2}
+.ca-desk-nav .ca-panel-switches .btn{background:var(--desk-surface);color:var(--desk-ink);border-color:var(--line)}
+.ca-desk-nav .ca-panel-switches .btn[aria-pressed=true]{background:var(--desk-soft);color:var(--desk-accent);border-color:var(--line)}
+.ca-desk.shell{grid-template-columns:220px minmax(0,1fr) 325px;gap:14px;padding:16px;max-width:1900px}
+.ca-desk>.ca-operator,.ca-desk>.ca-center,.ca-desk>.ca-tools{gap:0;background:var(--desk-surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 5px #162f4307;overflow:visible}
+.ca-desk .panel{border:0;border-radius:0;box-shadow:none;background:transparent;padding:15px;margin:0}
+.ca-desk .panel+.panel{border-top:1px solid var(--line)}
+.ca-desk .ca-operator .panel:first-child,.ca-desk .ca-center .panel:first-child{border-radius:10px 10px 0 0}
+.ca-desk .ca-operator .panel:last-child,.ca-desk .ca-center .panel:last-child{border-radius:0 0 10px 10px}
+.ca-agent-top{gap:10px}.ca-avatar{flex:0 0 36px;height:36px;border-radius:8px;font-size:14px}
+.ca-agent-name strong{font-size:13px;line-height:1.25}
+.ca-elapsed{margin:10px 0 0;padding:8px 10px}.ca-elapsed strong{font-size:20px}
+.ca-desk .ca-audio{padding:12px 14px}
+.ca-audio .cf-live-controls{margin:8px 0 4px;gap:5px}
+.ca-audio .cf-live-controls select,.ca-audio .cf-live-controls .btn{font-size:11px;min-height:29px;padding:5px 7px}
+.ca-audio #cfLiveStatus{font-size:11px;min-height:0;margin:6px 0}
+.ca-audio .cf-live-replyhead{margin:4px 0}
+.ca-audio .cf-live-replyhead .cf-live-label{margin:0}
+.ca-audio .cf-live-signal{gap:3px}
+.ca-callflow .flowhead{font-size:12px}
+.ca-callflow .arrow{display:none}
+.ca-callflow .flow{gap:4px}
+.ca-callflow .flowrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ca-callflow .flowrow .flowbtn{font-size:10.5px;line-height:1.2;min-height:37px;padding:4px 3px;text-align:center;overflow-wrap:anywhere}
+.ca-callflow .flow>div:not(.flowrow) .flowbtn{font-size:11px;min-height:28px;padding:4px 8px}
+.ca-callflow>.danger{font-size:10.5px;padding:7px}
+.ca-desk .ca-hold{padding-top:10px;padding-bottom:10px}
+.ca-hold .miniTimer .btn{font-size:11px;padding:5px 8px}
+.ca-center .ca-captions{padding:10px 16px 14px}
+.ca-captions .ca-section-heading{margin:0 0 4px}
+.ca-captions .ca-section-heading h2{font-size:15px}
+.ca-live-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ca-live-transcript,.ca-live-suggestion{min-width:0}
+.ca-captions .cf-live-replyhead{margin:2px 0 5px;min-height:25px}
+.ca-captions .cf-live-label{font-size:12px;margin:0}
+.ca-captions .cf-live-replyhead .btn{font-size:11px;padding:4px 7px}
+.ca-captions #cfLiveCaption{min-height:92px;height:92px;max-height:260px;line-height:1.45;padding:10px;background:var(--desk-soft);font-size:14px;resize:vertical}
+.ca-captions .cf-live-reply{font-size:16px;line-height:1.5;min-height:92px;margin:0;padding:10px 12px;overflow-wrap:anywhere}
+.ca-captions #cfLiveNext:empty{display:none}
+.ca-captions .cf-live-next{font-size:11px}
+.ca-center .ca-documentation{padding:15px 16px;container-type:inline-size}
+.ca-desk .sectionhead h2{font-size:16px}
+.ca-documentation .sectionhead{margin-bottom:12px;gap:8px}
+.ca-documentation .fieldgrid{gap:10px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ca-documentation .fieldname{font-size:12px;font-weight:650}
+.ca-documentation .fieldgrid .field input{min-height:36px;font-size:14px;background:var(--desk-surface)}
+.ca-documentation .fieldgrid .field textarea{min-height:84px;padding:10px;font-size:14px;background:var(--desk-surface)}
+.ca-documentation .fieldgrid .field textarea#field-analysis{min-height:68px}
+.ca-documentation .fieldgrid .wide{grid-column:1/-1}
+.ca-documentation .ca-analysis-details{padding:0;border:1px solid var(--line);border-radius:6px;background:var(--desk-soft)}
+.ca-analysis-details>summary{padding:9px 12px;cursor:pointer;font-size:12px;font-weight:650;color:var(--desk-ink)}
+.ca-analysis-details>.field{padding:0 12px 8px}
+.ca-analysis-details .fieldname{display:none}
+.ca-documentation .summary{font:13px/1.55 Segoe UI,Arial,sans-serif;background:var(--desk-soft);min-height:100px}
+.ca-documentation .summary{max-height:250px;overflow:auto}
+@container (min-width:900px){.ca-documentation .fieldgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.ca-documentation .caller-actions{width:auto}}
+.ca-reference-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 8px}
+.ca-reference-head h2{font-size:15px;margin:0;color:var(--desk-ink)}
+.ca-reference-head .btn{padding:4px 8px;font-size:11px;color:var(--muted)}
+.ca-reference-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 12px;padding:3px;background:var(--desk-soft);border:1px solid var(--line);border-radius:7px}
+.ca-reference-tabs button{color:var(--muted);border:1px solid transparent;padding:7px 3px;border-radius:5px;background:transparent;font-family:inherit;font-weight:600;font-size:11px;line-height:1.3;cursor:pointer;white-space:nowrap}
+.ca-reference-tabs button[aria-pressed=true]{color:var(--desk-accent);background:var(--desk-surface);border-color:var(--line);box-shadow:0 1px 2px #16334b0d}
+.ca-tools .panel{padding:12px 14px;border:0;border-radius:0 0 10px 10px}
+.ca-tools .panel[hidden]{display:none!important}
+.ca-lookup-form{gap:7px}
+.ca-lookup-form input,.ca-note textarea{font-size:13px;background:var(--desk-surface)}
+.ca-lookup-form input{min-height:35px}
+.ca-lookup-form .btn{min-height:35px;padding:7px 10px}
+.ca-lookup-bar{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:31px;font-size:11px;color:var(--muted)}
+.ca-lookup-bar .ca-text-link{padding:4px 0;font-size:11px}
+#caQuickStatus[data-error=true]{color:#b4372d}
+.ca-quick-results{display:flex;flex-direction:column;gap:9px;max-height:58vh;overflow:auto;overscroll-behavior:contain;min-width:0}
+.ca-quick-results:empty{display:none}
+.ca-quick-card{border:1px solid var(--line);border-radius:8px;padding:11px;background:var(--desk-soft);display:flex;flex-direction:column;gap:7px;min-width:0}
+.ca-quick-card h3{margin:0;color:var(--desk-ink);font-size:14px;overflow-wrap:anywhere}
+.ca-quick-card .ca-quick-meta{font-size:11px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere;margin:0}
+.ca-quick-line{padding-top:5px;border-top:1px solid var(--line);display:flex;align-items:center;gap:7px;justify-content:space-between}
+.ca-quick-line .ca-quick-value{display:flex;flex-direction:column;min-width:0;gap:2px}
+.ca-quick-line .ca-quick-label{font-size:10px;color:var(--muted)}
+.ca-quick-line .ca-dir-value{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.ca-quick-line .btn{padding:4px 7px;font-size:10px;flex:0 0 auto}
+.ca-quick-card>.btn{align-self:flex-start;padding:5px 8px;font-size:11px}
+.ca-lookup #caOpenDirectory{padding:10px 0 0;font-size:12px}
+.ca-category-browse{margin:9px 0 12px;border:1px solid var(--line);border-radius:6px;background:var(--desk-soft)}
+.ca-category-browse summary{font-size:12px;font-weight:600;color:var(--desk-ink);padding:8px;cursor:pointer;line-height:1.4}
+.ca-spiels .ca-category-browse .cataloggrid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px;overflow:auto;padding:0 6px 6px;gap:4px}
+.ca-spiels .cataloggrid .btn{font-size:11px;line-height:1.35;padding:6px;overflow-wrap:anywhere}
+.ca-spiels .stage-title{font-size:15px}
+.ca-spiels .ca-spiel-results h3{font-size:12px}
+.ca-spiels .phrase{margin:8px 0;padding:10px}
+.ca-spiels .phrase p{font-size:13px;line-height:1.5}
+.ca-spiels .search{padding:9px 10px}
+.ca-note textarea{min-height:180px}
+html[data-theme=dark] .ca-quick-card{background:var(--desk-soft)}
+html[data-theme=dark] #caQuickStatus[data-error=true]{color:#ffaaa4}
+.ca-desk.hide-operator{grid-template-columns:0 minmax(0,1fr) 325px}
+.ca-desk.hide-tools{grid-template-columns:220px minmax(0,1fr) 0}
+.ca-desk.hide-operator.hide-tools{grid-template-columns:0 minmax(0,1fr) 0}
+@media(min-width:1600px){.ca-desk.shell{grid-template-columns:225px minmax(0,1fr) 344px}.ca-desk.hide-operator{grid-template-columns:0 minmax(0,1fr) 344px}.ca-desk.hide-tools{grid-template-columns:225px minmax(0,1fr) 0}.ca-desk.hide-operator.hide-tools{grid-template-columns:0 minmax(0,1fr) 0}}
+@media(max-width:1200px){.ca-desk.shell{grid-template-columns:190px minmax(0,1fr) 285px;padding:9px;gap:9px}.ca-desk.hide-operator{grid-template-columns:0 minmax(0,1fr) 285px}.ca-desk.hide-tools{grid-template-columns:190px minmax(0,1fr) 0}.ca-desk.hide-operator.hide-tools{grid-template-columns:0 minmax(0,1fr) 0}.ca-desk .panel{padding:11px}.ca-live-grid{gap:9px}.ca-callflow .flowrow .flowbtn{font-size:10px}}
+@media(max-width:1000px){.ca-live-grid{grid-template-columns:1fr}.ca-captions .cf-live-reply{min-height:64px}.ca-captions #cfLiveCaption{min-height:75px;height:75px}.ca-desk.shell{grid-template-columns:195px minmax(0,1fr);grid-template-rows:auto auto}.ca-desk>.ca-operator{grid-column:1;grid-row:1/3}.ca-desk>.ca-center{grid-column:2;grid-row:1}.ca-desk>.ca-tools{grid-column:2;grid-row:2}.ca-desk.hide-tools{grid-template-columns:195px minmax(0,1fr)}.ca-desk.hide-operator,.ca-desk.hide-operator.hide-tools{grid-template-columns:0 minmax(0,1fr)}.ca-desk.hide-operator>.ca-center,.ca-desk.hide-operator>.ca-tools{grid-column:1/-1}.ca-desk.hide-tools>.ca-center{grid-column:2}.ca-desk.hide-operator.hide-tools>.ca-center{grid-column:1/-1}}
+@media(max-width:620px){.ca-desk.shell{display:flex;flex-direction:column;gap:10px;padding:8px}.ca-desk>.ca-operator,.ca-desk>.ca-center,.ca-desk>.ca-tools{width:100%;gap:0}.ca-documentation .fieldgrid{grid-template-columns:1fr}.ca-desk .panel{padding:12px}.ca-desk-nav{padding:6px 8px;gap:7px}.ca-quick-results{max-height:65vh}.ca-callflow .flowrow .flowbtn{font-size:11px}}
+
 </style></head><body>
 <section id="caGate" aria-label="CallAssist account">
   <div class="ca-login-card">
@@ -340,16 +452,16 @@ html[data-theme=dark] .ca-audio #cfLiveStop,html[data-theme=dark] .ca-stop{backg
 <div class="shell ca-desk" id="caCallWorkspace">
   <aside class="ca-operator" id="caOperator" aria-label="Operator controls">
     <section class="panel ca-agent">
-      <div class="ca-agent-top"><div class="ca-avatar" id="caAgentInitials" aria-hidden="true">SD</div><div class="ca-agent-name"><strong id="caAgentName">Agent</strong><span>Service Desk</span></div></div>
+      <div class="ca-agent-top"><div class="ca-avatar" id="caAgentInitials" aria-hidden="true">SD</div><div class="ca-agent-name"><strong id="caAgentName">Agent</strong><span id="caAgentRole">Service Desk</span></div></div>
       <div class="ca-elapsed"><span>Call duration</span><strong id="caCallDuration">00:00</strong></div>
     </section>
     <section class="panel ca-audio">
       <div class="cf-live-header"><h3 id="cfLiveHeading">Call controls</h3><span id="cfLiveBadge" class="cf-live-badge">Checking</span></div>
         <div class="cf-live-controls">
     <select id="cfLiveSource" aria-label="Caller audio source">
-      <option value="system">Entire screen + system audio (any app)</option>
-      <option value="tab">Browser tab (web softphone)</option>
-      <option value="window">Single window</option>
+      <option value="system">System audio (entire screen)</option>
+      <option value="tab">Browser tab audio</option>
+      <option value="window">Window audio</option>
     </select>
     <button class="btn" id="cfLiveConnect" type="button" disabled>Enable audio</button>
     <button class="btn primary" id="cfLiveStart" type="button" disabled>Start · F1</button>
@@ -368,10 +480,10 @@ html[data-theme=dark] .ca-audio #cfLiveStop,html[data-theme=dark] .ca-stop{backg
   </aside>
   <main class="ca-center">
     <section class="panel cf-live ca-captions" aria-label="Live captions and suggestions">
-      <div class="ca-section-heading"><h2>Live Assist</h2><span class="ca-section-tag">Caller audio</span></div>
-        <div class="cf-live-replyhead"><label for="cfLiveCaption" class="cf-live-label">Live captions / caller's words</label><span><button class="btn" id="cfLiveSmaller" type="button" aria-label="Smaller caption text">A−</button> <button class="btn" id="cfLiveLarger" type="button" aria-label="Larger caption text">A+</button></span></div>
+      <div class="ca-section-heading"><h2>Live Assist</h2></div>
+        <div class="ca-live-grid"><div class="ca-live-transcript"><div class="cf-live-replyhead"><label for="cfLiveCaption" class="cf-live-label">Live captions</label><span><button class="btn" id="cfLiveSmaller" type="button" aria-label="Smaller caption text">A−</button> <button class="btn" id="cfLiveLarger" type="button" aria-label="Larger caption text">A+</button></span></div>
   <textarea id="cfLiveCaption" rows="3" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="Caller captions"></textarea>
-  <div class="cf-live-replyhead">
+  </div><div class="ca-live-suggestion"><div class="cf-live-replyhead">
     <span class="cf-live-label">Suggested response</span>
     <span class="holdwrap"><label class="holdbox" title="Keep this suggestion until you untick"><input type="checkbox" id="cfLiveHold"> Hold</label><button class="btn" id="cfLiveCopy" type="button" disabled>Copy</button></span>
   </div>
@@ -379,24 +491,38 @@ html[data-theme=dark] .ca-audio #cfLiveStop,html[data-theme=dark] .ca-stop{backg
   <div id="cfLiveNext" class="small cf-live-next"></div>
 
 
-    </section>
+    </div></div>
+</section>
     <section class="panel ca-documentation"><div class="sectionhead"><h2>Caller information</h2><div class="caller-actions"><label class="autotoggle"><input type="checkbox" id="autofillOn" checked> Auto-fill</label><button class="btn" id="reset" type="button">Clear form</button><button class="btn primary" id="newCaller" type="button">+ New caller</button></div></div><div id="fields" class="fieldgrid"></div><div class="divider"></div><div class="sectionhead"><h2>Team-ready summary</h2><button class="btn primary" id="copySummary">Copy summary</button></div><div class="summary" id="summary" tabindex="0" aria-label="Live ticket summary"></div><div class="divider"></div><details class="completion"><summary>Completion checklist</summary><div id="checks"></div></details></section>
   </main>
   <aside class="ca-tools" id="caTools" aria-label="Reference tools">
-    <section class="panel ca-lookup">
-      <div class="ca-section-heading"><h2>Quick lookup</h2></div>
-      <form id="caQuickLookup" class="ca-lookup-form" role="search">
-        <input id="caQuickSearch" type="search" aria-label="Search directory contacts" placeholder="Name, number, extension..." autocomplete="off">
-        <button type="submit" class="btn primary">Search</button>
-      </form>
-      <button type="button" id="caOpenDirectory" class="ca-text-link">Open Directory Assistance <span aria-hidden="true">›</span></button>
-    </section>
-    <section class="panel ca-note">
-      <div class="ca-section-heading"><h2><label for="caNotepad">Notepad</label></h2><button type="button" id="caCopyNote" class="btn">Copy</button></div>
-      <textarea id="caNotepad" rows="4" placeholder="Quick notes…" autocomplete="off" spellcheck="true"></textarea>
-    </section>
-    <section class="panel ca-spiels"><div class="tabs"><button class="tab active" id="guided">Guidance</button><button class="tab" id="library">Spiel catalog</button></div><div id="content"></div></section>
-  </aside>
+  <div class="ca-reference-head">
+    <h2>References</h2>
+    <button class="btn ca-ref-hide" type="button" id="caHideReferences" aria-label="Collapse references" title="Collapse references">Hide</button>
+  </div>
+  <div class="ca-reference-tabs" role="group" aria-label="Reference view">
+    <button id="caTabLookup" type="button" aria-pressed="true" aria-controls="caToolLookup">Lookup</button>
+    <button id="guided" type="button" aria-pressed="false" aria-controls="caToolSpiels">Guidance</button>
+    <button id="library" type="button" aria-pressed="false" aria-controls="caToolSpiels">Spiels</button>
+    <button id="caTabNotes" type="button" aria-pressed="false" aria-controls="caToolNotes">Notes</button>
+  </div>
+  <section class="panel ca-lookup" id="caToolLookup">
+    <form id="caQuickLookup" class="ca-lookup-form" role="search">
+      <input id="caQuickSearch" type="search" aria-label="Search directory contacts" placeholder="Name, number, extension..." autocomplete="off">
+      <button type="submit" class="btn primary">Search</button>
+    </form>
+    <div class="ca-lookup-bar"><span id="caQuickStatus" aria-live="polite" role="status"></span><button type="button" id="caQuickRefresh" class="ca-text-link">Refresh</button></div>
+    <div id="caQuickResults" class="ca-quick-results" aria-label="Matching contacts"></div>
+    <button type="button" id="caOpenDirectory" class="ca-text-link">Open full directory <span aria-hidden="true">›</span></button>
+  </section>
+  <section class="panel ca-spiels" id="caToolSpiels" hidden>
+    <div id="content"></div>
+  </section>
+  <section class="panel ca-note" id="caToolNotes" hidden>
+    <div class="ca-section-heading"><h2><label for="caNotepad">Notepad</label></h2><button type="button" id="caCopyNote" class="btn">Copy</button></div>
+    <textarea id="caNotepad" rows="9" placeholder="Quick notes…" autocomplete="off" spellcheck="true"></textarea>
+  </section>
+</aside>
 </div>
 <section id="caDirectory" hidden aria-labelledby="caDirHeading">
   <div class="panel ca-dir-panel">
@@ -484,11 +610,11 @@ const fieldHints={name:groups[0][1][0],company:groups[3][1][0],phone:groups[3][1
 function initFields(){const root=$('fields');root.replaceChildren();fields.forEach(([k,label,t])=>{const l=make('div','field'+(t==='textarea'?' wide':'')),head=make('div','fieldname'),labelEl=make('label','',label),hint=make('button','hint','?'),tip=make('span','hinttext',personalize(fieldHints[k]));labelEl.htmlFor='field-'+k;hint.type='button';hint.setAttribute('aria-label','Suggested spiel for '+label);tip.id='hint-'+k;hint.setAttribute('aria-describedby',tip.id);head.append(labelEl,hint,tip);const e=make(t==='textarea'?'textarea':'input');if(t!=='textarea')e.type=t;if(t==='datetime-local')e.step='1';e.id='field-'+k;e.value=data[k]||'';e.autocomplete='off';if(k==='issue')e.placeholder='Enter the reported concern, impact, actions taken and next steps…';e.addEventListener('input',()=>{e.dataset.touched=e.value?'1':'';e.dataset.auto='';e.classList.remove('autofilled');data[k]=e.value;update();if(window.cfAnalyze)window.cfAnalyze()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey&&t!=='textarea'){ev.preventDefault();const inputs=Array.from(root.querySelectorAll('input, textarea'));inputs[inputs.indexOf(e)+1]?.focus()}});if(AUTO_KEYS.includes(k)){const w=make('div','inputwrap'),lb=make('button','lockbtn');lb.type='button';lb.id='lock-'+k;lb.setAttribute('aria-pressed','false');lb.setAttribute('aria-label','Lock '+label+' (stop auto-fill)');lb.title='Lock: stop auto-fill for this field once it is correct';lb.innerHTML=LOCK_OPEN;
 lb.onclick=()=>{const on=lb.getAttribute('aria-pressed')!=='true';lb.setAttribute('aria-pressed',String(on));lb.innerHTML=on?LOCK_CLOSED:LOCK_OPEN;lb.title=on?'Locked: auto-fill is off for this field. Click to unlock':'Lock: stop auto-fill for this field once it is correct'};
 w.append(e,lb);l.append(head,w)}else l.append(head,e);if(k==='issue'){const bar=make('div','rewritebar'),b=make('button','btn primary','REWRITE'),status=make('span','small','');b.type='button';b.id='rewrite';status.id='rewriteStatus';status.setAttribute('role','status');b.onclick=()=>rewriteDescription();bar.append(b,status);l.append(bar)}root.append(l)});
-const ab=make('div','field wide'),ah=make('div','fieldname'),al=make('label','','Problem analysis');al.htmlFor='field-analysis';ah.append(al);
+const ab=make('div','field wide'),ah=make('div','fieldname'),al=make('label','','Problem analysis');al.htmlFor='field-analysis';al.classList.add('ca-offscreen');ah.append(al);
 const ao=make('textarea');ao.id='field-analysis';ao.readOnly=true;ao.placeholder='Updates automatically from the call: likely problem, scope, what is still unknown, next step.';
 const abar=make('div','rewritebar'),acp=make('button','btn','Copy');acp.type='button';acp.onclick=()=>copy($('field-analysis').value);
 const ud=make('button','btn','Use draft as Description');ud.type='button';ud.onclick=()=>{const d=window.cfDraft||'';if(!d)return;const ie=$('field-issue');ie.value=ie.value.trim()?ie.value.trim()+'\n'+d:d;data.issue=ie.value;update()};
-abar.append(acp,ud);ab.append(ah,ao,abar);root.append(ab);
+abar.append(acp,ud);ab.append(ah,ao,abar);const analysisDetails=make('details','ca-analysis-details wide');analysisDetails.append(make('summary','','Problem analysis'),ab);root.append(analysisDetails);
 $('checks').replaceChildren();checkNames.forEach(s=>{const l=make('label','checkline'),c=make('input');c.type='checkbox';l.append(c,document.createTextNode(s));$('checks').append(l)})}
 async function rewriteDescription(){
   const e=$('field-issue'),b=$('rewrite'),status=$('rewriteStatus'),raw=e.value.trim();
@@ -536,10 +662,32 @@ closeTicket:{title:'Close the ticket',note:'Close the ticket in the actual syste
 closing:{title:'Offer assistance & close',note:'Ask about additional concerns before the farewell. If the caller reports another issue, return to identification.',p:all(16),a:[['Additional concern','identify'],['No further assistance / end call','done']]},
 done:{title:'Call completed',note:'Finish documentation in the authorized system, including call date/time, disposition and any unresolved follow-up. Verify the checklist; reset when ready for the next call.',p:[],a:[]}
 };
-function go(next,t){history.push({step,type});mode='guided';step=next;if(t)type=t;render();update()}
+function go(next,t){history.push({step,type});mode='guided';step=next;if(t)type=t;render();update();if(window.caSelectReference)window.caSelectReference('guide',true)}
 let selectedCategory=0;
-function render(){const root=$('content');root.replaceChildren();$('guided').classList.toggle('active',mode==='guided');$('library').classList.toggle('active',mode==='library');const map=$('caStageMap');map.replaceChildren();renderMap(map);if(mode==='library'){renderLibrary(root);return}const s=stages[step];const bar=make('div','toolbar');const title=make('h2','stage-title',s.title);bar.append(title);if(history.length){const back=make('button','btn','← Back');back.onclick=()=>{const prev=history.pop();step=prev.step;type=prev.type;render();update()};bar.append(back)}root.append(bar,make('p','stage-note',s.note));if(type==='Critical 911 disruption'||step==='urgent')root.append(make('div','notice','Follow authorized immediate escalation. Do not delay emergency assistance for documentation or routine holds.'));s.p.forEach(([g,i])=>root.append(phrase(g,i)));if(s.a.length){const a=make('div','actions');s.a.forEach(([label,next,t])=>{const b=make('button','action'+(next==='urgent'?' danger':''),label+' →');b.onclick=()=>go(next,t);a.append(b)});root.append(a)}const quick=make('div','quickbar');[[2,'Acknowledgment'],[7,'Hold'],[8,'Return'],[14,'Frustrated caller']].forEach(([g,label])=>{const b=make('button','btn',label);b.onclick=()=>{selectedCategory=g;query='';mode='library';render()};quick.append(b)});root.append(make('div','divider'),make('h3','','Quick phrases'),quick)}
-function renderLibrary(root){root.append(make('h2','stage-title','Spiel catalog'));const input=make('input','search');input.placeholder='Search phrases or categories…';input.value=query;input.setAttribute('aria-label','Search spiels');const cats=make('div','cataloggrid'),results=make('div');root.append(input,cats,results);function show(){cats.replaceChildren();results.replaceChildren();const q=query.trim().toLowerCase();groups.forEach(([label,ps],g)=>{const b=make('button','btn'+(g===selectedCategory&&!q?' sel':''),label+' · '+ps.length);b.onclick=()=>{selectedCategory=g;query='';input.value='';show()};cats.append(b)});let n=0;groups.forEach(([label,ps],g)=>{if(!q&&g!==selectedCategory)return;const matches=ps.map((p,i)=>({p,i})).filter(({p})=>!q||label.toLowerCase().includes(q)||p.toLowerCase().includes(q)||personalize(p).toLowerCase().includes(q));if(!matches.length)return;n+=matches.length;results.append(make('h3','',label));matches.forEach(({i})=>results.append(phrase(g,i)))});if(!n)results.append(make('p','small','No matching phrases.'))}input.oninput=()=>{query=input.value;show()};show()}
+function render(){const root=$('content');root.replaceChildren();$('guided').classList.toggle('active',mode==='guided');$('library').classList.toggle('active',mode==='library');const map=$('caStageMap');map.replaceChildren();renderMap(map);if(mode==='library'){renderLibrary(root);return}const s=stages[step];const bar=make('div','toolbar');const title=make('h2','stage-title',s.title);bar.append(title);if(history.length){const back=make('button','btn','← Back');back.onclick=()=>{const prev=history.pop();step=prev.step;type=prev.type;render();update()};bar.append(back)}root.append(bar,make('p','stage-note',s.note));if(type==='Critical 911 disruption'||step==='urgent')root.append(make('div','notice','Follow authorized immediate escalation. Do not delay emergency assistance for documentation or routine holds.'));s.p.forEach(([g,i])=>root.append(phrase(g,i)));if(s.a.length){const a=make('div','actions');s.a.forEach(([label,next,t])=>{const b=make('button','action'+(next==='urgent'?' danger':''),label+' →');b.onclick=()=>go(next,t);a.append(b)});root.append(a)}const quick=make('div','quickbar');[[2,'Acknowledgment'],[7,'Hold'],[8,'Return'],[14,'Frustrated caller']].forEach(([g,label])=>{const b=make('button','btn',label);b.onclick=()=>{selectedCategory=g;query='';mode='library';render();if(window.caSelectReference)window.caSelectReference('spiels',true)};quick.append(b)});root.append(make('div','divider'),make('h3','','Quick phrases'),quick)}
+function renderLibrary(root){
+  const input=make('input','search');input.placeholder='Search phrases or categories…';input.value=query;input.setAttribute('aria-label','Search spiels');
+  const category=make('details','ca-category-browse'),label=make('summary','','Browse categories'),cats=make('div','cataloggrid'),results=make('div','ca-spiel-results');
+  category.append(label,cats);root.append(input,category,results);
+  function show(){
+    cats.replaceChildren();results.replaceChildren();
+    const q=query.trim().toLowerCase();
+    label.textContent=q?'Browse categories':groups[selectedCategory][0]+' · Browse';
+    groups.forEach(([name,ps],g)=>{
+      const b=make('button','btn'+(g===selectedCategory&&!q?' sel':''),name);
+      b.type='button';b.onclick=()=>{selectedCategory=g;query='';input.value='';category.open=false;show()};cats.append(b);
+    });
+    let n=0;
+    groups.forEach(([name,ps],g)=>{
+      if(!q&&g!==selectedCategory)return;
+      const matches=ps.map((p,i)=>({p,i})).filter(({p})=>!q||name.toLowerCase().includes(q)||p.toLowerCase().includes(q)||personalize(p).toLowerCase().includes(q));
+      if(!matches.length)return;n+=matches.length;
+      results.append(make('h3','',name));matches.forEach(({i})=>results.append(phrase(g,i)));
+    });
+    if(!n)results.append(make('p','small','No matching phrases.'));
+  }
+  input.oninput=()=>{query=input.value;category.open=false;show()};show();
+}
 function renderMap(root){root.append(make('div','flowhead','Select a call stage'));const f=make('div','flow');const lines=[[['Incoming call','opening']],[['Identify concern','identify']],[['911 / Emergency','gather911','911 / Emergency Center','emergency'],['Technical concern','gatherTech','Technical support','tech'],['Ticket follow-up','gatherFollow','Ticket follow-up','follow']],[['Emergency Center','emergency'],['Troubleshooting','troubleshoot'],['Review ticket','existingTicket']],[['Manager / transfer','manager'],['Verify resolution','resolved'],['Pending / follow-up','pending']],[['Closing','closing']]];lines.forEach((line,i)=>{const r=make('div',line.length===3?'flowrow':'');line.forEach(([label,key,t,cls])=>{const b=make('button','btn flowbtn '+(cls||'')+(step===key?' sel':''),label);b.onclick=()=>go(key,t);r.append(b)});f.append(r);if(i<lines.length-1)f.append(make('div','arrow','↓'))});root.append(f);const urgent=make('button','btn danger','Active 911 disruption — immediate escalation');urgent.onclick=()=>go('urgent','Critical 911 disruption');root.append(urgent)}
 
 function stopTimer(){clearInterval(timerId);timerId=null;end=0;$('timer').textContent='00:00';$('timerLabel').textContent='Choose a duration when appropriate.'}
@@ -547,7 +695,7 @@ function startTimer(n){stopTimer();end=Date.now()+n*1000;$('timerLabel').textCon
 function reset(){start(false);toast('Form cleared');$('field-name').focus()}
 function newCaller(){start(true);toast('New caller started');$('field-name').focus()}
 function start(capture=false){if(window.caDeskReset)window.caDeskReset(capture);rewriteVersion++;data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;stopTimer();initFields();render();update()}
-$('reset').onclick=reset;$('newCaller').onclick=newCaller;$('guided').onclick=()=>{mode='guided';render()};$('library').onclick=()=>{mode='library';render()};$('copySummary').onclick=()=>copy(summary());$('stop').onclick=stopTimer;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.time)));start();
+$('reset').onclick=reset;$('newCaller').onclick=newCaller;$('guided').onclick=()=>{mode='guided';render();if(window.caSelectReference)window.caSelectReference('guide',true)};$('library').onclick=()=>{mode='library';render();if(window.caSelectReference)window.caSelectReference('spiels',true)};$('copySummary').onclick=()=>copy(summary());$('stop').onclick=stopTimer;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.time)));start();
 function updateClock(){
   const now=new Date(), zone='America/New_York';
   $('liveClock').textContent=now.toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
@@ -1399,7 +1547,7 @@ function updateClock(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js?v=20261222-clean"></script>
-<script src="directory.js?v=20261222-da"></script>
+<script src="directory.js?v=20261222-refined"></script>
 <script>
 (() => {
   'use strict';
@@ -1417,6 +1565,7 @@ function updateClock(){
   window.caDeskStopClock = () => { if(clockStarted!==null){frozen=Math.max(0,performance.now()-clockStarted);clockStarted=null;}tick(); };
   window.caDeskReset = capture => {
     note.value = '';
+    if(window.caSelectReference && !get('caToolSpiels').hidden)window.caSelectReference('guide');
     if(capture){clockStarted=performance.now();frozen=0;}
     else if(stop.disabled){clockStarted=null;frozen=0;}
     tick();
@@ -1425,13 +1574,13 @@ function updateClock(){
   function setCollapse(panelId, buttonId, className, collapsed) {
     get(panelId).hidden=collapsed;
     desk.classList.toggle(className,collapsed);
-    get(buttonId).setAttribute('aria-pressed',String(!collapsed));
+    get(buttonId).setAttribute('aria-pressed',String(!collapsed));if(panelId==='caTools'&&!collapsed&&window.caRenderQuickLookup)window.caRenderQuickLookup();
   }
   get('caToggleOperator').onclick=()=>setCollapse('caOperator','caToggleOperator','hide-operator',!get('caOperator').hidden);
   get('caToggleTools').onclick=()=>setCollapse('caTools','caToggleTools','hide-tools',!get('caTools').hidden);
   function syncIdentity(){
     const name=(get('caIdentity').textContent.split(' · ')[0]||'Agent').trim();
-    get('caAgentName').textContent=name;
+    get('caAgentName').textContent=name;get('caAgentRole').textContent=(get('caIdentity').textContent.split(' · ')[1]||'Service Desk').trim();
     get('caAgentInitials').textContent=name.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0].toUpperCase()).join('')||'SD';
   }
   function syncStatus(){
@@ -1442,16 +1591,28 @@ function updateClock(){
     document.querySelector('.ca-panel-switches').hidden=desk.hidden;
   }
   get('caStopFromNav').onclick=()=>stop.click();
-  function findDirectory(value){
+  const tabs={lookup:'caTabLookup',guide:'guided',spiels:'library',notes:'caTabNotes'};
+  let refView='lookup';
+  window.caSelectReference=(view,expand=false)=>{
+    if(!Object.prototype.hasOwnProperty.call(tabs,view))return;
+    refView=view;
+    if(expand&&get('caTools').hidden)setCollapse('caTools','caToggleTools','hide-tools',false);
+    for(const [key,id] of Object.entries(tabs))get(id).setAttribute('aria-pressed',String(key===view));
+    get('caToolLookup').hidden=view!=='lookup';
+    get('caToolSpiels').hidden=!(view==='guide'||view==='spiels');
+    get('caToolNotes').hidden=view!=='notes';
+    if(view==='lookup'&&window.caRenderQuickLookup)window.caRenderQuickLookup();
+  };
+  get('caTabLookup').onclick=()=>window.caSelectReference('lookup',true);
+  get('caTabNotes').onclick=()=>window.caSelectReference('notes',true);
+  get('caHideReferences').onclick=()=>setCollapse('caTools','caToggleTools','hide-tools',true);
+  get('caOpenDirectory').onclick=()=>{
     if(!window.CallAssistAuth?.isApproved())return;
     get('caDirDepartment').value='';get('caDirRegion').value='';
-    get('caDirSearch').value=value;
-    get('caDirSearch').dispatchEvent(new Event('input',{bubbles:true}));
-    get('caNavDirectory').click();
-    get('caDirSearch').focus();
-  }
-  get('caQuickLookup').addEventListener('submit',e=>{e.preventDefault();findDirectory(get('caQuickSearch').value.trim());});
-  get('caOpenDirectory').onclick=()=>findDirectory('');
+    get('caDirSearch').value=get('caQuickSearch').value.trim();
+    get('caNavDirectory').click();get('caDirSearch').focus();
+  };
+  window.caSelectReference('lookup');
   get('caCopyNote').onclick=()=>{if(window.CallAssistAuth?.isApproved()&&note.value.trim())copy(note.value);};
   new MutationObserver(syncIdentity).observe(get('caIdentity'),{childList:true,subtree:true,characterData:true});
   new MutationObserver(syncStatus).observe(get('cfLiveBadge'),{childList:true,subtree:true,characterData:true,attributes:true});
@@ -1459,7 +1620,7 @@ function updateClock(){
   new MutationObserver(syncStatus).observe(desk,{attributes:true,attributeFilter:['hidden']});
   new MutationObserver(records=>{
     if(workspace.hidden || records.some(r=>r.oldValue!==null)){
-      note.value='';get('caQuickSearch').value='';clockStarted=null;frozen=0;tick();
+      note.value='';get('caQuickSearch').value='';if(window.caSelectReference)window.caSelectReference('lookup');clockStarted=null;frozen=0;tick();
     }
   }).observe(workspace,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
   window.addEventListener('pagehide',()=>{note.value='';get('caQuickSearch').value='';});

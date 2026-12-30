@@ -710,7 +710,13 @@ const groups=[
 ['Closing',["Is there anything else I can assist you with today?","Is there anything else I can help you with?","Anything else I can do for you today?","Thank you for calling VIIZ Service Desk. Have a great day!","Thank you for your time. Have a wonderful day!","Thank you for calling. Take care!"]]
 ];
 const $=id=>document.getElementById(id); const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
-const fields=[['name','Full name','text'],['company','Company','text'],['phone','Callback number','tel'],['email','Email address','email'],['received','Call received (Eastern Time)','datetime-local'],['observed','Incident date and time / time zone','text'],['site','Site / location','text'],['ticket','TAC ticket number','text'],['issue','Description','textarea']];
+let clockOffset=0;
+const nowMs=()=>Date.now()+clockOffset;
+async function syncClock(){try{const t0=Date.now();const r=await fetch(location.pathname+'?t='+t0,{method:'HEAD',cache:'no-store'});const t1=Date.now();const d=Date.parse(r.headers.get('date')||'');if(!isNaN(d))clockOffset=d+1000*Number(r.headers.get('age')||0)+500-(t0+t1)/2;}catch(_){}}
+syncClock();setInterval(syncClock,600000);
+const easternAbbr=()=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'short'}).formatToParts(new Date(nowMs())).find(p=>p.type==='timeZoneName').value;
+window.caMarkCallStart=()=>{const v=localNow();data.received=v;const f=$('field-received');if(f){f.value=v;f.dataset.touched='';}update();};
+const fields=[['name','Full name','text'],['company','Company','text'],['phone','Callback number','tel'],['email','Email address','email'],['received','Call received ('+easternAbbr()+')','datetime-local'],['observed','Incident date and time / time zone','text'],['site','Site / location','text'],['ticket','TAC ticket number','text'],['issue','Description','textarea']];
 const AUTO_KEYS=['name','company','phone','email','ticket'];
 const SVGA='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const LOCK_OPEN=SVGA+'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
@@ -719,7 +725,7 @@ const checkNames=['Caller details documented','Ticket created or retrieved','Ref
 let agentName='Agent';
 let data={},step='opening',history=[],type='',mode='guided',query='',end=0,timerId=null,toastId=null;
 function localNow(){
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(nowMs())).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
   return parts.year+'-'+parts.month+'-'+parts.day+'T'+parts.hour+':'+parts.minute+':'+parts.second;
 }
 function ticket(){let v=(data.ticket||'').trim();return v?(/^TAC[- ]?/i.test(v)?v:'TAC-'+v):''}
@@ -740,7 +746,7 @@ function prettyReceived(v){
   // datetime-local is an Eastern wall time here, not an instant in the device's zone.
   const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
   if(!m)return v+' (Eastern Time)';
-  const h=Number(m[4]);return m[2]+'/'+m[3]+'/'+m[1]+', '+(h%12||12)+':'+m[5]+':'+(m[6]||'00')+' '+(h>=12?'PM':'AM')+' ET';
+  const h=Number(m[4]);return m[2]+'/'+m[3]+'/'+m[1]+', '+(h%12||12)+':'+m[5]+':'+(m[6]||'00')+' '+(h>=12?'PM':'AM')+' '+easternAbbr();
 }
 function summary(){const lines=[`Ticket: ${ticket()||'Not provided'}`,`Call received: ${prettyReceived(data.received)}`,`Caller: ${clean(data.name)||'Not provided'}`,`Company: ${clean(data.company)||'Not provided'}`,`Callback: ${clean(data.phone)||'Not provided'}`,`Email: ${clean(data.email)||'Not provided'}`,`Incident date/time: ${clean(data.observed)||'Not provided'}`];if(clean(data.site))lines.push('Site: '+clean(data.site));if(type)lines.push('Concern type: '+type);return lines.join('\n')+'\n\nDescription:\n'+(clean(data.issue)||'Not documented')}
 let rewriteVersion=0;
@@ -835,7 +841,7 @@ function newCaller(){start(true);toast('New caller started');$('field-name').foc
 function start(capture=false){if(window.caDeskReset)window.caDeskReset(capture);rewriteVersion++;data={received:capture?localNow():''};step='opening';history=[];type='';mode='guided';query='';selectedCategory=0;stopTimer();initFields();render();update()}
 $('reset').onclick=reset;$('newCaller').onclick=newCaller;$('guided').onclick=()=>{mode='guided';render();if(window.caSelectReference)window.caSelectReference('guide',true)};$('library').onclick=()=>{mode='library';render();if(window.caSelectReference)window.caSelectReference('spiels',true)};$('copySummary').onclick=()=>copy(summary());$('stop').onclick=stopTimer;document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>startTimer(Number(b.dataset.time)));start();
 function updateClock(){
-  const now=new Date(), zone='America/New_York';
+  const now=new Date(nowMs()), zone='America/New_York';
   $('liveClock').textContent=now.toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
   $('liveDate').textContent=now.toLocaleDateString('en-US',{timeZone:zone,weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · Eastern Time';
 }updateClock();setInterval(updateClock,1000);
@@ -866,7 +872,7 @@ function updateClock(){
     clipURL='';clipBlob=null;clipType='';
     const player=el('Playback');player.pause();player.removeAttribute('src');player.load();player.hidden=true;el('Download').hidden=true;
   }
-  function discardRecording(){
+  function discardRecording(){closeMix();
     ++recEpoch;clearTimeout(recTimer);recTimer=0;finalizing=false;
     const r=recorder;recorder=null;
     if(r && r.state!=='inactive'){r.ondataavailable=r.onstop=r.onerror=null;try{r.stop();}catch(_){}}
@@ -876,17 +882,17 @@ function updateClock(){
     if(typeof MediaRecorder!=='function')throw Error('Audio recording is unavailable.');
     clearClip();const id=++recEpoch, chunks=[];let bytes=0;
     const preferred=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
-    const r=new MediaRecorder(new MediaStream([track]),preferred?{mimeType:preferred}:{});
+    const r=new MediaRecorder(mixedStream(track),preferred?{mimeType:preferred}:{});
     recorder=r;finalizing=false;
     r.ondataavailable=e=>{if(id!==recEpoch||!e.data.size)return;chunks.push(e.data);bytes+=e.data.size;if(bytes>128*1024*1024&&active)finishCall('Recording size limit reached. Download the recording before starting another.');};
     r.onerror=()=>{if(id!==recEpoch)return;discardRecording();stop('Recording failed. Start a new recording.',true);};
     r.onstop=()=>{
       if(id!==recEpoch)return;
-      clearTimeout(recTimer);recTimer=0;recorder=null;finalizing=false;
+      clearTimeout(recTimer);recTimer=0;recorder=null;finalizing=false;closeMix();
       if(bytes && window.CallAssistAuth?.isApproved()){
         clipType=r.mimeType||chunks[0]?.type||'audio/webm';clipBlob=new Blob(chunks,{type:clipType});clipURL=URL.createObjectURL(clipBlob);
         const player=el('Playback');player.src=clipURL;player.hidden=false;el('Download').hidden=false;
-        recStatus('Recording ready — download before next call');
+        recStatus('Recording ready — saving to cloud…');if(window.caSaveRecording)window.caSaveRecording({blob:clipBlob,type:clipType,transcript:buildTranscript(),endedAt:nowMs()});
       }else recStatus('No recording available');
       buttons();
     };
@@ -901,6 +907,34 @@ function updateClock(){
     }
   }
   let restarts = [], dt = 0;
+    const AGENT_TRANSCRIPT=true; // set to false if the caller captions misbehave
+  let micStream=null,mixCtx=null,tLog=[],agentRec=null,callStartedAt=0;
+  function mixedStream(track){
+    const mic=micStream&&micStream.getAudioTracks()[0];
+    if(!mic)return new MediaStream([track]);
+    try{const AC=window.AudioContext||window.webkitAudioContext;mixCtx=new AC();mixCtx.resume().catch(()=>{});
+      const dest=mixCtx.createMediaStreamDestination();
+      mixCtx.createMediaStreamSource(new MediaStream([track])).connect(dest);
+      mixCtx.createMediaStreamSource(new MediaStream([mic])).connect(dest);
+      return dest.stream;}catch(_){return new MediaStream([track]);}
+  }
+  function closeMix(){if(mixCtx){mixCtx.close().catch(()=>{});mixCtx=null;}}
+  function buildTranscript(){
+    const f=ms=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(ms));
+    const lines=tLog.slice().sort((a,b)=>a.at-b.at).map(x=>'['+f(x.at)+'] '+x.who+': '+x.text);
+    if(!tLog.some(x=>x.who==='Agent'))lines.push('(No agent speech was transcribed.)');
+    return ['CallAssist transcript','Agent: '+agentName,'Caller: '+(data.name||'Not captured'),'Ticket: '+(ticket()||'N/A'),'Started: '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'medium'}).format(new Date(callStartedAt||nowMs()))+' '+easternAbbr(),''].concat(lines).join('\n');
+  }
+  function startAgentRecognizer(track,id){
+    if(!AGENT_TRANSCRIPT||id!==run||!active||track.readyState!=='live')return;
+    const rec=new SR();try{rec.processLocally=true;}catch(_){}
+    if(rec.processLocally!==true)return;
+    rec.lang=lang;rec.continuous=true;rec.interimResults=false;agentRec=rec;let fails=0;
+    rec.onresult=e=>{if(id!==run||agentRec!==rec)return;for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){const x=r[0].transcript.replace(/<\/?s>/gi,' ').replace(/\s+/g,' ').trim();if(x)tLog.push({at:nowMs(),who:'Agent',text:sentence(x)});}}};
+    rec.onerror=ev=>{if(ev.error!=='no-speech'&&ev.error!=='aborted')fails++;};
+    rec.onend=()=>{if(id!==run||agentRec!==rec||!active)return;agentRec=null;if(fails<5&&track.readyState==='live')setTimeout(()=>startAgentRecognizer(track,id),300);};
+    try{rec.start(track);}catch(_){agentRec=null;}
+  }
   let finalText = '', lastUtterance = '', suggested = '';
   let blockedReason = '', installing = false, packState = 'Not checked', recognitionState = 'Not started';
   let captureState = 'Not requested', surfaceState = '—', trackState = '—', failure = '—';
@@ -1546,7 +1580,7 @@ function updateClock(){
     clearTimeout(dt); finalText = ''; lastUtterance = ''; cap.value = ''; suggest(''); sentCount = 0; numBuf={d:'',t:0}; nameFlow={value:'',at:0};infoHistory=[]; el('Hold').checked=false; analysisSoon();
   }
   function stopCaptionEngine() {
-    ++run;clearTimeout(restart);restart=0;clearTimeout(dt);active=false;attempts=0;restarts=[];
+    ++run;clearTimeout(restart);restart=0;clearTimeout(dt);active=false;attempts=0;restarts=[];if(agentRec){const a=agentRec;agentRec=null;a.onresult=a.onerror=a.onend=null;try{a.abort();}catch(_){}}
     closeMeter();recognitionState='Stopped';
     const previous=recognizer;recognizer=null;
     if(previous){previous.onresult=previous.onerror=previous.onend=previous.onstart=null;try{previous.abort();}catch(_){}}
@@ -1565,7 +1599,7 @@ function updateClock(){
     stopCaptionEngine();pending=false;
     if(warn)failure=message;
     if(discard)discardRecording();else finishRecording();
-    const old=stream;stream=null;if(old)old.getTracks().forEach(t=>t.stop());
+    const old=stream;stream=null;if(old)old.getTracks().forEach(t=>t.stop());if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
     captureState='Stopped';trackState='—';signal('Not connected');
     clearText();badge(warn?'Manual mode':'Stopped',warn?'warn':'');status(message);buttons();
   }
@@ -1604,7 +1638,7 @@ function updateClock(){
       const live = interim.trim() ? numberize(interim.trim()) : '';
       cap.value = finalText + (live ? (finalText ? '\n' : '') + live : '');
       cap.scrollTop = cap.scrollHeight;
-      if(fresh.length){for(const line of fresh)autofillFrom(line);lastUtterance=fresh[fresh.length-1];clearTimeout(dt);suggest(fresh.join(' '));}
+      if(fresh.length){for(const line of fresh){autofillFrom(line);tLog.push({at:nowMs(),who:'Caller',text:line});}lastUtterance=fresh[fresh.length-1];clearTimeout(dt);suggest(fresh.join(' '));}
       if(live){autofillInterim(live);sched(live);}
       analysisSoon();
     };
@@ -1641,13 +1675,13 @@ function updateClock(){
         audio:true,selfBrowserSurface:'exclude'
       },src.c));
       if(id!==run||!window.CallAssistAuth?.isApproved()){selected.getTracks().forEach(t=>t.stop());return false;}
-      stream=selected;captureState='Sharing';
+      stream=selected;captureState='Sharing';try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}catch(_){micStream=null;}
       const audio=selected.getAudioTracks()[0], video=selected.getVideoTracks()[0], surface=video?.getSettings().displaySurface;
       surfaceState=surface||'Not reported';trackState=audio?.readyState||'Missing';
       if(surface&&surface!==src.surface){stop('Wrong source selected. Choose the requested source.',true);return false;}
       if(!audio||audio.readyState!=='live'){stop('No audio track shared. Restart and enable Share audio.',true);return false;}
       selected.getTracks().forEach(t=>t.addEventListener('ended',()=>{if(stream===selected)stop('Browser audio sharing ended.');},{once:true}));
-      pending=false;signal('Connected · idle');badge('Audio connected','active');status('Ready · Press F1 to start.');buttons();return true;
+      pending=false;signal('Connected · idle');badge('Audio connected','active');status(micStream?'Ready · Press F1 to start. Microphone connected.':'Ready · Press F1 to start. Microphone not available, caller audio only.');buttons();return true;
     }catch(err){
       if(id===run)stop(err.name==='NotAllowedError'?'Sharing canceled or denied.':'Unable to connect audio.',true);
       return false;
@@ -1658,11 +1692,11 @@ function updateClock(){
     if(!sharing() && !await connectAudio())return;
     if(!window.CallAssistAuth?.isApproved()||!sharing()||active||finalizing)return;
     const audio=stream.getAudioTracks()[0], id=++run;
-    clearText();pgManual={};pgSig='';sawSignal=false;speechSeen=false;attempts=0;restarts=[];
+    clearText();tLog=[];callStartedAt=nowMs();pgManual={};pgSig='';sawSignal=false;speechSeen=false;attempts=0;restarts=[];
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=new AC();audioCtx.resume().catch(()=>{});}
-      active=true;beginRecording(audio);if(window.caDeskStartClock)window.caDeskStartClock();buttons();startMeter(audio,id);
-      recognitionState='Starting';badge('Recording','active');status('Starting captions and recording…');startRecognizer(audio,id);
+      active=true;beginRecording(audio);if(window.caDeskStartClock)window.caDeskStartClock();if(window.caMarkCallStart)window.caMarkCallStart();buttons();startMeter(audio,id);
+      recognitionState='Starting';badge('Recording','active');status('Starting captions and recording…');startRecognizer(audio,id);const mt=micStream&&micStream.getAudioTracks()[0];if(mt)startAgentRecognizer(mt,id);
     }catch(_){stop('Unable to start the recorder. Check browser audio support.',true,true);}
   }
   cap.addEventListener('input', () => { analysisSoon(); if (!active && !pending) sched(cap.value.trim().split('\n').pop(), true); });
@@ -1803,4 +1837,5 @@ function updateClock(){
   syncReference();syncStatus();tick();
 })();
 </script>
+ <script src="callassist-v2.js?v=1"></script>
 </body></html>

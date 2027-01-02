@@ -1,305 +1,137 @@
 (() => {
   'use strict';
-  const $ = id => document.getElementById(id);
-  const workspace = $('caWorkspace'), panel = $('caDirectory'), live = $('caCallWorkspace');
-  const search = $('caDirSearch'), department = $('caDirDepartment'), region = $('caDirRegion');
-  const rows = $('caDirRows'), status = $('caDirStatus'), refresh = $('caDirRefresh');
-  const quickSearch=$('caQuickSearch'),quickResults=$('caQuickResults'),quickStatus=$('caQuickStatus'),quickRefresh=$('caQuickRefresh');
-  const quickForm=$('caQuickLookup'),quickPanel=$('caToolLookup'),quickBox=$('caNavLookupBox');
-  const keys = ['full_name','job_title','department','region','group_name','function_name',
-    'location','extension','direct_dial','mobile_phone','toll_free','email'];
-  const labels = {full_name:'Name',job_title:'Position',department:'Department',region:'Region',
-    group_name:'Group',function_name:'Function',location:'Location',extension:'Extension',
-    direct_dial:'Direct',mobile_phone:'Mobile',toll_free:'Toll-free',email:'Email'};
-  const phoneKeys = ['extension','direct_dial','mobile_phone','toll_free'];
-  // Reuse only recently authorized data in this tab. Nothing is persisted.
-  const CACHE_MS = 120000;
-  let contacts = [], serial = 0, controller = null, opened = false, busy = false, loaded = false;
-  let fetchedAt = 0, lastError = '', expirationTimer = null;
+  const {$, h} = CA;
+  const KEYS = ['full_name', 'job_title', 'department', 'region', 'group_name', 'function_name', 'location', 'extension', 'direct_dial', 'mobile_phone', 'toll_free', 'email'];
+  const LABELS = {full_name: 'Full name *', job_title: 'Position', department: 'Department', region: 'Region', group_name: 'Group', function_name: 'Function', location: 'Location', extension: 'Extension', direct_dial: 'Direct dial', mobile_phone: 'Mobile', toll_free: 'Toll-free', email: 'Email'};
+  const PHONES = ['extension', 'direct_dial', 'mobile_phone', 'toll_free'];
+  const SIZE = 10;
+  let rows = [], canEdit = false, loaded = false, loading = false, page = 1, view = 'list', fSearch = '', fDept = '', fRegion = '', err = '';
 
-  function authorized() {
-    return !workspace.hidden && !!window.CallAssistAuth?.isApproved();
+  const norm = v => String(v || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const digits = v => String(v || '').replace(/\D/g, '');
+  function index(r) { r._t = KEYS.map(k => norm(r[k])); r._p = PHONES.map(k => digits(r[k])); return r; }
+  function match(r, term) {
+    const q = norm(term); if (!q) return true;
+    if (q.split(/\s+/).every(w => r._t.some(t => t.includes(w)))) return true;
+    return /^[+\d\s().-]+$/.test(q) && digits(q) && r._p.some(p => p.includes(digits(q)));
   }
-  function message(text, error = false) {
-    status.textContent = text;
-    status.dataset.error = String(error);
+  const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const copyBtn = (text, label) => h('button', {type: 'button', title: 'Copy ' + (label || ''), 'aria-label': 'Copy ' + (label || text), html: null, onclick: () => CA.copy(text)});
+  function cp(v, label) {
+    if (!v) return h('span', {class: 'muted', text: '—'});
+    const b = copyBtn(v, label); b.innerHTML = CA.icons.copy;
+    return h('span', {class: 'cp'}, h('span', {text: v}), b);
   }
-  function element(tag, text = '', className = '') {
-    const node = document.createElement(tag);
-    node.textContent = text;
-    if (className) node.className = className;
-    return node;
-  }
-  async function copy(text, button) {
-    if (!authorized() || !loaded || (!opened && !quickVisible())) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      const old = button.textContent;
-      button.textContent = 'Copied';
-      setTimeout(() => { button.textContent = old; }, 1300);
-    } catch (_) { if(opened)message('Copy unavailable. Select and copy the text manually.',true);else quickMessage('Copy unavailable. Select text manually.',true); }
-  }
-  function copyButton(text, title) {
-    const button = element('button',title,'btn');
-    button.type = 'button';
-    button.addEventListener('click', () => copy(text,button));
-    return button;
-  }
-  const norm = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  const digits = value => String(value || '').replace(/\D/g,'');
-  function matches(contact, term) {
-    const q = norm(term);
-    if (!q) return true;
-    if (q.split(/\s+/).every(word => contact._terms.some(term => term.includes(word)))) return true;
-    return /^[+\d\s().-]+$/.test(q) && digits(q).length > 0 &&
-      contact._phones.some(phone => phone.includes(digits(q)));
-  }
-  function filterOptions(select, field, label) {
-    const old = select.value;
-    select.replaceChildren(new Option(label,''));
-    [...new Set(contacts.map(c => c[field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).forEach(v=>select.add(new Option(v,v)));
-    if ([...select.options].some(o => o.value === old)) select.value = old;
-  }
-  function meta(cell, values) {
-    const text = values.filter(Boolean).join(' · ');
-    if (text) cell.append(element('span',text,'ca-dir-meta'));
-  }
-  function contactLine(cell, key, value) {
-    if (!value) return;
-    const line = element('div','','ca-dir-line');
-    if(key!=='email') line.append(element('span',labels[key]+':','ca-dir-meta'));
-    line.append(element('span',value,'ca-dir-value'),copyButton(value,'Copy'));
-    cell.append(line);
-  }
-  function render() {
-    rows.replaceChildren();
-    if (!authorized() || !opened || !loaded) return;
-    const filtered = contacts.filter(c => matches(c,search.value) &&
-      (!department.value || c.department === department.value) &&
-      (!region.value || c.region === region.value));
-    const fragment = document.createDocumentFragment();
-    filtered.forEach(c => {
-      const tr = element('tr');
-      const name = element('td'), team = element('td'), location = element('td');
-      const phone = element('td'), email = element('td'), action = element('td');
-      name.append(element('strong',c.full_name)); meta(name,[c.job_title]);
-      team.append(element('span',c.department||'—')); meta(team,[c.group_name,c.function_name]);
-      location.append(element('span',c.region||'—')); meta(location,[c.location]);
-      phoneKeys.forEach(key => contactLine(phone,key,c[key]));
-      if(!phone.childNodes.length) phone.textContent='—';
-      contactLine(email,'email',c.email);
-      if(!email.childNodes.length) email.textContent='—';
-      action.append(copyButton(keys.filter(key=>c[key]).map(key=>labels[key]+': '+c[key]).join('\n'),'Copy details'));
-      tr.append(name,team,location,phone,email,action);
-      fragment.append(tr);
-    });
-    if (!filtered.length) {
-      const tr=element('tr'), td=element('td','No matching contacts.','ca-dir-empty');
-      td.colSpan=6;tr.append(td);fragment.append(tr);
-    }
-    rows.append(fragment);
-    message(filtered.length+' of '+contacts.length+' contacts');
-  }
-  function quickVisible(){
-    return !!quickSearch && !!quickResults && authorized() && !quickPanel?.hidden;
-  }
-  function quickMessage(text,error=false){
-    if(!quickStatus)return;
-    quickStatus.textContent=text;quickStatus.dataset.error=String(error);
-  }
-  function quickLine(card,key,value){
-    if(!value)return;
-    const line=element('div','','ca-quick-line'),content=element('div','','ca-quick-value');
-    content.append(element('span',labels[key],'ca-quick-label'),element('span',value,'ca-dir-value'));
-    line.append(content,copyButton(value,'Copy'));card.append(line);
-  }
-  function renderQuick(){
-    if(!quickResults)return;
-    quickResults.replaceChildren();
-    if(!quickVisible())return;
-    const term=quickSearch.value.trim();
-    if(!loaded){
-      quickMessage(busy?'Loading contacts…':lastError||'',!!lastError&&!busy);return;
-    }
-    if(!term){quickMessage(contacts.length+' contacts');return;}
-    const filtered=contacts.filter(c=>matches(c,term));
-    quickMessage(filtered.length+' match'+(filtered.length===1?'':'es'));
-    if(!filtered.length){quickResults.append(element('div','No matching contacts.','ca-dir-empty'));return;}
-    const fragment=document.createDocumentFragment();
-    for(const c of filtered){
-      const card=element('article','','ca-quick-card');
-      card.append(element('h3',c.full_name));
-      for(const value of [c.job_title,[c.department,c.group_name,c.function_name].filter(Boolean).join(' · '),[c.region,c.location].filter(Boolean).join(' · ')]){
-        if(value)card.append(element('p',value,'ca-quick-meta'));
-      }
-      for(const key of [...phoneKeys,'email'])quickLine(card,key,c[key]);
-      card.append(copyButton(keys.filter(key=>c[key]).map(key=>labels[key]+': '+c[key]).join('\n'),'Copy details'));
-      fragment.append(card);
-    }
-    quickResults.append(fragment);
-  }
-  function requestQuick(force=false){
-    if(!quickVisible())return;
-    if(force || (!fresh() && (quickSearch.value.trim() || !loaded)))loadDirectory(force);
-    else renderQuick();
-  }
-  function openQuick(){
-    if(!authorized())return;
-    quickPanel.hidden=false;
-    quickForm.querySelector('button').setAttribute('aria-expanded','true');
-    requestQuick();
-  }
-  function closeQuick(restore=false){
-    quickPanel.hidden=true;
-    quickForm.querySelector('button').setAttribute('aria-expanded','false');
-    quickResults.replaceChildren();
-    quickMessage('');
-    if(restore&&authorized())quickSearch.focus();
-  }
-  function clearCache(resetFilters=false) {
-    clearTimeout(expirationTimer);expirationTimer=null;
-    contacts=[];loaded=false;fetchedAt=0;rows.replaceChildren();quickResults?.replaceChildren();
-    if(resetFilters){
-      filterOptions(department,'department','All departments');
-      filterOptions(region,'region','All regions');
-    }
-  }
-  function cancel() {
-    serial++;
-    controller?.abort();controller=null;busy=false;refresh.disabled=false;if(quickRefresh)quickRefresh.disabled=false;
-  }
-  function fresh() {
-    return loaded && Date.now()-fetchedAt<CACHE_MS;
-  }
-  function scheduleExpiration() {
-    clearTimeout(expirationTimer);
-    expirationTimer=setTimeout(()=>{
-      // A visible directory remains usable; its next opening/refresh revalidates.
-      if(!opened && !(quickVisible() && quickSearch.value.trim()))clearCache(true);
-    }, CACHE_MS);
-  }
-  function clearAccount() {
-    cancel();clearCache(true);lastError='';
-    search.value='';department.value='';region.value='';if(quickSearch)quickSearch.value='';quickMessage('');
-    message('');
-    closeQuick();
-    showLive();
-  }
-  function updateNavStatus() {
-    $('caDirectoryStatus').textContent = opened ?
-      [$('cfLiveBadge').textContent,$('cfLiveRecordingState').textContent].filter(Boolean).join(' · ') : '';
-  }
-  function showLive() {
-    opened=false;panel.hidden=true;live.hidden=false;
-    $('caNavLive').setAttribute('aria-pressed','true');
-    $('caNavDirectory').setAttribute('aria-pressed','false');
-    updateNavStatus();
-    // Keep recent authorized records in memory, not in hidden DOM.
-    rows.replaceChildren();message('');
-    if(loaded && !fresh())clearCache(true);
-    renderQuick();
-  }
-  async function loadDirectory(force=false) {
-    if(!authorized())return;
-    // Join the ongoing prefetch rather than starting a second request.
-    if(busy){
-      if(opened)message('Loading contacts…');
-      if(quickVisible())renderQuick();
-      return;
-    }
-    if(!force && fresh()){
-      if(opened)render();
-      renderQuick();
-      return;
-    }
-    clearCache();lastError='';
-    const request = ++serial;
-    controller = new AbortController();
-    const signal=controller.signal;
-    const timeout=setTimeout(()=>{if(request===serial)controller?.abort();},40000);
-    busy=true;refresh.disabled=true;if(quickRefresh)quickRefresh.disabled=true;
-    if(opened)message('Loading contacts…');
-    renderQuick();
-    const current=()=>request===serial && authorized();
-    try {
-      const token=await window.CallAssistAuth.getAccessToken();
-      if(!current())return;
-      const url=window.CALLASSIST_CONFIG?.API_URL;
-      if(!url)throw new Error('Directory connection is not configured.');
-      const reply=await fetch(url,{
-        method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
-        body:JSON.stringify({task:'directory_list',access_token:token}),
-        credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal
-      });
-      if(!current())return;
-      if(!reply.ok)throw new Error('Directory unavailable. Try refreshing.');
-      const data=await reply.json();
-      if(!current())return;
-      if(!data.ok)throw new Error(typeof data.error==='string'?data.error:'Directory unavailable.');
-      if(!Array.isArray(data.contacts)||data.contacts.length>5000)throw new Error('Invalid directory response.');
-      contacts=data.contacts.map(row=>{
-        const record=Object.fromEntries(keys.map(k=>[k,typeof row?.[k]==='string'?row[k]:'']));
-        record._terms=keys.map(k=>norm(record[k]));
-        record._phones=phoneKeys.map(k=>digits(record[k]));
-        return record;
-      }).filter(c=>c.full_name).sort((a,b)=>a.full_name.localeCompare(b.full_name));
-      loaded=true;fetchedAt=Date.now();lastError='';
-      filterOptions(department,'department','All departments');
-      filterOptions(region,'region','All regions');
-      scheduleExpiration();
-      if(opened)render();
-      renderQuick();
-    }catch(error){
-      if(current()){
-        clearCache();
-        lastError=error.name==='AbortError'?'Directory request timed out. Click Refresh directory.':
-          error.name==='SyntaxError'?'Directory API unavailable. Check your Apps Script deployment.':
-          error.message||'Unable to load directory.';
-        filterOptions(department,'department','All departments');
-        filterOptions(region,'region','All regions');
-        if(opened)message(lastError,true);
-        if(quickVisible())quickMessage(lastError,true);
-      }
-    }finally{
-      clearTimeout(timeout);
-      if(request===serial){busy=false;refresh.disabled=false;if(quickRefresh)quickRefresh.disabled=false;controller=null;}
-    }
-  }
-  $('caNavLive').addEventListener('click',showLive);
-  $('caNavDirectory').addEventListener('click',()=>{
-    if(!authorized())return;
-    opened=true;live.hidden=true;panel.hidden=false;
-    $('caNavLive').setAttribute('aria-pressed','false');
-    $('caNavDirectory').setAttribute('aria-pressed','true');
-    updateNavStatus();
-    loadDirectory();
-  });
-  refresh.addEventListener('click',()=>loadDirectory(true));
-  quickForm.addEventListener('submit',event=>{event.preventDefault();openQuick();});
-  quickSearch.addEventListener('input',()=>{if(quickSearch.value.trim())openQuick();else closeQuick();});
-  quickSearch.addEventListener('focus',()=>{if(quickSearch.value.trim())openQuick();});
-  quickRefresh.addEventListener('click',()=>requestQuick(true));
-  $('caQuickClose').addEventListener('click',()=>{quickSearch.value='';closeQuick(true);});
-  document.addEventListener('pointerdown',event=>{if(quickVisible()&&!quickBox.contains(event.target))closeQuick();});
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&quickVisible()){event.preventDefault();event.stopImmediatePropagation();quickSearch.value='';closeQuick(true);}
-  },true);
-  for(const id of ['caNavLive','caNavDirectory','caNavKnowledge'])$(id).addEventListener('click',()=>closeQuick());
+  const details = r => KEYS.filter(k => r[k]).map(k => LABELS[k].replace(' *', '') + ': ' + r[k]).join('\n');
 
-  search.addEventListener('input',render);
-  department.addEventListener('change',render);
-  region.addEventListener('change',render);
-  new MutationObserver(()=>{
-    // Every visibility transition invalidates old account data, including a
-    // sign-out/sign-in that occurs before the mutation callback runs.
-    clearAccount();
-    if(authorized())loadDirectory();
-  }).observe(workspace,{attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
-  for(const id of ['cfLiveBadge','cfLiveRecordingState']){
-    new MutationObserver(updateNavStatus).observe($(id),{childList:true,subtree:true,characterData:true});
+  // ---------- load ----------
+  async function load(force) {
+    if (loading || !CA.user) return;
+    if (loaded && !force) return;
+    loading = true; err = ''; draw();
+    try {
+      rows = (await CA.rest('directory_contacts?select=*&order=full_name.asc&limit=5000') || []).map(index);
+      canEdit = CA.user.role === 'admin';
+      if (!canEdit) { try { const a = await CA.rest('directory_access?select=access_level&user_id=eq.' + CA.user.id); canEdit = !!(a && a[0] && a[0].access_level === 'editor'); } catch (_) {} }
+      loaded = true;
+    } catch (e) { rows = []; loaded = false; err = e.status === 401 || e.status === 403 ? 'Directory access is not assigned to your account.' : 'Directory unavailable. Check the Supabase setup, then refresh.'; }
+    loading = false; draw(); quick();
   }
-  window.addEventListener('pagehide',clearAccount);
-  window.addEventListener('pageshow',event=>{if(event.persisted&&authorized())loadDirectory();});
-  // Covers a fast sign-in that finished before directory.js loaded.
-  if(authorized())loadDirectory();
+
+  // ---------- page ----------
+  const root = $('view-directory');
+  function filtered() { return rows.filter(r => match(r, fSearch) && (!fDept || r.department === fDept) && (!fRegion || r.region === fRegion)); }
+  const opts = k => [...new Set(rows.map(r => r[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  function draw() {
+    if (CA.view !== 'directory' && root.childElementCount) return;
+    const list = filtered(), pages = Math.max(1, Math.ceil(list.length / SIZE)); if (page > pages) page = pages;
+    const slice = list.slice((page - 1) * SIZE, page * SIZE);
+    const s = h('input', {type: 'search', placeholder: 'Name, phone number, extension, email…', 'aria-label': 'Search directory'}); s.value = fSearch;
+    s.addEventListener('input', () => { fSearch = s.value; page = 1; const pos = s.selectionStart; drawBody(); });
+    const sel = (k, all, cur, set) => { const e = h('select', {}, h('option', {value: '', text: all}), opts(k).map(v => h('option', {value: v, text: v}))); e.value = cur; e.onchange = () => { set(e.value); page = 1; draw(); }; return e; };
+    root.replaceChildren(h('div', {class: 'card'},
+      h('div', {class: 'card-h'},
+        h('div', {class: 'row'}, h('h2', {text: 'Directory Assistance'}), h('span', {class: 'badge', text: rows.length + ' contacts'}),
+          h('div', {class: 'tabs', role: 'group', 'aria-label': 'View'}, h('button', {type: 'button', 'aria-pressed': String(view === 'list'), text: 'List', onclick: () => { view = 'list'; draw(); }}), h('button', {type: 'button', 'aria-pressed': String(view === 'grid'), text: 'Cards', onclick: () => { view = 'grid'; draw(); }}))),
+        h('div', {class: 'row'}, canEdit ? h('button', {class: 'btn primary', type: 'button', text: '+ Add contact', onclick: () => edit(null)}) : '', h('button', {class: 'btn', type: 'button', text: 'Refresh directory', onclick: () => load(true)}))),
+      h('div', {class: 'card-b'},
+        h('div', {class: 'dir-tools'}, h('label', {}, 'Search', s), h('label', {}, 'Department', sel('department', 'All departments', fDept, v => { fDept = v; })), h('label', {}, 'Region', sel('region', 'All regions', fRegion, v => { fRegion = v; })),
+          h('button', {class: 'btn ghost', type: 'button', text: 'Clear filters', onclick: () => { fSearch = ''; fDept = ''; fRegion = ''; page = 1; draw(); }})),
+        h('div', {id: 'dirBody'}), h('div', {id: 'dirPager', class: 'pager'}))));
+    drawBody(slice, list, pages);
+  }
+  function drawBody(slice, list, pages) {
+    if (!slice) { list = filtered(); pages = Math.max(1, Math.ceil(list.length / SIZE)); if (page > pages) page = pages; slice = list.slice((page - 1) * SIZE, page * SIZE); }
+    const body = $('dirBody'), pager = $('dirPager'); if (!body) return;
+    if (loading) { body.replaceChildren(h('p', {class: 'muted', text: 'Loading contacts…'})); pager.replaceChildren(); return; }
+    if (err) { body.replaceChildren(h('p', {class: 'small error', text: err})); pager.replaceChildren(); return; }
+    if (!slice.length) { body.replaceChildren(h('p', {class: 'muted', text: rows.length ? 'No matching contacts.' : 'No contacts yet.' + (canEdit ? ' Use "Add contact".' : '')})); pager.replaceChildren(); return; }
+    const actions = r => h('div', {class: 'row'}, h('button', {class: 'btn sm', type: 'button', text: 'Copy', onclick: () => CA.copy(details(r))}), canEdit ? h('button', {class: 'btn sm', type: 'button', text: 'Edit', onclick: () => edit(r)}) : '', canEdit ? h('button', {class: 'btn sm danger', type: 'button', text: 'Delete', onclick: () => remove(r)}) : '');
+    if (view === 'grid') {
+      body.replaceChildren(h('div', {class: 'cards'}, slice.map(r => h('div', {class: 'dcard'}, h('div', {class: 'nm'}, h('span', {class: 'av', text: initials(r.full_name)}), h('div', {}, h('b', {text: r.full_name}), h('small', {text: r.job_title || ''}))),
+        h('div', {class: 'small', text: [r.department, r.group_name, r.function_name].filter(Boolean).join(' · ')}), h('div', {class: 'small', text: [r.region, r.location].filter(Boolean).join(' · ')}),
+        PHONES.map(k => r[k] ? h('div', {class: 'row'}, h('span', {class: 'small', text: LABELS[k] + ':'}), cp(r[k], LABELS[k])) : ''), r.email ? cp(r.email, 'email') : '', actions(r)))));
+    } else {
+      body.replaceChildren(h('div', {class: 'twrap'}, h('table', {}, h('thead', {}, h('tr', {}, ['Name / Position', 'Department', 'Region', 'Ext', 'Direct', 'Mobile', 'Toll-free', 'Email', 'Action'].map(t => h('th', {text: t})))),
+        h('tbody', {}, slice.map(r => h('tr', {}, h('td', {}, h('div', {class: 'nm'}, h('span', {class: 'av', text: initials(r.full_name)}), h('div', {}, h('b', {text: r.full_name}), h('small', {text: r.job_title || ''})))),
+          h('td', {}, h('b', {text: r.department || '—'}), h('small', {class: 'muted', text: [r.group_name, r.function_name].filter(Boolean).join(' · ') ? '\n' + [r.group_name, r.function_name].filter(Boolean).join(' · ') : ''})),
+          h('td', {}, r.region || '—', r.location ? h('small', {class: 'muted', text: ' · ' + r.location}) : ''),
+          h('td', {}, cp(r.extension, 'extension')), h('td', {}, cp(r.direct_dial, 'direct dial')), h('td', {}, cp(r.mobile_phone, 'mobile')), h('td', {}, cp(r.toll_free, 'toll-free')), h('td', {}, cp(r.email, 'email')), h('td', {}, actions(r))))))));
+    }
+    const nums = []; for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - page) <= 1) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…');
+    pager.replaceChildren(h('span', {text: 'Showing ' + ((page - 1) * SIZE + 1) + '-' + Math.min(page * SIZE, list.length) + ' of ' + list.length + ' contacts'}),
+      h('div', {class: 'pg'}, h('button', {class: 'btn sm', type: 'button', text: 'Previous', disabled: page === 1, onclick: () => { page--; drawBody(); }}),
+        nums.map(n => n === '…' ? h('span', {text: '…', style: 'padding:5px'}) : h('button', {class: 'btn sm', type: 'button', text: String(n), 'aria-current': String(n === page), onclick: () => { page = n; drawBody(); }})),
+        h('button', {class: 'btn sm', type: 'button', text: 'Next', disabled: page === pages, onclick: () => { page++; drawBody(); }})));
+  }
+
+  // ---------- add / edit / delete ----------
+  function edit(r) {
+    const inputs = {}, st = h('p', {class: 'small error'});
+    const grid = h('div', {class: 'grid2'}, KEYS.map(k => { inputs[k] = h('input', {maxlength: '500'}); inputs[k].value = r ? (r[k] || '') : ''; return h('label', {}, LABELS[k], inputs[k]); }));
+    const close = () => modal.remove();
+    const save = h('button', {class: 'btn primary', type: 'button', text: 'Save'});
+    const modal = h('div', {class: 'modal', role: 'dialog', 'aria-modal': 'true'}, h('div', {class: 'modal-card'}, h('h3', {text: r ? 'Edit contact' : 'Add contact'}), grid, st,
+      h('div', {class: 'row', style: 'margin-top:14px;justify-content:flex-end'}, h('button', {class: 'btn', type: 'button', text: 'Cancel', onclick: close}), save)));
+    save.onclick = async () => {
+      const body = {}; for (const k of KEYS) body[k] = inputs[k].value.trim() || null;
+      if (!body.full_name) { st.textContent = 'Full name is required.'; return; }
+      save.disabled = true; st.textContent = '';
+      try {
+        const res = r ? await CA.rest('directory_contacts?id=eq.' + r.id, {method: 'PATCH', prefer: 'return=representation', body: Object.assign(body, {updated_at: new Date().toISOString()})})
+                      : await CA.rest('directory_contacts', {method: 'POST', prefer: 'return=representation', body});
+        const row = index(res[0]);
+        if (r) rows[rows.indexOf(r)] = row; else rows.push(row);
+        rows.sort((a, b) => a.full_name.localeCompare(b.full_name));
+        CA.log(r ? 'directory_updated' : 'directory_added', body.full_name); close(); draw(); quick();
+      } catch (e) { save.disabled = false; st.textContent = e.status === 403 || e.status === 401 ? 'You do not have edit access to the directory.' : 'Save failed. Try again.'; }
+    };
+    document.body.append(modal); inputs.full_name.focus();
+  }
+  async function remove(r) {
+    if (!confirm('Delete ' + r.full_name + ' from the directory?')) return;
+    try { await CA.rest('directory_contacts?id=eq.' + r.id, {method: 'DELETE'}); rows.splice(rows.indexOf(r), 1); CA.log('directory_deleted', r.full_name); draw(); quick(); }
+    catch (_) { CA.toast('Delete failed. You may not have edit access.'); }
+  }
+
+  // ---------- quick search (top bar) ----------
+  const qs = $('caQuickSearch'), qr = $('caQuickResults');
+  function quick() {
+    const term = qs.value.trim();
+    if (!term) { qr.hidden = true; return; }
+    qr.hidden = false;
+    if (!loaded) { qr.replaceChildren(h('div', {class: 'hit muted', text: loading ? 'Loading contacts…' : (err || 'Directory not loaded.')})); return; }
+    const m = rows.filter(r => match(r, term)).slice(0, 8);
+    if (!m.length) { qr.replaceChildren(h('div', {class: 'hit muted', text: 'No matching contacts.'})); return; }
+    qr.replaceChildren(...m.map(r => h('div', {class: 'hit'}, h('b', {text: r.full_name}), h('span', {class: 'small', text: [r.job_title, r.department, r.region].filter(Boolean).join(' · ')}),
+      h('div', {class: 'line'}, PHONES.concat('email').map(k => r[k] ? h('span', {}, LABELS[k] ? LABELS[k] + ': ' : '', cp(r[k], k)) : '')),
+      h('div', {}, h('button', {class: 'btn sm', type: 'button', text: 'Copy details', onclick: () => CA.copy(details(r))})))));
+  }
+  qs.addEventListener('input', quick); qs.addEventListener('focus', quick);
+  document.addEventListener('pointerdown', e => { if (!qr.hidden && !e.target.closest('.gsearch')) qr.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !qr.hidden) { qs.value = ''; qr.hidden = true; } });
+
+  CA.on('view', v => { if (v === 'directory') { load(false); draw(); } });
+  CA.on('login', () => { loaded = false; rows = []; page = 1; fSearch = fDept = fRegion = ''; load(true); });
+  CA.on('logout', () => { rows = []; loaded = false; canEdit = false; err = ''; qs.value = ''; qr.hidden = true; root.replaceChildren(); document.querySelectorAll('.modal').forEach(m => m.remove()); });
 })();

@@ -173,32 +173,31 @@ td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:top}
 
 
 /*galing to sa second account*/
-/* ===== Green theme, sidebar memes, 90% fit ===== */
+/* ===== Blue theme, side-by-side layout, sidebar avatar ===== */
+html[data-theme=light]{--bg:#1f6fd1}
 
-/* 1. Green background (light theme only; panels stay white) */
-html[data-theme=light]{--bg:#c5fb9b}
-
-/* 2. Two memes in the sidebar */
 @media(min-width:861px){
-  .sb::before,.sb::after{content:"";flex:0 1 184px;min-height:0;background:center/contain no-repeat}
-  .sb::before{order:1;margin-top:auto;background-image:url(meme1.jpg?v=2)}
-  .sb::after{order:2;margin:8px 0;background-image:url(meme2.jpg?v=2)}
+  .sb::before{content:"Is it Quebec?\A Q as in Cucumber?";white-space:pre;order:1;margin:auto 0 12px;position:relative;text-align:center;font-weight:700;font-size:13px;padding:10px 6px;border-radius:16px;background:var(--brand2);color:var(--ink)}
+  .sb::after{content:"";order:2;align-self:center;flex:0 1 140px;width:140px;min-height:70px;margin-bottom:10px;background:url(pokwang.jpg) center/contain no-repeat}
   .sb-foot{order:3;margin-top:0}
-}
-
-/* 3. 90% view while the browser stays at 100% */
-@media(min-width:861px){
-  #caApp{zoom:.9;min-height:calc(100vh / .9)}
-  .sb{height:calc(100vh / .9)}
-}
-
-/* 4. Extra room for caller information */
-@media(min-width:861px){
-  .caps{height:170px}
+  .caps{height:130px}
   .top,.actionbar{padding-top:7px;padding-bottom:7px}
-  .view{padding-top:10px}
-  .card+.card{margin-top:10px}
-  .card-h{padding-top:8px;padding-bottom:8px}
-  .card-b{padding-top:10px;padding-bottom:10px}
-  .grid2{row-gap:7px}
+  .view{padding:10px 14px 20px}
+  .card-h{padding:8px 12px}
+  .card-b{padding:10px 12px}
+  .grid2{gap:7px 10px}
+}
+
+@media(min-width:1400px){
+  .ws{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+  .ws>.col{display:grid;gap:10px}
+  .ws>.col>.card{margin:0;min-width:0}
+  .ws>.col:first-child{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .ws>.col:first-child>.card:first-child{grid-column:1/-1}
+  .ws>.col:first-child>.card:nth-child(3){display:flex;flex-direction:column}
+  .ws>.col:first-child>.card:nth-child(3) .card-b{flex:1;display:flex;flex-direction:column}
+  #field-issue{flex:1;font-size:15px}
+  .ws>.col:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;align-items:start}
+  .ws>.col:last-child>.card:nth-child(2){order:3;grid-column:1/-1}
+  .analysis{max-height:170px;overflow:auto}
 }

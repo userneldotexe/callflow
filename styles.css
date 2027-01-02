@@ -168,3 +168,37 @@ td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:top}
 @media(max-width:1180px){.ws{grid-template-columns:minmax(0,1fr)}.rec{grid-template-columns:1fr}.dir-tools{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){#caApp{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}.sb-brand{padding:0}.sb-nav{flex-direction:row;flex-wrap:wrap;flex:1}.sb-foot{margin:0;flex-direction:row;align-items:center}.top{flex-wrap:wrap}}
 @media(max-width:560px){.grid2,.dir-tools{grid-template-columns:1fr}.actionbar{padding:10px 12px}.view{padding:12px}}
+
+
+
+
+/*galing to sa second account*/
+/* ===== Green theme, sidebar memes, 90% fit ===== */
+
+/* 1. Green background (light theme only; panels stay white) */
+html[data-theme=light]{--bg:#c5fb9b}
+
+/* 2. Two memes in the sidebar */
+@media(min-width:861px){
+  .sb::before,.sb::after{content:"";flex:0 1 184px;min-height:0;background:center/contain no-repeat}
+  .sb::before{order:1;margin-top:auto;background-image:url(meme1.jpg?v=2)}
+  .sb::after{order:2;margin:8px 0;background-image:url(meme2.jpg?v=2)}
+  .sb-foot{order:3;margin-top:0}
+}
+
+/* 3. 90% view while the browser stays at 100% */
+@media(min-width:861px){
+  #caApp{zoom:.9;min-height:calc(100vh / .9)}
+  .sb{height:calc(100vh / .9)}
+}
+
+/* 4. Extra room for caller information */
+@media(min-width:861px){
+  .caps{height:170px}
+  .top,.actionbar{padding-top:7px;padding-bottom:7px}
+  .view{padding-top:10px}
+  .card+.card{margin-top:10px}
+  .card-h{padding-top:8px;padding-bottom:8px}
+  .card-b{padding-top:10px;padding-bottom:10px}
+  .grid2{row-gap:7px}
+}
